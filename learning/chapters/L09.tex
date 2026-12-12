@@ -1,0 +1,296 @@
+\chapter{L09 一般PBW構成と架橋保存定理}
+\begingroup
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+対象：第一論文 Computational v0.10-review §6--7（補題6.1、定理6.2、命題7.1、系7.2）。L04--08 を前提とする。以下の証明は現行稿の展開であり、新規定理ではない。PBW 節の巡回順は $(X,Y,Z)$、架橋節は $(X,Z,Y)$ である。
+\section{1. 局所条件から全次数へ}\label{L09:ux5c40ux6240ux6761ux4ef6ux304bux3089ux5168ux6b21ux6570ux3078}
+
+PBW構成は通常Jacobian代数 $A$ の正常語を利用する。架橋構成は有限代数 $F=E^{\mathrm{op}}$ の座標部分空間を利用する。どちらも任意の正則 $W$ を入力にできるわけではない。反復できる強い条件を保持していることが本質である。
+\section{2. PBW判定の四条件（補題6.1）}\label{L09:pbwux5224ux5b9aux306eux56dbux6761ux4ef6ux88dcux984c6.1}
+
+道は左から右。長さ優先左辞書順（各矢種内に全順序）。各巡回微分 $r_u$ が非零、monic、先頭語相異とし、先頭二文字の集合を $F$ とする（この節の $F$ は禁止語集合であり、有限代数とは別の記号）。
+\begin{bookstatement}{PBW判定（補題6.1）}
+上記の条件に加えて、各頂点から始まる二つの禁止語の重なり $xyz$（$xy,yz\in F$）がちょうど一つずつあり、三つの禁止語の鎖 $xy,yz,zw$ は存在せず、各方向に禁止語の末尾にならない矢があると仮定する。このとき巡回微分は Gröbner 基底であり、$W$ はGinzburg正則である。整数係数で先頭係数1なら任意の体に同じ証明が通用する。
+\end{bookstatement}
+
+禁止語を有向辺、元の矢を頂点とする補助グラフを考えると、重なりは長さ2の歩道、三重鎖は長さ3の歩道である（元の箙の道長と1ずれる）。最後の条件は入次数0の補助頂点が各方向に存在すること。
+\subsection{2.1 臨界対の解消}\label{L09:ux81e8ux754cux5bfeux306eux89e3ux6d88}
+
+頂点 $i$ における巡回表示 $W_i$ は
+\[
+W_i=\sum_{s(u)=i}ur_u=\sum_{t(v)=i}r_vv
+\]
+である。最大語 $abc$ は両辺でそれぞれ $ar_a$ と $r_cc$ の最大語である。第一文字別・第三文字別に支持が互いに素なので、グループ間の相殺はない。$ab,bc$ は禁止語。仮定よりその頂点の唯一の曖昧語である。
+
+したがって
+\[
+r_cc-ar_a=\sum_{\substack{s(u)=i\\u\ne a}}ur_u-\sum_{\substack{t(v)=i\\v\ne c}}r_vv.
+\]
+右辺はすべて $abc$ より小さい先頭語を持つ関係の倍数。L04 の正常形写像を小さい語から帰納的に定めると、各倍数の先頭語は既に一意性が確立した範囲にあり、その正常形は零である。従ってこの臨界差の正常形も零となる。包含曖昧性は二次先頭語の相異によりなく、離れた箇所の還元は交換する。Diamond lemma によって全長の正常語が基底になる。モニックなので整数でも同様である。正常語計数を先に仮定してはいない。
+\subsection{2.2 末尾計数を詳細に追う}\label{L09:ux672bux5c3eux8a08ux6570ux3092ux8a73ux7d30ux306bux8ffdux3046}
+
+$M$ を隣接行列、$H_n$ を長さ $n$ の正常語数の行列とする。$H_0=I$、$H_n=0$ ($n<0$)。先頭語は各巡回微分に一つなので、禁止二文字の始終点別数は $M^{\mathsf T}$。
+
+正常な長さ $n-1$ の語に矢を一つ付ける候補は $H_{n-1}M$。末尾が禁止語になる候補を除く。長さ $n-2$ の正常前置語に禁止二文字を付けた候補は $H_{n-2}M^{\mathsf T}$ だが、第一文字を付けた時点ですでに非正常となる候補は元の $H_{n-1}M$ に入らないので引いてはいけない。
+
+これは末尾三文字 $abc$ が二つの禁止語の重なりになる場合。正常な長さ $n-3$ の前置語に $abc$ を付けると、$a$ を付けた直後に禁止語ができることはない。できれば直前の文字 $d$ と合わせて $da,ab,bc$ が三重鎖となるからである。各頂点に一つの重なりがあり、三角箙では長さ3で同じ頂点に戻る。補正項は $H_{n-3}$。ゆえに全 $n\geq1$ で
+
+\[H_n=H_{n-1}M-H_{n-2}M^{\mathsf T}+H_{n-3}.\]
+
+級数に直すと
+\[
+H(t)(I-Mt+M^{\mathsf T}t^2-It^3)=I.
+\]
+各頂点の未使用末尾矢による右乗算は正常語を異なる正常語に送る単射なので、全出矢で消える元 $K$ は零。巡回微分は先頭語相異により独立、すなわち concise。命題5.3を適用してGinzburg正則性が従う。ここまで有限検算を用いていない。
+\section{3. 同時拡大（§6.2）}\label{L09:ux540cux6642ux62e1ux59276.2}
+
+未使用末尾矢 $x,y,z$ を取り、新矢 $X,Y,Z$ は各旧矢より小さく置く。
+\[
+W^+=W+xYZ+XyZ+XYz.
+\]
+選んだ旧矢 $x,y,z$ の微分への追加項はそれぞれ $YZ,ZX,XY$（各先頭が新矢）であり、他の旧微分は不変なので旧先頭語は保存。新微分は
+\[
+r_X=yZ+Yz,\quad r_Y=Zx+zX,\quad r_Z=xY+Xy
+\]
+となり、先頭は $yZ,zX,xY$。新禁止辺は旧から新へ向かい、旧禁止辺が新禁止辺の先頭へ入ることは未使用末尾条件によりない。新禁止辺の末尾はどの禁止辺の先頭にもならない。従って重なりは増えず、旧未使用末尾矢も保持する。任意回の反復が可能。
+図~\ref{fig:F12}（F12）を参照。
+\BookFigure{F12}{PBW同時拡大：旧禁止語の末尾にならない矢を使う}{}
+\section{4. 三矢種と長方形種}\label{L09:ux4e09ux77e2ux7a2eux3068ux9577ux65b9ux5f62ux7a2e}
+\subsection{4.1 三矢種の最小例 n=3}\label{L09:ux4e09ux77e2ux7a2eux306eux6700ux5c0fux4f8b-n3}
+
+\begin{multline*}
+U_3=x_1y_2z_3+x_1y_3z_2+x_2y_3z_1\\
++x_2y_1z_3+x_3y_1z_2+x_3y_2z_1.
+\end{multline*}
+各矢種内で小添字が大きい。微分 $x_1,x_2,x_3$ の先頭は $y_2z_3,y_1z_3,y_1z_2$、$y_1,y_2,y_3$ は $z_2x_3,z_1x_3,z_1x_2$、$z_1,z_2,z_3$ は $x_2y_3,x_1y_3,x_1y_2$。重なりは $x_1y_2z_3,y_1z_2x_3,z_1x_2y_3$、未使用末尾は $x_1,y_1,z_1$。例えば重なり $x_1y_2z_3$ に対する臨界差は
+\[
+r_{z_3}z_3-x_1r_{x_1}=x_2y_1z_3-x_1y_3z_2.
+\]
+$x_2y_1z_3$ は $r_{x_2}$ の $y_1z_3$ を使って $-x_2y_3z_1$ へ、$-x_1y_3z_2$ は $r_{z_2}$ の $x_1y_3$ を使って $+x_3y_1z_2$ へ、後者は $r_{x_3}$ の $y_1z_2$ により $-x_3y_2z_1$ となる。ここで $-x_2y_3z_1$ は $r_{z_1}$ の $x_2y_3$ で $+x_3y_2z_1$ へ移るので両項は相殺する。
+\subsubsection{一般の三矢種（現行稿 §6.3 の明示式と証明）}\label{L09:ux4e00ux822cux306eux4e09ux77e2ux7a2eux73feux884cux7a3f-6.3-ux306eux660eux793aux5f0fux3068ux8a3cux660e}
+
+任意の \(n\geq3\) に対し
+
+\begin{align*}
+U_n={}&x_1y_2z_n+\sum_{j=3}^n x_1y_jz_{j-1}+x_2y_3z_1+x_2y_1z_n\\
+&+x_3y_1z_{n-1}+x_3y_2z_{n-2}+\sum_{j=4}^n x_3y_jz_{j-3}.
+\end{align*}
+
+各方向は添字が小さいほど大。各微分の先頭語：
+
+\begin{center}
+\begin{tabular}[]{@{}ll@{}}
+\toprule
+微分 & 先頭 \\
+\midrule
+\(x_1,x_2,x_3\) & \(y_2z_n,y_1z_n,y_1z_{n-1}\) \\
+\(y_1,y_2,y_3\) & \(z_{n-1}x_3,z_{n-2}x_3,z_1x_2\) \\
+\(y_j\) (\(j\geq4\)) & \(z_{j-3}x_3\) \\
+\(z_1,z_n\) & \(x_2y_3,x_1y_2\) \\
+\(z_k\) (\(2\leq k\leq n-1\)) & \(x_1y_{k+1}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+各先頭は式の巡回微分から最小添字を比較するだけで得る。例えば $y_j$ ($j\geq4$) では $z_{j-3}$ が $z_{j-1}$ に勝つ。$n=3$ の空和も許す。禁止語は全て相異なり、先頭文字集合と末尾文字集合の共通部分は $X$ で $x_2$、$Y$ で $y_2$、$Z$ で $z_{n-1}$。各共通元への入辺・出辺は一つ。三つの重なりは $x_1y_2z_n,y_1z_{n-1}x_3,z_1x_2y_3$。末尾 $z_n,x_3,y_3$ はどの禁止語の先頭でもない。未使用末尾は $x_1,y_1,z_1$。補題6.1を適用する。同時拡大を $a-3$ 回行い $n=b-a+3$ とすれば $(a,b,b)$ を得る。
+\subsection{4.2 長方形種}\label{L09:ux9577ux65b9ux5f62ux7a2e}
+
+$p=a-2,q=b-2$。必須セルは第1行全体、第1列の最初の $p-1$ セル、$(p,q)$。最初の二集合は $(1,1)$ で重複し最後は別なので $p+q-1$ 個。$c-2$ 個のセル $D$ を選べる範囲は $a+b-3\leq c\leq(a-2)(b-2)+2$。
+
+$p=q=2$ の最小例では $D=\{(1,1),(1,2),(2,2)\}$、$(a,b,c)=(4,4,5)$。$W$ は3個の $H_iL_jz_{ij}$ と
+\[
+H_1\eta v,\ mL_2h,\ H_2Sz_{11},\ mSv,\ tSz_{22},\ t\eta h,\ tL_1z_{12}
+\]
+の合計10項。順序は $H_1>H_2>m>t$、$S>\eta>L_1>L_2$、$h>z_{22}>v>z_{12}>z_{11}$。先頭一覧：
+\begin{gather*}
+H_1,H_2,m,t\ \longmapsto\ \eta v,Sz_{11},Sv,Sz_{22},\\
+S,\eta,L_1,L_2\ \longmapsto\ z_{22}t,ht,z_{12}t,hm,\\
+h,v,z_{11},z_{12},z_{22}\ \longmapsto\ mL_2,H_1\eta,H_1L_1,H_1L_2,H_2L_2.
+\end{gather*}
+重なりは $H_1\eta v,Sz_{22}t,hmL_2$。未使用末尾は $H_1,S,h$。一般のセル選択についても、以下の明示式と順序比較によって四条件を証明する。
+\subsubsection{一般の長方形種（現行稿 §6.4）}\label{L09:ux4e00ux822cux306eux9577ux65b9ux5f62ux7a2eux73feux884cux7a3f-6.4}
+
+ここでは $4\leq a\leq b$ と仮定する。$p=a-2\geq2,q=b-2\geq2$。$p\times q$ 長方形のセルの集合 $D$ を $|D|=c-2$ として、第1行全体、第1列の最初の $p-1$ セル、$(p,q)$ を含める。指定セルの和集合は $p+q-1$ 個なので、$a+b-3\leq c\leq(a-2)(b-2)+2$ なら可能。矢を $(H_1,\ldots,H_p,m,t)$、$(S,\eta,L_1,\ldots,L_q)$、$(h,v,z_{ij}:(i,j)\in D)$ とする。
+
+\begin{align*}
+W_D={}&\sum_{(i,j)\in D}H_iL_jz_{ij}+H_1\eta v+mL_qh+\sum_{i=2}^p H_iSz_{i-1,1}\\
+&+mSv+tSz_{p,q}+t\eta h+\sum_{j=1}^{q-1}tL_jz_{1,j+1}.
+\end{align*}
+
+第一・第二方向は表示順に大。第三方向は $h>z_{p,q}>v>$ その他、その他は列番号が大きい順（同列の順は任意）。
+
+\begin{center}
+\begin{tabular}[]{@{}ll@{}}
+\toprule
+微分 & 先頭 \\
+\midrule
+\(H_1,H_i\) (\(i\geq2\)) & \(\eta v,Sz_{i-1,1}\) \\
+\(m,t\) & \(Sv,Sz_{p,q}\) \\
+\(S,\eta\) & \(z_{p,q}t,ht\) \\
+\(L_j\) (\(j<q\)), \(L_q\) & \(z_{1,j+1}t,hm\) \\
+\(h,v,z_{ij}\) & \(mL_q,H_1\eta,H_iL_j\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$H_1$ では $\eta$ が $L_j$ に勝ち、$H_i$ ($i\geq2$) では $S$ が $L_j$ に勝つ。$m,t$ でも $S$ が勝つ。$S$ では $z_{p,q}$ が $v$ と $z_{i-1,1}$ に勝ち、$\eta$ では $h>v$。$L_j$ ($j<q$) では列 $j+1$ が列 $j$ に勝つ。$L_q$ は $h$ が勝つ。$h,v$ はそれぞれ $m>t,H_1>m$。$z_{ij}$ の残りの候補がある場合は $H_{i+1}S$（$j=1,i<p$）、$tL_{j-1}$（$i=1,j\geq2$）、$tS$（$(i,j)=(p,q)$）であり全て $H_iL_j$ より小さい。従って任意の $D$ で表は成立。
+
+$X,Y,Z$ の先頭・末尾共通元は $m,\eta,z_{p,q}$ だけでそれぞれ入辺と出辺が一つ。三つの重なりは $H_1\eta v,Sz_{p,q}t,hmL_q$。末尾 $v,t,L_q$ は禁止語の先頭にならない。未使用末尾は $H_1,S,h$。補題6.1を適用する。
+\section{5. PBW範囲全体を覆う（定理6.2）}\label{L09:pbwux7bc4ux56f2ux5168ux4f53ux3092ux8986ux3046ux5b9aux74066.2}
+
+\begin{bookstatement}{PBW範囲（定理6.2）}
+$3\leq a\leq b\leq c\leq(a-2)(b-2)+2$ ならば、任意の体で正則となる一つの整数係数ポテンシャルが存在する。
+\end{bookstatement}
+\begin{proof}
+$c=b$ は三矢種。$c>b$ のとき $a\geq4$。$d=c-b\geq1$、$k=\max(0,a+b-c-3)=\max(0,a-d-3)$。$k=0$ なら長方形種の範囲。$k>0$ なら
+\[
+(a',b',c')=(d+3,b-a+d+3,b-a+2d+3).
+\]
+$a',b'\geq4$、$c'=a'+b'-3$ かつ
+\[
+(a'-2)(b'-2)+2-c'=d(b-a)+d^2\geq0.
+\]
+長方形種から同時拡大 $k$ 回で元の型に戻る。例えば $(6,7,8)$ は $k=2$、$(4,5,6)$ から得られる。これは有限探索でなく全整数範囲の証明。
+\end{proof}
+\section{6. 架橋：部分Latin支持と座標版colon}\label{L09:ux67b6ux6a4bux90e8ux5206latinux652fux6301ux3068ux5ea7ux6a19ux7248colon}
+
+ここからは $(X,Z,Y)$ の巡回順に変更。$I_0=X,I_1=Z,I_2=Y$。添字を $\mathbb Z/3\mathbb Z$ で読む。支持 $\mathcal S\subset X\times Z\times Y$ のどの二因子射影も単射で全添字が現れるとする。非零係数を持つ支持のみで以下が決まる。固定 $x,y$ の積は零または一基底元の非零倍、固定 $x$ で異なる $y$ の非零積は別の基底元。
+\[
+B_i(U)=\{w_{i+2}:w\in\mathcal S,\ w_i\in U\}
+\]
+は次数2積像の基底添字集合。各族 $F_i$ は $\varnothing,I_i$ を含む。各非空状態 $U\in F_i$ に、前段 $J\in F_i$ と追加元 $x\in I_i\setminus J$ を指定する。$J=\varnothing$ の段階を主段階と呼ぶ。
+
+座標状態 $U=J\cup\{x\}$、$x\notin J$ に対し
+
+\[D=I_{i+1}\setminus\{w_{i+1}:w\in\mathcal S,w_i=x,w_{i+2}\notin B_i(J)\}.\]
+
+これは次数1colonの基底添字集合である。写像が各基底を0または異なる非零基底元に送るため、係数の打消しによる余分な核がない。$D$ は非空かつ次の族 $F_{i+1}$ に所属し、
+\[
+B_{i+1}(D)=\begin{cases}I_i\setminus\{x\}&(J=\varnothing),\\ I_i&(J\ne\varnothing)\end{cases}
+\]
+なら、次数2のcolonも正しい。次数3は非空 $D$ が生成し、次数0colonは0。L08の命題5.2を適用できる。全添字使用は各全空間の積像条件 $B_i(I_i)=I_{i+2}$ を保証する。符号付き345とは異なり階数行列は不要。
+\section{7. 橋の四条件と拡大}\label{L09:ux6a4bux306eux56dbux6761ux4ef6ux3068ux62e1ux5927}
+
+$\alpha\in X,z_0\in Z$、$\varnothing\ne L\subseteq X\setminus\{\alpha\}$、$H_L=X\setminus L$、$K=\{\alpha\}\cup L$。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  $(\alpha,z_0,*)$ は旧支持にない。
+\item
+  旧 $Z$ の指定段階で $z_0$ を加えるとき $B_Z$ が不変。
+\item
+  $H_L\in F_X$ かつ $B_X(H_L)=Y$。
+\item
+  旧 $Y$ のすべてのcolon $D$ が $K$ と交わる。
+\end{enumerate}
+
+$y^*$ を一つ、各 $\beta\in L$ に新添字 $z_\beta$ を一つ導入し、$(\alpha,z_0,y^*)$ と $(\beta,z_\beta,y^*)$ を追加する。新しい二因子対のうち新添字を含まない可能性があるのは $(\alpha,z_0)$ のみで条件1が必要。追加項同士は三射影すべてで異なる。$X$ は固定、$Z$ は $|L|$ 増、$Y$ は1増。許容 $L$ は有限リストとして保持し、次の橋は任意の $z_\gamma$ ($\gamma\in L$)。
+\section{8. 族の変換の完全な論証（命題7.1）}\label{L09:ux65cfux306eux5909ux63dbux306eux5b8cux5168ux306aux8ad6ux8a3cux547dux984c7.1}
+
+\begin{bookstatement}{架橋拡大の保存（命題7.1）}
+上記の拡大により座標証明書と橋の四条件が保存され、任意の新しい $z_\beta$ を次の橋として選べる。許容リストの各 $L'$ に対して四条件を仮定し、同じリストが保存される。
+\end{bookstatement}
+$N=\{z_\beta:\beta\in L\}$、$E=\{z_0\}\cup N$ と書く。拡大後の添字集合を $X'=X$、$Z'=Z\sqcup N$、$Y'=Y\sqcup\{y^*\}$ とし、$B'_i$ を新しい積像とする。以下、$B_X,B_Z,B_Y$ は $B_0,B_1,B_2$ の略記である。
+\subsection{8.1 基礎族}\label{L09:ux57faux790eux65cf}
+
+旧状態を前段へ辿るとサイズが1ずつ減少し空集合に達する。逆順の旗で条件2を使うと $B_Z(U\setminus\{z_0\})=B_Z(U)$。全添字使用から $\{z_0\}$ は族にない。従って非空状態の削除像は非空。削除像 $G$ の指定段階は旧追加元が $z_0$ なら一つ前へ移れば得られる。追加元が $z_0$ 以外の場合、削除後も主段階か否かは変化しない。基礎族を
+\[
+\mathcal G=\{U\setminus\{z_0\}:U\in F_Z\}
+\]
+とする。
+\subsection{8.2 新X-colonと族}\label{L09:ux65b0x-colonux3068ux65cf}
+
+新しい積像は $B'_X(J)=B_X(J)\cup\{y^*:J\cap K\ne\varnothing\}$ である（条件が偽なら条件付き集合は空集合）。旧colon $D$ のうち $z_0$ 以外は変更なし。$z_0$ は旧 $D$ に属し、かつ $x\ne\alpha$ または $J\cap K\ne\varnothing$ のとき残す。$z_\beta$ は $x\ne\beta$ または $J\cap K\ne\varnothing$ のとき加える。すなわち
+\begin{align*}
+D'_X(J,x)={}&(D\setminus\{z_0\})\\
+&\cup\{z_0:z_0\in D,\ (x\ne\alpha\ \text{or}\ J\cap K\ne\varnothing)\}\\
+&\cup\{z_\beta:\beta\in L,\ (x\ne\beta\ \text{or}\ J\cap K\ne\varnothing)\}.
+\end{align*}
+こうして得た $T=D'_X(J,x)$ と全 $Z'$ を目標族 $\mathcal T$ とする。$T\setminus E$ は旧 $D\setminus\{z_0\}$（全 $Z'$ のとき $Z\setminus\{z_0\}$）で非空の基礎状態。$T\cap E=\{e_1,\ldots,e_r\}$ を固定順序で並べ、全前置状態
+\[
+P_j(T)=(T\setminus E)\cup\{e_1,\ldots,e_j\}\quad(0\leq j\leq r)
+\]
+を用意。旧 $Z$ の $z_0$ 以外の追加段階のcolon $D$ および全 $Y$ からなる族を $\mathcal E$ とする。
+
+新しい三族を
+\begin{gather*}
+F'_X=F_X,\\
+F'_Z=\mathcal G\cup\{P_j(T):T\in\mathcal T,\ 1\leq j\leq |T\cap E|\},\\
+F'_Y=F_Y\cup\{D\cup\{y^*\}:D\in\mathcal E\}
+\end{gather*}
+とする。空・全状態を含む。全 $Z'$ は $T=Z'$ の最後の前置状態であり、全 $Y'$ は $D=Y$ から得られる。
+\subsection{8.3 五行の指定段階}\label{L09:ux4e94ux884cux306eux6307ux5b9aux6bb5ux968e}
+
+\begin{center}
+\begin{tabular}[]{@{}lllll@{}}
+\toprule
+行 & 状態 & 前段 & 追加元 & colon \\
+\midrule
+1 $X$ & $U$ & $J$ & $x$ & $D'_X(J,x)$ \\
+2 $Z$ & $U\setminus\{z_0\}$ & $J\setminus\{z_0\}$ & $x\ne z_0$ & $D\cup\{y^*\}$ \\
+3 $Y$ & $U$ & $J$ & $x$ & $D$ \\
+4 $Y$ & $D\cup\{y^*\}$ & $D$ & $y^*$ & $H_L$ \\
+5 $Z$ & $P_j(T)$ & $P_{j-1}(T)$ & $e_j$ & $Y'$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+ここで第1--3行の $(J,x,D)$ は対応する旧指定段階、第4行は $D\in\mathcal E$、第5行は $T\in\mathcal T$ と $1\leq j\leq |T\cap E|$ を取る。各前段とcolonが新族に属することは定義と条件3から従う。全colonは非空である。全非空状態を覆う。重複候補がある場合も以下は全候補で成立。
+図~\ref{fig:F14}（F14）を参照。
+\BookFigure{F14}{五種類の指定段階と colon の行先（本文の表の略図）}{}
+\subsection{8.4 colonと積像の確認}\label{L09:colonux3068ux7a4dux50cfux306eux78baux8a8d}
+
+行2：旧 $x\ne z_0$ に新支持は付かず、削除した前段の積像不変。新 $y^*$ はcolonに入り、旧 $D$ はそのまま。$B_Y(D)$ は主なら $Z\setminus\{x\}$、非主なら $Z$ なので $z_0$ を含む。$y^*$ の積像は $E$。従って $B'_Y(D\cup\{y^*\})=B_Y(D)\cup N$ で所要の積像。
+
+行3：旧 $y$ を含む支持は不変、colonも不変。条件4で $D\cap K\ne\varnothing$ なので $B'_X(D)=B_X(D)\cup\{y^*\}$、所要積像。
+
+行4：$D\in\mathcal E$ は非空、$B_Y(D)$ は $z_0$ を含み $N$ を含まない。新 $y^*$ の非零積の行先は $\alpha$ で $z_0$、$\beta\in L$ で $z_\beta$。従って $\beta\in L$ のみ除外、colonは $H_L$。条件3と $\alpha\in H_L$ から全 $Y'$ を生成。
+
+行5：基礎積像 $B'_Z(T\setminus E)$ は旧 $B_Z(D)$、主なら $X\setminus\{x\}$、非主なら $X$。$T=Z'$ なら全 $X$。旧 $z_0$ の旧積像は既に含まれる。新色 $\alpha$ は主段階で $x=\alpha$ の場合には $z_0\notin T$ であること、他の場合は基礎積像に含まれることから問題ない。新添字 $z_\beta$ の唯一の色 $\beta$ も $x=\beta$ の主段階では $z_\beta\notin T$、他の場合は基礎積像に含まれる。ゆえに各 $e_j$ の追加で積像不変、colonは全 $Y'$。前段は非空、必要積像は $B'_Y(Y')=Z'$。
+
+行1：colonは8.2で計算済み。行5から $B'_Z(T)=B_Z(D)$ なので所要積像も成立。
+\subsection{8.5 次の橋}\label{L09:ux6b21ux306eux6a4b}
+
+任意の $z_\gamma\in N$ は色 $\gamma\ne\alpha$ だけを持つので条件1。追加される段階は行5のみで積像不変、条件2。任意の旧許容 $L'$ の $H_{L'}$ は旧 $X$ 族にあり旧 $Y$ を生成し、$\alpha$ を含むから $y^*$ も生成、条件3。新 $Y$ 段階は行3か4。行3は旧条件4、行4の $H_L$ は $\alpha$ を含むのでどの $\{\alpha\}\cup L'$ とも交わり条件4。許容リスト全体が保存される。この帰納法が全回数の拡大を保証する。
+\section{9. 実例：開始型 (3,6,5)（巡回順 X,Z,Y）}\label{L09:ux5b9fux4f8bux958bux59cbux578b-xzy365}
+
+添字0始まり。\[\alpha=0,\quad z_0=2,\quad L=\{2\},\quad H_L=\{0,1\},\quad K=\{0,2\}.\] 支持14項は次のファイルの第1レコード。\par\texttt{source/certificates/bridge\_direct.json}\par \(z_0=2\) の色は1,2、\((\alpha,z_0)\) は欠如。指定段階 \(z_2\) 追加 \(\{5\}\to\{2,5\}\) で \(B_Z(\{5\})=B_Z(\{2,5\})=\{1,2\}\)。\(H_L\) の積像は全 \(Y\)。追加する支持は \((0,2,5),(2,6,5)\)。新型 \((3,7,6)\)（通常の昇順は \((3,6,7)\)）。
+
+旧 $X$ 状態 $U=\{0\},J=\varnothing$ の $D=\{2,5\}$ は新 $D'=\{5,6\}$ に変わる：旧橋2は色0との新積により除去、6は色2との積なので追加。基礎 $\{5\}$ の積像 $\{1,2\}$ は6追加でも不変。新 $Y$ 状態 $\{0,1,2,3,4,5\}$ の前段は旧全 $Y$、追加元5、colonは $\{0,1\}$。実際、旧 $Y$ からの像は $Z=\{0,\ldots,5\}$、新6のみ色2で生じる。次の橋は6、色0との対が空いている。全27候補の具体的記録は \texttt{example\_rows.tsv}。
+図~\ref{fig:F13}（F13）を参照。
+\BookFigure{F13}{架橋例の全16支持：旧14項と新2項（巡回順 X,Z,Y）}{}
+\section{10. 検証器を読む}\label{L09:ux691cux8a3cux5668ux3092ux8aadux3080}
+
+\texttt{check\_pbw.py}：seed/rectangle/extend/construct が式を実装、check は先頭語の比較・臨界差の整数還元・末尾矢DP（長さ10まで）を検査。976例、2,928臨界差、87,840端点別Hilbert係数をR385・R393で検証した（R385教材の972例は集計誤記）。一般定理の証明ではない。
+
+\texttt{verify\_bridge.py}：EXPECTED は5開始例の巡回寸法と許容リストを固定。$N_i/P_i$ は部分Latin積表、 $F_i$ は指定状態、$B_i$ と集合内包でcolon・積像・橋条件を検証。144状態と6橋指定。\texttt{test\_bridge.py} の7改変拒否をR385で再実行。
+
+\texttt{check\_L09.py}：主検証器をimportせず直接支持走査で照合する教材コード。命題7.1の五行を実装し、重複状態の候補すべてで前段・colon等式・必要積像と橋条件2,4を検査。重複は最初の行を採用し全条件を再検査。五開始例から深さ1--3、各許容 $L$ と各新橋の全選択を辿る。109子状態（経路ごとに数える、異なる同型類の数ではない）、7051候補行チェック（新橋の選択ごとに数える）。全回数の証明は8節でありコードは教材補助。
+\section{11. 演習}\label{L09:ux6f14ux7fd2}
+
+\begin{enumerate}
+\item 禁止語補助グラフと元の箙の長さの関係を述べよ。
+\item $W_i$ の二表示で最大語の相殺が起きない理由を説明せよ。
+\item 末尾計数で $H_{n-3}$ を加える理由を述べよ。
+\item 未使用末尾矢から右消滅空間が零となる理由を証明せよ。
+\item 同時拡大の新微分と先頭語を求めよ。
+\item $U_3$ の三つの長さ3の重なりを求めよ（三つの禁止語の連鎖ではない）。
+\item 長方形種の必須セル数を $p=a-2\geq2$, $q=b-2\geq2$ で数えよ。
+\item $(7,8,9)$ のPBW開始型と同時拡大回数を求めよ。
+\item 部分Latin条件から座標colonが正しいことを証明せよ。
+\item 命題7.1の全添字使用と条件2から $\{z_0\}$ が族にないことを示せ。
+\item 実例の旧colon $\{2,5\}$ が $\{5,6\}$ になる理由を述べよ。
+\item 五行のうち新しい橋 $z_\gamma$ が指定段階の追加元になる可能性のある行を特定し、その積像を説明せよ。
+\item 任意の許容 $L'$ に対する橋条件4が保存されることを示せ。
+\item 有限検算と全回数の証明を区別して説明せよ。
+\end{enumerate}
+
+\par
+\endgroup

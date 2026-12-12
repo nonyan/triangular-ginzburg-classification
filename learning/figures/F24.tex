@@ -1,0 +1,12 @@
+\begin{tikzpicture}\node[box] (n0) {$C\le0,\ C\ne-2$};
+\node[box,below=6mm of n0] (n1) {Markov 降下};
+\draw[arr] (n0) -- (n1);
+\node[box,below=6mm of n1] (n2) {PBW・架橋・345・346};
+\draw[arr] (n1) -- (n2);
+\node[box,below=6mm of n2] (n3) {整数係数 QP 変異を逆順に適用};
+\draw[arr] (n2) -- (n3);
+\node[box,below=6mm of n3] (n4) {固定重みごとの整数分裂};
+\draw[arr] (n3) -- (n4);
+\node[box,below=6mm of n4] (n5) {任意の可換環 $R$ で $H^{<0}=0$\\各重みの $H^0$ は有限自由};
+\draw[arr] (n4) -- (n5);
+\end{tikzpicture}

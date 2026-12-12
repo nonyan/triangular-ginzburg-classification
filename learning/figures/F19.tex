@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\node[box] (n0) {$(A,C,M)$：27 パラメータ};
+\node[box,below=6mm of n0] (n1) {$dH:k^{27}\to M_{4,5}(k)$\\$\dim\ker(dH)\leq7$};
+\draw[arr] (n0) -- (n1);
+\node[box,below=6mm of n1] (n2) {$\operatorname{rank}(dH)=20$（全射）};
+\draw[arr] (n1) -- (n2);
+\node[box,below=6mm of n2] (n3) {最低非零斉次項による稠密性の証明};
+\draw[arr] (n2) -- (n3);
+\end{tikzpicture}

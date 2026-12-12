@@ -1,0 +1,38 @@
+\section{L12 演習解答}\label{ANSWERS_L12_ja:l12-ux6f14ux7fd2ux89e3ux7b54}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  $\mathbb Q$ と $\mathbb F_q$（$q$ は $p$ と異なる素数）では $p$ が単元で二項複体は可縮。一般の有限体では体の位数でなく標数が判定条件である。$\mathbb F_p$ では微分0、両次数のコホモロジーは $\mathbb F_p$。$\mathbb Z/p^2\mathbb Z$ では核 $p(\mathbb Z/p^2\mathbb Z)$、余核 $\mathbb Z/p\mathbb Z$、いずれも非零。
+\item
+  $\mathbb Q$ 上単射なら非零不変因子の数は列数。各 $\mathbb F_p$ 上単射ならその不変因子は素数で割れない。従って全て1。整数基底で標準埋込みとなり余核は自由。
+\item
+  $(2,3),(1,1)$ の行列式 $-1$。これらは整数基底である。
+\item
+  最小負次数を上げる帰納。可縮二項の分離は複体の直和同型であり、tensor 後も同型。直和のコホモロジーから残余の負コホモロジーは零。有限有界性で停止。
+\item
+  次数 $-2$：$h^{-1}d^{-2}(r)=3r-2r=r$。次数 $-1$：\[\begin{aligned}d^{-2}h^{-1}(u,v)+h^0d^{-1}(u,v)&=(2(v-u),3(v-u))\\&\quad +(3u-2v,3u-2v)=(u,v).\end{aligned}\]次数0：$d^{-1}h^0(s,t)=(s,2s)=(s,t)-(0,t-2s)$。$\pi\iota=\mathrm{id}$。
+\item
+  すべて整数行列の恒等式なので $\mathbb Z/6\mathbb Z$ への係数拡大で保たれる。平坦性を要しない。
+\item
+  全生成矢の重みは正、微分は重みを保存。重み $n$ の道は長さ $\leq n$、個数有限、コホモロジー次数の絶対値 $\leq n$。道が整数基底。端点分解も微分で保存。
+\item
+  $c(c-ab)-b(b-ab)=(c-b)(c+b-ab)\leq0$。後者の第2因子は $b\leq c\leq ab/2$ から非正。$C\leq a^2-(a-2)b^2\leq a^2(3-a)\leq0$。
+\item
+  $P-ab/2=((a-4)(b-4)-4)/2\geq0$（$a,b\geq6$）。
+\item
+  $b=5$：$P=11,\ \lfloor25/2\rfloor=12$。$b=6$：$P=14,\ \lfloor30/2\rfloor=15$。$b=7$：$P=17,\ \lfloor35/2\rfloor=17$。$b\geq8$：$3b-4\geq5b/2$。
+\item
+  $d=1$ は356から $b-5$ 回。$d\geq2$ は357から2色 $m=d-2$、1色 $n=b-d-3$ 回。$5+m+n=b,\ 7+2m+n=c$。$d\leq\lfloor b/2\rfloor$ より $n\geq b-\lfloor b/2\rfloor-3\geq0$（$b\geq5$）、$m\geq0$ は $d\geq2$ から従う。
+\item
+  $(3,9,13)$：$d=4,m=2,n=2$。$357\to(3,7,11)\to(3,9,13)$（357は型の略記）。$(4,7,13)$：447から2色3回。$(5,6,15)$：巡回順 $(5,9,4)$ の第5種を3色2回、$(5,12,5)\to(5,15,6)$。昇順に戻す。
+\item
+  $(3,6,15)\to(3,3,6)\to(3,3,3)$、$C=0$、存在。$(3,3,5)\to(3,3,4)$、$C=-2$、非存在。
+\item
+  $\forall k\ \exists W_k$ と $\exists W_{\mathbb Z}\ \forall k$ の順序は異なる。後者は同じ整数係数を使い、固定重みの分裂を適用できる。前者だけでは共通の整数係数例は自動的に出ない。
+\item
+  345：99条件から31段のcolon等式、命題5.2のTor二重帰納とbar比較で全次数。346：整数モニックGröbner基底、全重なり、有限状態のHilbert級数の比較（Cayley--Hamilton）、全状態延長と標準ポテンシャル複体判定から全次数。有限体を数個試すこととは異なる。
+\item
+  必要：命題3.1と334の普遍障害を変異で移送。十分：数値降下、reduced の分割、PBW・架橋・345・346、逆整数変異で共通例を得る。整数拡張：各重み成分に命題5.4。逆向きは $R=k$。
+\end{enumerate}

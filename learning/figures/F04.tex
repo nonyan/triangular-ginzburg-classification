@@ -1,0 +1,8 @@
+\begin{tikzpicture}\node[box] (n0) {$M$：通常矢の隣接行列};
+\node[box,below=6mm of n0] (n1) {$D(t)=I-Mt+M^{\mathsf T}t^2-It^3$};
+\draw[arr] (n0) -- (n1);
+\node[box,below=6mm of n1] (n2) {$F(t)=D(t)^{-1}$};
+\draw[arr] (n1) -- (n2);
+\node[box,below=6mm of n2] (n3) {正則ならば $H(t)=F(t)$};
+\draw[arr] (n2) -- (n3);
+\end{tikzpicture}

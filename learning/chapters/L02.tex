@@ -1,0 +1,146 @@
+\chapter{L02 Ginzburg dg代数と重み別複体}
+対象：Computational v0.10-review §2.1、定義2.1・補題2.2--2.4。前提：L01。本文は非完備道代数を基本とする。以下の111型の明示サイクルは本文の必要条件を理解するための追加教材。
+\section{1. 二種類の次数を区別する}\label{L02:ux4e8cux7a2eux985eux306eux6b21ux6570ux3092ux533aux5225ux3059ux308b}
+
+\begin{bookstatement}{定義（Ginzburg dg代数の基礎次数付き代数）}
+$\Gamma_W$ の基礎次数付き代数は、以下の拡大箙の自由道代数とする。生成元は通常矢 \(u\)、逆矢 \(u^*\)、頂点ループ \(t_i\) である。\(u^*\) は形式的な逆向きの矢であり、\(u\) の乗法逆元ではない。
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2857}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+生成元
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+始終点
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+cohomological degree \(|\cdot|\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+補助重み \(\mathrm{wt}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(u\) & \(i\to j\) & 0 & 1 \\
+\(u^*\) & \(j\to i\) & $-1$ & 2 \\
+\(t_i\) & \(i\to i\) & $-2$ & 3 \\
+\end{longtable}
+
+道のコホモロジー次数と補助重みは各生成元の値の和とし、頂点冪等元はともに0とする。
+\end{bookstatement}例えば \(ut_j\) は次数 $-2$、重み4、道長2。\(u^*u\) は次数 $-1$、重み3、道長2。従って重みと道長は一般に異なる。本教材は weight-graded quiver の独立な重み付けを扱う第四論文ではなく、第一論文の補助重みに限定する。
+\section{2. 微分と符号}\label{L02:ux5faeux5206ux3068ux7b26ux53f7}
+
+\[\begin{gathered}
+du=0,\qquad du^*=\partial_uW,\\
+dt_i=\sum_{s(u)=i}uu^*-\sum_{t(u)=i}u^*u.
+\end{gathered}\]
+
+$d(e_i)=0$ とし、積への拡張は次数付き Leibniz 則 \(d(fg)=d(f)g+(-1)^{|f|}f\,d(g)\) による。\(d\) は次数を1上げ、補助重みと端点を保存する。例えば \(d(u^*v^*)=(\partial_uW)v^*-u^*(\partial_vW)\)。\(d(ut_j)=u\,dt_j\)。
+
+\begin{bookstatement}{命題（微分の平方零性）}
+\(d^2=0\)。
+\end{bookstatement}
+\begin{proof}
+通常矢では明らか。逆矢では \(d^2u^*=d(\partial_uW)=0\)。頂点ループでは
+
+\[d^2t_i=\sum_{s(u)=i}u\partial_uW-\sum_{t(u)=i}(\partial_uW)u=0\]
+
+が L01 の巡回恒等式から従う。Leibniz 則を二回適用すると混合項の符号が相殺し、\(d^2(fg)=d^2(f)g+f d^2(g)\)。従ってすべての道で零。標数2でも成立する。\end{proof}
+\section{3. コホモロジーと正則性}\label{L02:ux30b3ux30dbux30e2ux30edux30b8ux30fcux3068ux6b63ux5247ux6027}
+
+\(H^j(\Gamma_W)=\ker(d:\Gamma_W^j\to\Gamma_W^{j+1})/\operatorname{im}(d:\Gamma_W^{j-1}\to\Gamma_W^j)\)。
+
+次数 $0$の道は通常矢だけからなり、次数 $-1$の道は逆矢ちょうど一本と通常矢からなる。従って次数 $-1$の微分の像は巡回微分の生成する両側イデアルに一致する。このため \(H^0(\Gamma_W)=A_W\)。
+
+\begin{bookstatement}{定義（原論文2.1：Ginzburg正則性）}
+斉次三次ポテンシャル $W$ が Ginzburg 正則であるとは、任意の整数 $j<0$ について $H^j(\Gamma_W)=0$ が成立することをいう。
+\end{bookstatement}微分が零になることでも、\(A_W\) が零になることでもない。負次数にサイクルがあっても境界なら問題はない。
+\section{4. 固定重み・端点の有限複体}\label{L02:ux56faux5b9aux91cdux307fux7aefux70b9ux306eux6709ux9650ux8907ux4f53}
+
+\(K^j_{q,rs}=e_r(\Gamma_W^j)_q e_s\) とおく。各生成元の重みは正なので、重み \(q\) の道は高々 \(q\) 個の生成元からなる。有限本の矢しかないから \(K^j_{q,rs}\) は有限次元。さらに次数は \(-q\le j\le0\) の範囲にある。微分は固定重み・端点内の線形写像なので、通常の行列で計算できる。
+
+\(h^j=\dim K^j-\operatorname{rank}d^j-\operatorname{rank}d^{j-1}\) は rank-nullity と \(d^2=0\) から従う。全ての重み・端点について負次数の \(h^j=0\) なら正則。有限個だけの確認では足りない。
+
+\begin{bookstatement}{補題（原論文2.2）}
+体拡大の前後で正則性は同値であり、完備版と非完備版の正則性も同値である。
+\end{bookstatement}
+\begin{proof}
+体拡大 $k\subseteq k'$ は平坦かつ忠実なので、各固定重み・端点の複体について
+\[H^j(K^\bullet_{q,rs}\otimes_k k')\simeq H^j(K^\bullet_{q,rs})\otimes_k k'\]
+が成立する。完備化については生成元長 \(\ell\) に対して \(\ell\le q\le3\ell\) なので、重みでの完備化と道長での完備化は一致する。固定重み複体の直積を取っても核・像は成分ごと（各成分の前像を選ぶ）であり、正則性は非完備版と同値である。
+\end{proof}
+図~\ref{fig:F03}（F03）を参照。
+\BookFigure{F03}{生成元の次数と重み：微分は重みを保存する}{\FloatBarrier}
+\section{5. 111型の手計算：重み3では完全だが重み4ではない}\label{L02:ux578bux306eux624bux8a08ux7b97ux91cdux307f3ux3067ux306fux5b8cux5168ux3060ux304cux91cdux307f4ux3067ux306fux306aux3044}
+
+\(W=xyz\) とすると \(dx^*=yz,dy^*=zx,dz^*=xy\)、\(dt_0=xx^*-z^*z,dt_1=yy^*-x^*x\)。
+
+重み3・端点 \(0\to0\) では
+
+\[0\longrightarrow kt_0\xrightarrow{(1,-1)^{\mathsf T}} k(xx^*)\oplus k(z^*z)\xrightarrow{(1,1)} k(xyz)\longrightarrow0.\]
+
+両写像の階数は任意の体上で1。真ん中の核は \((1,-1)\) の張る直線、最後の写像は全射なので完全である。
+
+重み4・端点 \(0\to1\) では次数 $-2$の基底を \((xt_1,t_0x,z^*y^*)\)、次数 $-1$の基底を \((xx^*x,xyy^*,z^*zx)\)、次数 $0$の基底を \((xyzx)\) とする。次数 $-3$以下は零。
+
+\[0\longrightarrow k^3\xrightarrow{\begin{pmatrix}-1&1&0\\1&0&1\\0&-1&-1\end{pmatrix}}k^3\xrightarrow{(1,1,1)}k\longrightarrow0.\]
+
+二次小行列式に \(\pm1\) があり、列の和には関係がある（第一列＋第二列＝第三列）。従って最初の行列は任意標数で階数2、次は階数1。\(H^{-1}=H^0=0\) だが \(H^{-2}\) は1次元。具体的には
+
+\[\boxed{xt_1+t_0x-z^*y^*}\]
+
+がサイクルである。次数 $-3$の道がないので境界ではない。この例は \(W=xyz\) の非正則性を全標数で証明する（111型の任意の非零ポテンシャルは係数の単元倍で基底変換により同じ形）。\(W=0\) では逆矢自体が重み2で非境界サイクルとなる。
+\section{6. flattening と重み2（原論文補題2.3）}\label{L02:flattening-ux3068ux91cdux307f2ux672cux6587ux88dcux984c2.3}
+
+重み2・端点 \(0\to2\) の複体は
+
+\[0\to Z^*\xrightarrow{m_W}X\otimes_k Y\to0,\qquad m_W(z_l^*)=\sum_{i,j}T_{ijl}x_i y_j.\]
+
+ここで \(Z^*\) は逆矢空間（\(Z^\vee\) と同一視）。\begin{bookstatement}{補題（原論文2.3）}
+正則なら三方向の flattening はすべて単射である。
+\end{bookstatement}
+\begin{proof}
+重み2の次数 $-2$ の項は零であるから、$\ker m_W$ はそのまま $H^{-1}(\Gamma_W)_{2,02}$ である。正則性よりこれは零である。残りの方向も巡回置換で従う。
+\end{proof}この条件を concise と呼ぶ。例えば111型の \(W=xyz\) は concise だが正則ではない。必要条件と十分条件を混同しない。
+
+346型の定理8.2では、同じ方向の巡回微分の支持が互いに交わらず、すべて非零（各係数は1）なので三つの flattening は任意標数で単射。重み2の零次コホモロジーの次元は \(ab-c=6,bc-a=21,ca-b=14\)。全次数正則性は L04--06 の証明書が必要である。
+\section{7. 反転（原論文補題2.4）}\label{L02:ux53cdux8ee2ux88dcux984c2.4}
+
+\begin{bookstatement}{補題（原論文2.4）}
+全矢の反転と巡回語の逆順化は正則性を保存する。
+\end{bookstatement}
+\begin{proof}
+次数付き反対代数では積を \(f\cdot_{\rm op}g=(-1)^{|f||g|}gf\) とする。反転先の生成元を \(\bar u,\bar u^*,\bar t_i\) と書き、\(\rho(u)=\bar u,\rho(u^*)=\bar u^*,\rho(t_i)=-\bar t_i\) とする。\(\rho(ab)=(-1)^{|a||b|}\rho(b)\rho(a)\) で延長すれば二度反転して恒等となる。通常矢と逆矢で微分と可換であり、ループでは
+
+\[\rho(dt_i)=\sum_{s(u)=i}\bar u^*\bar u-\sum_{t(u)=i}\bar u\bar u^*=-d\bar t_i=d\rho(t_i).\]
+
+さらに \(p=|a|,q=|b|\) として、各因子で \(\rho d=d\rho\) を仮定すると
+
+\[\begin{aligned}
+\rho(d(ab))&=(-1)^{pq+q}\rho(b)d\rho(a)+(-1)^{pq}d\rho(b)\rho(a)\\
+&=d\rho(ab).
+\end{aligned}\]
+
+道長の帰納法で全体に成立する。従って \(\Gamma_W^{\mathrm{op,gr}}\simeq\Gamma_{\bar W}\) は dg 代数の同型であり、正則性を保存する。巡回置換と合わせて辺の本数の任意の置換が許される。普通の反対代数 \(E^{\mathrm{op}}\)（L07）と区別する。
+\end{proof}
+\section{演習}\label{L02:ux6f14ux7fd2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  111型の $W=xyz$ で $x^*z^*$ は接続するか。接続するなら端点・重み・次数・微分を求める。
+\item
+  第5節の重み3・端点 $0\to0$ の複体が標数2でも完全な理由を説明する。
+\item
+  111型の $W=xyz$ に対し、第5節の重み4・端点 $0\to1$ のサイクル $xt_1+t_0x-z^*y^*$ の微分を直接計算し、境界でない理由を説明する。
+\item
+  111型で $W=0$ としたときの重み2での負コホモロジーを計算する。
+\item
+  346型で \(Z^*\to X\otimes Y\) の六つの像を求め、任意標数で独立なことを示す。
+\end{enumerate}
+
+コード：\texttt{check\_intro.py} の \texttt{paths} は道の列挙、\texttt{diff} は微分、\texttt{complex} は有理数体・指定素体上の階数計算を行う。全標数の証明とは別の補助検算である。

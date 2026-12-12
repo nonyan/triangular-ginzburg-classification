@@ -1,0 +1,101 @@
+\chapter{L06 標準ポテンシャル複体とその完全性}
+\begingroup
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+対応：Computational v0.10-review §5.4、命題5.3の前半、§8.2。L01--05を前提とする。道の積は左から右。以下 $k$ は体、$S=\bigoplus_i ke_i$。テンソル積は特記しない限り $S$ 上。
+\section{1. 何を証明したいのか}\label{L06:ux4f55ux3092ux8a3cux660eux3057ux305fux3044ux306eux304b}
+
+L05では346型の通常Jacobian代数 $A$ の Hilbert 行列 $H$ と右消滅空間 $K$ を計算した。なぜこれで dg 代数の負コホモロジーの消滅を導けるのか。橋渡しは左 $A$ 加群の標準複体である。
+
+完全列とは各位置で「入ってくる写像の像＝出ていく写像の核」が成立する列である。合成が零であること（複体）だけでは完全とは限らない。例えば $0\to k\to k^2\to k\to0$ で両写像が零なら、交代次元は零でも完全でない。
+
+\section{2. 生成元・関係・関係間の関係}\label{L06:ux751fux6210ux5143ux95a2ux4fc2ux95a2ux4fc2ux9593ux306eux95a2ux4fc2}
+
+$V$ を通常矢の空間、$T=T_S(V)=kQ$、$R\subset V\otimes_S V$ を巡回微分の張る空間、$I=TRT$、$A=T/I$ とする。以下、特に断らない限り $W$ が concise、すなわち三方向の flattening が単射であると仮定する（従って全巡回微分が独立）。$C_0=S,C_1=V,C_2=R$ とし、$C_3=\bigoplus_i ke_i$ を内部次数3に置き、各頂点 $i$ の巡回表示
+\[
+c_i=\sum_{s(u)=i}u\otimes\partial_u W
+=\sum_{t(v)=i}\partial_v W\otimes v
+\]
+により $(V\otimes_S R)\cap(R\otimes_S V)$ へ埋め込む。各頂点には非零の巡回微分があり、始点が異なれば別成分なので単射である。
+
+標準複体は
+\[
+0\to A\otimes_S C_3\xrightarrow{d_3} A\otimes_S R\xrightarrow{d_2} A\otimes_S V\xrightarrow{d_1}A\xrightarrow{\epsilon}S\to0.
+\]
+右因子の内部次数は順に $3,2,1,0$。微分は次の通りである。
+\begin{gather*}
+d_1(a\otimes u)=au,\qquad d_2(a\otimes r)=\sum au\otimes v\quad\left(r=\sum u\otimes v\right),\\
+d_3(a\otimes e_i)=\sum_{s(u)=i}au\otimes\partial_uW.
+\end{gather*}
+最後の式で $a$ の終点は $i$。$\epsilon$ は長さ正の道を零にする。各写像は左 $A$ 線形かつ内部次数0。右端点も保存する。$A\otimes_S V$ は生成元、$A\otimes_S R$ は関係、$A\otimes_S C_3$ はポテンシャルの巡回恒等式による関係間の関係を記録する。
+
+$d_1d_2(a\otimes r)=ar=0$。$d_2d_3$ は $c_i$ を $R\otimes_S V$ の表示で読めば、左の積に $R$ が現れるので零。$\epsilon d_1=0$。よって複体である。
+
+\section{3. 右側は常に完全：商空間による証明}\label{L06:ux53f3ux5074ux306fux5e38ux306bux5b8cux5168ux5546ux7a7aux9593ux306bux3088ux308bux8a3cux660e}
+
+$T_+$ を正次数部分とする。最後の矢を分離すると $T\otimes_S V\simeq T_+$。$S$ は半単純なのでテンソル積は完全、従って
+\[
+A\otimes_S V\simeq T_+/(IV).
+\]
+ここで $IV$ は $I$ の元に最後の矢を掛けた空間である。$d_1$ は $A$ への商写像の制限だから核は $I/IV$。$d_2$ の像は $(TR+IV)/IV$。実際、$a$ の持ち上げ $\widetilde a\in T$ を取ると、$d_2(a\otimes r)$ は $\widetilde a r$ の剰余類に対応する。
+
+$I=TR+IV$ を示せばよい。$I$ の生成元の倍数 $arb$ に対し、$b$ が長さ0なら $TR$、長さ正なら $b=b'v$ と書けて $(arb')v\in IV$。逆包含は $I$ が両側イデアルであることから明らか。よって $d_1$ の核と $d_2$ の像は等しい。$A$ の位置も $\epsilon$ の核が $A_+$ なので完全。$\epsilon$ は全射である。
+
+注意：ここではまだ $A\otimes_S R$ の位置での完全性は分かっていない。
+
+\section{4. 左端の核と右消滅空間}\label{L06:ux5de6ux7aefux306eux6838ux3068ux53f3ux6d88ux6ec5ux7a7aux9593}
+
+\[
+K=\{a\in A\mid aV=0\}.
+\]
+各右端点 $i$ について $d_3(a\otimes e_i)=\sum_{s(u)=i}au\otimes\partial_uW$。concise により $\partial_uW$ は独立だから、これが零であることと全ての出矢で $au=0$ であることが同値。端点ごとに分ければ $\ker d_3\simeq K(-3)$ となる（内部次数を3だけ上げる。L08のシフト規約）。$K$ を「右socle」と呼ぶ場合があるが、本稿で使うのは明示した消滅空間である。一般の無限次元代数の socle の議論は不要。
+
+\section{5. Euler等式の役割}\label{L06:eulerux7b49ux5f0fux306eux5f79ux5272}
+
+$H=H_A(t)$、$M$ を通常矢の隣接行列とする。$C_3$ の端点は対角、$R$ の隣接行列は $M^{\mathsf T}$（各矢の反対向きの二次関係）。よって $A\otimes_S C_j$（$j=3,2,1,0$）の Hilbert 行列は順に $t^3H,t^2HM^{\mathsf T},tHM,H$。$S$ の Hilbert 行列は $I_3$。
+
+\begin{bookstatement}{標準複体の完全性判定（命題5.3の前半）}
+$W$ が concise であり、$HD=I_3$ かつ $K=0$ ならば標準複体は完全である。ただし $D=I_3-Mt+M^{\mathsf T}t^2-I_3t^3$ とする。
+\end{bookstatement}
+\begin{proof}
+固定内部次数と端点では全項が有限次元である。右側の完全性から、残るホモロジーを $E_2,E_3$ とすると
+\begin{gather*}
+HD-I_3=H_{E_2}-H_{E_3},\\
+H_{E_3}=t^3H_K.
+\end{gather*}
+従って $HD=I_3$ かつ $K=0$ なら $H_{E_2}=0$。各係数が次元なので $E_2=0$。これで完全性が成立する。
+\end{proof}
+$HD=I_3$ だけからは $E_2$ と $E_3$ の各内部次数・端点成分の次元が等しいと言えるだけである。
+図~\ref{fig:F08}（F08）を参照。
+\BookFigure{F08}{標準複体の完全性：右側は既知，左側を二条件で制御}{}
+
+\section{6. 111型の手計算：何が失敗するか}\label{L06:ux578bux306eux624bux8a08ux7b97ux4f55ux304cux5931ux6557ux3059ux308bux304b}
+
+$W=xyz$、$x\colon0\to1$、$y\colon1\to2$、$z\colon2\to0$ とする。$R=\langle yz,zx,xy\rangle$、$A=S\oplus V$（長さ2以上は零）。concise だが $K=V$。内部次数3、$0\to0$ の標準複体では $A\otimes_S C_3$ の基底 $e_0\otimes e_0$、$A\otimes_S R$ の基底 $x\otimes yz$。$d_3$ はこの二つを同型で結び、他の項は零。内部次数4、$0\to1$ では $A\otimes_S C_3$ の基底 $x\otimes e_1$ のみ、$d_3=0$（$xy=0$）。よって左端ホモロジーは $k$。
+
+また $M^3=I_3$、$M^{\mathsf T}=M^2$ なので $H=I_3+Mt$、$HD-I_3=-Mt^4$。上記のホモロジーと一致する。L02の重み4の Ginzburg の $H^{-2}$ と、標準複体の $E_3$ は別物であり、次数を同一視してはならない。L07で両者を Koszul 性を介して結ぶ。
+
+\section{7. 346型への適用}\label{L06:ux578bux3078ux306eux9069ux7528}
+
+L04で13本の巡回微分は先頭語相異なることを確認したので concise。L05で36状態の正常語計数と9次元の Euler 漸化式から $HD=I_3$ を証明し、全状態の右延長と最大語の論証から $K=0$ を得た。従って標準複体は完全である。ここまでの議論には Calabi--Yau 代数の一般論は不要。残るのは「標準複体完全ならばGinzburg正則」の証明であり、次の L07 の課題。
+
+\section{演習 L06（解答は巻末）}\label{L06:ux6f14ux7fd2-l06ux89e3ux7b54ux306fux5225ux30d5ux30a1ux30a4ux30eb}
+
+\begin{enumerate}
+\item $0\to k^2\to k^5\to k^3\to0$ が複体で、左が単射、右が全射とする。完全性を示せ。
+\item $c_i\in(V\otimes_S R)\cap(R\otimes_S V)$ を使って $d_2d_3=0$ を示せ。
+\item $I=TR+IV$ を元の道の長さで証明せよ。$IV=I$ としてよいか。
+\item concise の仮定から $\ker d_3\simeq K(-3)$ が従う理由を説明せよ。
+\item concise と $HD=I_3$ を仮定する。Euler等式だけから何が従うか。$K=0$ を追加する役割を述べよ。
+\item 111型の内部次数4、端点 $1\to2$ の左端ホモロジーを計算せよ（$W=xyz$）。
+\item 346型の証明書のどの結果を使って命題5.3の仮定を満たすか、三つ挙げよ。
+\end{enumerate}
+
+
+\par
+\endgroup

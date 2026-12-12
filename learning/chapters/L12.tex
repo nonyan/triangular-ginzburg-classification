@@ -1,0 +1,143 @@
+\chapter{L12 整数係数への拡張・全領域被覆}
+対象：第一論文 Computational v0.10-review 定理1.1、命題3.1--3.2、補題3.3、系4.5、命題5.4、定理6.2、命題7.1・系7.2、定理8.1--8.2、第9--10節。L01--L11の総合章。ここでの図式・分裂の具体例は教材用の補足であり、論文本体の新規定理ではない。
+\section{1. 主定理の三条件と量化順序}\label{L12:ux4e3bux5b9aux7406ux306eux4e09ux6761ux4ef6ux3068ux91cfux5316ux9806ux5e8f}
+
+\begin{bookstatement}{定理1.1（主定理）}
+正整数 $a,b,c$ と体 $k$ に対し、$C=a^2+b^2+c^2-abc$ とおく。次は同値である。
+\begin{enumerate}[label=(\arabic*)]
+\item $Q(a,b,c)$ 上に Ginzburg 正則な三次ポテンシャルが存在する（体 $k$ 上）。
+\item $C\leq0$ かつ $C\ne-2$。
+\item 一つの整数係数三次ポテンシャル $W$ が存在し、任意の可換環 $R$ への係数拡大 $W_R$ に対して負コホモロジーが零、$H^0$ の各内部重み成分が有限自由 $R$ 加群となる。
+\end{enumerate}
+\end{bookstatement}
+
+(3) は「各体ごとに $W$ を選べる」より強い。$\exists W_{\mathbb Z}\ \forall R$ という順序である。整数係数の任意の $W$ が正則であるという意味ではない。また $H^0$ 全体の有限生成性を意味しない。
+\section{2. なぜ整数上の完全性だけでは不十分か}\label{L12:ux306aux305cux6574ux6570ux4e0aux306eux5b8cux5168ux6027ux3060ux3051ux3067ux306fux4e0dux5341ux5206ux304b}
+
+複体 $0\to\mathbb Z\xrightarrow{p}\mathbb Z\to0$（次数 $-1,0$、$p$ は素数）は $H^{-1}=0$ だが、$H^0=\mathbb Z/p\mathbb Z$。$\mathbb F_p$ へ係数拡大すると微分が零となり、$H^{-1}=\mathbb F_p$ が現れる。$\mathbb Z$ 上の完全列を tensor で保つには平坦性などの条件が要る。任意の可換環 $R$ は $\mathbb Z$ 上平坦とは限らない。有限個の素数だけで確認する場合にも、未検査素数 $p$ を選べば同様の反例となる。
+\section{3. Smith標準形と分裂}\label{L12:smithux6a19ux6e96ux5f62ux3068ux5206ux88c2}
+
+有限自由整数加群間の写像 $d:\mathbb Z^m\to\mathbb Z^n$ は、整数の可逆基底変換で $\operatorname{diag}(s_1,\ldots,s_r,0,\ldots)$ にできる（$s_i>0$、$s_i\mid s_{i+1}$）。$\mathbb Q$ 上の単射性から $r=m$。各 $\mathbb F_p$ 上の単射性から $p\nmid s_i$ が全素数について成り立つ。従って $s_i=1$。像は直和因子で、余核も自由である。従って任意の体で単射であることは、整数上で単射かつ余核が自由であることと同値である。検査する体は $\mathbb Q$ と全素数 $p$ に対する $\mathbb F_p$ で十分である。L08で用いた $\pm1$ の最大小行列式は十分条件であり、必要ではない（列 $(2,3)^{\mathsf T}$ など）。
+
+\begin{bookstatement}{命題（現行稿5.4）}
+$K^\bullet$ を非正次数の有界有限自由整数複体とする。各体への係数拡大後 $H^j(K^\bullet\otimes_{\mathbb Z}k)=0$ ($j<0$) ならば、$K^\bullet$ は次数0の有限自由加群と有限個の可縮二項複体との直和に複体として同型。
+\end{bookstatement}
+\begin{proof}
+最小非零次数 $j<0$ を取る。入る項がないので $H^j(K^\bullet\otimes k)=\ker(d^j\otimes k)=0$。前段のSmith標準形の議論を $d^j$ に適用して $K^{j+1}=\operatorname{im}d^j\oplus L$ と分解する。$d^j$ は $K^j\to\operatorname{im}d^j$ の同型。$d^{j+1}d^j=0$ により次の微分は $\operatorname{im}d^j$ 上零。従ってこの二項は複体の直和因子となる。残りも有限自由複体で、全体と可縮複体との直和分解は任意の体上でも成立するから、残りの負コホモロジーも零。最小次数を上げて繰り返せば有限回で次数0のみになる。負項が最初からなければ自明。\end{proof}
+
+二項の微分を恒等写像とすれば、逆向きの恒等写像を contracting homotopy として $dh+hd=\mathrm{id}$。任意の可換環への tensor はこの等式を保つ（平坦性不要）。従って任意 $R$ 上の $H^j$ ($j<0$) は零で $H^0$ は自由。基底や分裂は非標準的であるが、コホモロジーは標準的。環としての積を保存する分裂は主張しない。
+\section{4. 手計算例と contracting homotopy}\label{L12:ux624bux8a08ux7b97ux4f8bux3068-contracting-homotopy}
+
+次数 $-2,-1,0$ に $\mathbb Z,\mathbb Z^2,\mathbb Z^2$ を置き、
+
+\[d^{-2}=\begin{pmatrix}2\\3\end{pmatrix},\qquad d^{-1}=\begin{pmatrix}-3&2\\-6&4\end{pmatrix}.\]
+
+積 $d^{-1}d^{-2}=0$。中間の基底を $(2,3),(-1,-1)$ とすると行列式1、終端の基底を $(1,2),(0,1)$ とすると行列式1。新基底では
+\[d^{-2}=\begin{pmatrix}1\\0\end{pmatrix},\qquad d^{-1}=\begin{pmatrix}0&1\\0&0\end{pmatrix}.\]
+従って二つの恒等二項と次数0の $\mathbb Z$ に分かれる。
+
+元の座標で
+\[\begin{gathered}h^{-1}(u,v)=v-u,\qquad h^0(s,t)=(-s,-s),\\ \pi^0(s,t)=t-2s,\qquad \iota^0(r)=(0,r).\end{gathered}\]
+全次数で $dh+hd=\mathrm{id}-\iota\pi$ が成り立つ（例えば次数 $-1$ で $(2,3)(v-u)+(3u-2v,3u-2v)=(u,v)$）。よって $\mathbb Z/4\mathbb Z,\mathbb Z/6\mathbb Z$ でも分裂する。\texttt{check\_L12.py} はこれらを整数行列の恒等式として確認する。
+図~\ref{fig:F22}（F22）を参照。
+\BookFigure{F22}{整数複体の基底変換後の分裂：二つの恒等写像と自由余核}{}
+\section{5. Ginzburg複体への適用}\label{L12:ginzburgux8907ux4f53ux3078ux306eux9069ux7528}
+
+L02の補助重み：通常矢1、逆矢2、ループ3。微分は補助重みを保つ。重み $n$ の道は長さ $\leq n$、有限個の矢と頂点しかないので有限個。各道の次数は非正、固定重みでは有限範囲にある。よって各重み・端点成分は有界有限自由整数複体。各体上正則な同じ $W_{\mathbb Z}$ を得たならば命題5.4を成分ごとに適用できる。任意 $R$ への拡大と微分の一致は巡回微分の整数係数式から従う。直和としての全負コホモロジーも零。さらに各重みの $H^0$ の自由階数は体への係数拡大で得られる次元に一致し、正則性の下で L03 の Euler 逆行列の該当係数に等しい（端点別）。完備版に関する議論はL10に従い、ここでは固定重みの非完備複体を用いる。
+\section{6. 必要条件の合成}\label{L12:ux5fc5ux8981ux6761ux4ef6ux306eux5408ux6210}
+
+命題3.1（L03のHilbert級数とL10第4節）：正則なら $C\leq0$。系4.5（L11）：$C=-2$ なら補題3.3の降下で334型に至る。命題3.2（L10）の正則性保存を逆に用いると、334型の普遍非存在に反する。従って $C\ne-2$。正則な場合に限る主張と、任意のテンソルで成り立つ334型の障害を区別する。
+\section{7. reduced 領域の分割（L09との接続）}\label{L12:reduced-ux9818ux57dfux306eux5206ux5272l09ux3068ux306eux63a5ux7d9a}
+
+$C\leq0$ の型は $3\leq a\leq b\leq c$、$2c\leq ab$ に降下する（L10）。逆にこの reduced 領域では $C\leq a^2-(a-2)b^2\leq0$。$C=-2$ は334のみ。PBW上限 $P=(a-2)(b-2)+2$ と reduced 上限 $\lfloor ab/2\rfloor$ を比較する。
+
+\begin{itemize}
+\tightlist
+\item
+  $a\geq6$：$P-ab/2=((a-4)(b-4)-4)/2\geq0$。すべてPBW。
+\item
+  $a=5$：$P=3b-4$。$b\geq7$ なら $\lfloor5b/2\rfloor\leq P$（$b=7$ では $17=17$、$b\geq8$ は実数の不等式）。$b=5,6$ の例外は $(5,5,12),(5,6,15)$ のみ。
+\item
+  $a=4$：$P=2b-2$、上限 $2b$。例外は $c=2b-1,2b$。
+\item
+  $a=3$：$P=b$、上限 $b+\lfloor b/2\rfloor$。$c=b$ はPBW。$b=3$ で残る334は除外。$b=4$ の残り345,346は境界例（L08,L04--L07）。$b\geq5$ の残りは架橋構成。
+\end{itemize}
+
+この場合分けは互いに素で全領域を覆う。正則性の判定は数値だけで自明になるのではなく、各領域を対応する構成定理に帰着させた結果である。
+図~\ref{fig:F23}（F23）を参照。
+\BookFigure{F23}{reduced 領域の格子点と構成法（有限断面）。非存在点は334，境界例は345・346，$a=5$ の架橋点は $(5,5,12),(5,6,15)$}{}
+\FloatBarrier
+\section{8. 五開始例から全架橋領域へ}\label{L12:ux4e94ux958bux59cbux4f8bux304bux3089ux5168ux67b6ux6a4bux9818ux57dfux3078}
+
+論文7.3の順序は $(X,Z,Y)$ なので、以下では昇順 $(a,b,c)$ に戻して書く。架橋で $X$ は固定、$Y$ は1増え、$Z$ は $|L|$ 増える。
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+開始例の番号 & 昇順の型 & 許されるサイズ & 拡大先 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & $(3,5,6)$ & 1 & $(3,5+n,6+n)$ \\
+2 & $(3,5,7)$ & 1,2 & $(3,5+m+n,7+2m+n)$ \\
+3 & $(4,4,8)$ & 2 & $(4,4+n,8+2n)$ \\
+4 & $(4,4,7)$ & 2 & $(4,4+n,7+2n)$ \\
+5 & $(4,5,9)$ & 3 & $(5,4+n,9+3n)$ ($n=1,2$ の場合は昇順) \\
+\end{longtable}
+
+第5種の実際の固定 $X$ は5で、開始時の巡回順 $(X,Z,Y)=(5,9,4)$。開始例の昇順表示では $X$ は最小成分ではない。この点に注意する。各拡大の許容リストが保存されることは命題7.1の核心である。
+
+第2種で $d=c-b\geq2$ とすると $m=d-2$、$n=b-d-3$。$d\leq\lfloor b/2\rfloor$、$b\geq5$ から $m,n\geq0$（$b=5$ では $n=0$、$b\geq6$ では $b-\lfloor b/2\rfloor\geq3$）。$d=1$ なら第1種を $b-5$ 回。$a=4$ の例外は第4種・第3種を $b-4$ 回。$a=5$ の二例は第5種を1,2回。拡大回数が0の場合は開始例自体。すべて整数係数の同一例で各体上正則（系7.2）。
+
+例：$(3,10,15)$ は $d=5$、$m=3,n=2$。第2種357から2色を3回、1色を2回用い、$(3,8,13)$ を経由し $(3,10,15)$ に至る。中間型が reduced であることは必要ない。実際 $(3,8,13)$ は $26>24$ なので reduced でないが、架橋保存は数値降下条件を要求しない。
+\section{9. 主定理の完全な組立て}\label{L12:ux4e3bux5b9aux7406ux306eux5b8cux5168ux306aux7d44ux7acbux3066}
+
+$(1)\Rightarrow(2)$：第6節。$(2)\Rightarrow(3)$：数値降下→reduced 型→第7--8節のいずれかの構成（PBW、架橋、345、346）により全ての体上正則な整数係数ポテンシャル→降下経路の逆順に命題3.2の整数変異と置換を適用→同じ整数係数例を元の型に構成→第5節の成分ごとの分裂→任意の可換環。$(3)\Rightarrow(1)$：$R=k$ を選ぶ。
+
+重要：Keller--Yangの定理を任意の可換環へ拡張したのではない。整数変異の商基底を固定して各体に定理を適用し、最後に分裂で任意の環へ移る。変異を戻す順序は降下の逆順で、単に数値の符号を変える操作ではない。
+図~\ref{fig:F24}（F24）を参照。
+\BookFigure{F24}{主定理の十分性：数値降下から任意の可換環へ}{}
+\FloatBarrier
+\section{10. 有限証明書と再現の境界}\label{L12:ux6709ux9650ux8a3cux660eux66f8ux3068ux518dux73feux306eux5883ux754c}
+
+論文第10節の証明に必要な三入力は 345\_signed.json（31段、99階数条件）、bridge\_direct.json（五開始例、144段、6橋指定）、id204.json（29規則、47重なり、36状態、45係数×9端点、全状態延長）。有限入力は一般定理の仮定を満たすことを検証する。一般定理が全次数・任意回数の結論を保証する。
+
+本章の check\_coverage.py は有限数値型の診断、check\_L12.py は分割の全範囲を限定して検査し、構成回数と分裂行列恒等式を補助検証する。いずれも一般証明の代替ではない。現行の主検証器を再実行するなら、現行稿配布ディレクトリ直下で第10節の4コマンドを用いる（L12では主検証器の再実行は行わない）。
+\section{11. 演習（巻末解答）}\label{L12:ux6f14ux7fd2ux89e3ux7b54ux5225ux518a}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  $p$ 倍二項複体を $\mathbb Q,\mathbb F_p,\mathbb F_q$（$q$ は $p$ と異なる素数）, $\mathbb Z/p^2\mathbb Z$ で調べよ。
+\item
+  任意の体への係数拡大後に単射となる整数行列の余核が自由となる理由を Smith 標準形で示せ。
+\item
+  列 $(2,3)^{\mathsf T}$ に対し単位成分がないのに像が直和因子であることを基底で示せ。
+\item
+  命題5.4の証明の帰納変数と残余複体が仮定を満たす理由を説明せよ。
+\item
+  第4節の $h,\pi,\iota$ の恒等式を次数ごとに計算せよ。
+\item
+  その恒等式が $\mathbb Z/6\mathbb Z$ で成立する理由を説明せよ。
+\item
+  固定重み $n$ の Ginzburg 複体が有界有限自由となる理由を示せ。
+\item
+  reduced 領域で $C\leq0$ となる不等式を証明せよ。
+\item
+  $a\geq6$ で PBW が全 reduced 領域を覆うことを示せ。
+\item
+  $a=5$ の例外が二つだけであることを示せ。
+\item
+  reduced 型 $(3,b,c)$, $b\geq5$, $b<c\leq\lfloor3b/2\rfloor$ の架橋回数を導出せよ。
+\item
+  $(3,9,13),(4,7,13),(5,6,15)$ の構成経路を求めよ。
+\item
+  $(3,6,15)$ と $(3,3,5)$ の降下・分類を求めよ。
+\item
+  各体で正則なポテンシャルが個別に存在することと一つの整数係数例が存在することの違いを述べよ。
+\item
+  なぜ有限証明書の検証で全次数の結論が出るか、345と346について述べよ。
+\item
+  主定理の証明を、論文を見ずに必要条件・十分条件・整数拡張の三部分で説明せよ。
+\end{enumerate}
