@@ -1,6 +1,0 @@
-\begin{tikzpicture}
-\node[box](a) at(0,1){$[\cdots|a|b|\cdots]$};\node[box](b) at(6,1){$[\cdots|ab|\cdots]$};
-\node[box](c) at(0,-1){$\cdots b^\vee a^\vee\cdots$};\node[box](d) at(6,-1){$\cdots\lambda\cdots$};
-\draw[arr](a)--node[above]{内部積}(b);\draw[ink,dashed](a)--node[left]{双対基底・逆順}(c);\draw[ink,dashed](b)--node[right]{双対元}(d);\draw[arr](d)--node[below]{分裂（符号補正）}(c);
-\node[below=4mm of c,anchor=north west,xshift=-7mm] {\small この項の係数は $\lambda(ab)$ に所定の符号を掛けたもの。};
-\end{tikzpicture}

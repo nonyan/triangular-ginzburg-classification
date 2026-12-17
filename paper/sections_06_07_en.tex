@@ -1,0 +1,483 @@
+\section*{6. General PBW constructions}\label{ux4e00ux822cpbwux69cbux6210}
+\addcontentsline{toc}{section}{6. General PBW constructions}
+
+\subsection*{6.1. Critical pairs and counting normal words}\label{ux81e8ux754cux5bfeux3068ux6b63ux5e38ux8a9eux8a08ux6570}
+
+{[}B, Lemma 5.1{]} assumes, over the complex numbers, that each vertex is the source of at least two arrows and the target of at least two arrows. Here we specialize its method for resolving critical pairs to triangular quivers and cubic potentials, and give a direct proof that applies, under the hypotheses stated below, over arbitrary fields and to monic relations with integer coefficients.
+
+Consider a homogeneous cubic potential \(W\) over a field \(k\). Fix an order on the arrows in each direction and extend these orders to a total order on all arrows. The arrow sequence of the path \(p=u_m\cdots u_1\) in traversal order is \((u_1,\ldots,u_m)\). Compare paths first by length and, for equal lengths, lexicographically from the right end of the product notation. This order is compatible with multiplication of paths on both sides. We call the largest monomial in the support (basis paths with nonzero coefficients) of a nonzero element its leading word, and call the first and last arrows in a traversal sequence its initial and terminal arrows, respectively. Suppose that each cyclic derivative of \(W\) is nonzero and monic (has leading coefficient 1), and that their leading words are pairwise distinct. Let \(\mathcal L\) be the set of these leading words, called forbidden words. A path containing no forbidden word as a contiguous subword is called a normal word. When two rules apply at overlapping positions (or one leading word is contained in the other), the two one-step reductions constitute a critical pair and their difference is the critical difference; the containment case is an inclusion ambiguity. In this paper, a PBW construction means a construction in which the quadratic relations form a Gröbner basis and the corresponding normal words form a basis of the quotient algebra. Suppose that for each vertex there is exactly one path \(zyx\) of length 3 starting at that vertex for which \(yx,zy\in\mathcal L\). Suppose further that no path of length 4 contains three consecutive overlapping forbidden words, and that in each direction there is an arrow that is not the terminal arrow of any forbidden word.
+
+\phantomsection\label{stmt:6.1}\textbf{Lemma 6.1.} If the above hypotheses hold over a field \(k\), the cyclic derivatives form a Gröbner basis of the Jacobian ideal and \(W\) is Ginzburg regular. If an integer-coefficient potential \(W\) satisfies these hypotheses over the integers (in particular, if all its cyclic derivatives have leading coefficient 1), the same conclusion holds after extension of scalars to any field.
+
+\emph{Proof.}\par\noindent\textbf{(a) Gröbner basis and normal-word basis.} Write \(W_{i}\) for the cyclic representative of $W$ starting at a fixed vertex $i$ (rotate each cubic term exactly once into this representative).
+
+\[ W_i=\sum_{s(u)=i}(\partial_u W)u=\sum_{t(v)=i}v\partial_v W. \]
+
+Let \(\gamma\beta\alpha\) be the largest word of \(W_i\), where \((\alpha,\beta,\gamma)\) is its arrow sequence in traversal order. It is the leading word of \((\partial_\alpha W)\alpha\) and \(\gamma\partial_\gamma W\) on the respective sides. Thus \(\beta\alpha,\gamma\beta\) are forbidden words, and by hypothesis \(\gamma\beta\alpha\) is the unique overlap at that vertex. The critical difference for the monic quadratic rules is
+
+\[ \gamma\partial_\gamma W-(\partial_\alpha W)\alpha=\sum_{u\ne\alpha,s(u)=i}(\partial_u W)u-\sum_{v\ne\gamma,t(v)=i}v\partial_v W. \]
+
+Every multiple of a relation on the right has leading word strictly smaller than \(\gamma\beta\alpha\). Indeed, the above cyclic representatives group the support by initial or terminal arrow, so there is no cancellation between groups and none of the displayed multiples contains the largest word. Put \(p_i=\gamma\beta\alpha\) and let \(U_i\) be the span of length-three paths starting at vertex \(i\) that are strictly smaller than \(p_i\). Each quadratic rule preserves length and endpoints, and every word produced by a replacement is strictly smaller than the word replaced. Thus reductions within \(U_i\) remain in \(U_i\). Since \(p_i\) is the unique overlap at vertex \(i\), at most one rule applies to any basis word of \(U_i\).
+
+Let \(N_i\subseteq U_i\) be the subspace spanned by the normal basis words of \(U_i\). Define the normal-form map \(\operatorname{NF}:U_i\to N_i\) by the following recursion on basis words, extended linearly. Leave a normal word unchanged; otherwise apply the unique rule and repeat on the resulting linear combination of strictly smaller words. The decrease in the term order ensures termination, and \(\operatorname{NF}\) is invariant under each reduction within \(U_i\). Each multiple of a relation on the right belongs to \(U_i\) and reduces to zero in one step by applying the corresponding monic rule to its leading word. Hence its normal form is zero, and linearity gives zero normal form for the critical difference. Both one-step reductions of \(p_i\) belong to \(U_i\), and their difference is the displayed critical difference up to sign. Their normal forms therefore coincide. This explicitly realizes the resolution condition of the Diamond lemma {[}D, Thm. 1.2 (a\textquotesingle){]} by multiples of relations smaller than the ambiguous word. The same argument applies separately at each vertex; no induction resolving critical pairs across vertices is needed.
+
+Since the quadratic leading words are distinct, there are no inclusion ambiguities. Replacements at disjoint positions commute. Since each rule preserves endpoints, the Diamond lemma ({[}D, Thm. 1.2, \S~9.4{]}) applies to rewriting in the linearized path category over the coefficient ring. Thus we obtain a normal-word basis in every length (also for monic rules over the integers). This argument does not require an a priori count of normal words.
+
+\noindent\textbf{(b) Hilbert matrix identity.} Next let \((H_n)_{ij}\) be the number of normal words of length \(n\) from vertex \(i\) to vertex \(j\), with zero matrices for negative indices and \(H_0=I\). By the normal-word basis, \(H(t)=\sum_{n\geq0}H_nt^n\) is the matrix Hilbert series of \(A=A_W\). Write \(M\) for the adjacency matrix. For each arrow \(u:i\to j\), the leading word of its cyclic derivative is a path from \(j\) to \(i\), and these leading words are pairwise distinct. Hence the matrix counting forbidden words by endpoints is \(M^{\mathsf T}\). From \(H_{n-1}M\), which counts the normal words of length $n-1$ followed by one arrow, remove those whose last two arrows in traversal order form a forbidden word. There are \(H_{n-2}M^{\mathsf T}\) candidates (as a matrix indexed by endpoints) obtained by appending a forbidden word to a normal path of length $n-2$. However, candidates that already become nonnormal when the initial arrow of that forbidden word is appended must not be subtracted. These correspond exactly to words whose last three arrows in traversal order form an overlap of two forbidden words. There is one overlap starting at each vertex, and it ends at the same vertex. Appending such an overlap to any normal path of length $n-3$ still gives a normal word when only the initial arrow of the overlap is appended: otherwise three forbidden words would overlap consecutively in length 4. The correction is therefore \(H_{n-3}\). The cases $n=1,2$ also follow under the negative-index convention.
+
+\[H_n=H_{n-1}M-H_{n-2}M^{\mathsf T}+H_{n-3}.\]
+
+Consequently \(H(t)(I-Mt+M^{\mathsf T}t^2-It^3)=I\). \par\noindent\textbf{(c) Vanishing annihilator and regularity.} For each vertex \(i\), choose an arrow \(u:i\to j\) that is not the terminal arrow of any forbidden word. For a normal word \(p\) ending at \(i\), the extension \(up\) is normal. Distinct normal words have distinct extensions, so left multiplication \(e_iA\to e_jA,\ p\mapsto up\) is injective. Since \(A=\bigoplus_i e_iA\) and \(ua=u(e_i a)\), every component of an element annihilated by left multiplication by all arrows is zero. Hence \(K=\{a\in A:Va=0\}=0\). The cyclic derivatives in the three directions are independent because their leading words are distinct (conciseness). Regularity follows from \hyperref[stmt:5.3]{Proposition 5.3}.\hfill\ensuremath{\square}
+
+\subsection*{6.2. Simultaneous extension}\label{ux540cux6642ux62e1ux5927}
+
+Starting with a potential \(W\) on \(Q(a,b,c)\) satisfying the hypotheses of the preceding section, we construct a potential \(W^+\) on \(Q(a+1,b+1,c+1)\) satisfying the same hypotheses.
+
+Add one new arrow in each direction, denoted by \(X,Y,Z\), respectively, to obtain \(Q(a+1,b+1,c+1)\) from \(Q(a,b,c)\). We call the arrows of the original quiver \(Q(a,b,c)\) old arrows and the added arrows new arrows.
+
+Choose old arrows \(x,y,z\) in the respective directions that do not occur as terminal arrows of forbidden words. Extend the total order on the arrows, preserving the order among the old arrows and making every new arrow smaller than every old arrow, and set
+\[W^+=W+ZYx+ZyX+zYX.\]
+
+The new terms in the cyclic derivatives with respect to the old arrows have new initial arrows, so the leading words remain unchanged. For the new arrows \(X,Y,Z\) we have
+\[\begin{gathered}
+\partial_XW^+=Zy+zY,\qquad
+\partial_YW^+=xZ+Xz,\qquad
+\partial_ZW^+=Yx+yX.
+\end{gathered}\]
+Since the old arrows at the right ends are larger than the new arrows, the leading words are \(Zy,Xz,Yx\), respectively. Their terminal arrows are new arrows, and no forbidden word has a new initial arrow. Moreover, the initial arrows \(x,y,z\) of the new forbidden words are not terminal arrows of old forbidden words. Thus no new overlaps are introduced, and the old overlaps at each vertex are preserved. Three consecutive overlapping forbidden words in a path of length 4 would either contain a new forbidden word and hence a new overlap, or consist entirely of old forbidden words, contradicting the old hypothesis. Thus the condition excluding such paths is preserved. Since all terminal arrows of new forbidden words are new arrows, \(x,y,z\) still do not occur as terminal arrows of forbidden words. We call this operation simultaneous extension; it can be repeated arbitrarily many times.
+
+\subsection*{6.3. Seeds with three arrows in one direction}\label{ux4e09ux77e2ux7a2e}
+
+The three-arrow seed is the following starting potential on $Q(3,n,n)$. For any \(n\geq3\), set
+
+\[\begin{aligned} U_n={}&z_ny_2x_1+\sum_{j=3}^n z_{j-1}y_jx_1+z_1y_3x_2+z_ny_1x_2\\ &+z_{n-1}y_1x_3+z_{n-2}y_2x_3+\sum_{j=4}^n z_{j-3}y_jx_3.\end{aligned}\]
+
+In each direction, arrows with smaller indices are larger in the order. The leading words of the cyclic derivatives are listed below.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Derivative & Leading word \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x_1,x_2,x_3\) & \(z_ny_2,z_ny_1,z_{n-1}y_1\) \\
+\(y_1,y_2,y_3\) & \(x_3z_{n-1},x_3z_{n-2},x_2z_1\) \\
+\(y_j\) (\(j\geq4\)) & \(x_3z_{j-3}\) \\
+\(z_1,z_n\) & \(y_3x_2,y_2x_1\) \\
+\(z_k\) (\(2\leq k\leq n-1\)) & \(y_{k+1}x_1\) \\
+\end{longtable}
+
+Each leading word is obtained by comparing the smallest indices in the cyclic derivative of the displayed potential. For instance, in the derivative with respect to \(y_j\) (\(j\geq4\)), we have \(z_{j-3}>z_{j-1}\). For \(n=3\), the corresponding sums are empty. All forbidden words are distinct, and the intersections of the sets of initial and terminal arrows are the singletons \(\{x_2\}\), \(\{y_2\}\), and \(\{z_{n-1}\}\). Each of these common arrows is the initial arrow of precisely one forbidden word and the terminal arrow of precisely one forbidden word. The three overlaps are \(z_ny_2x_1,x_3z_{n-1}y_1,y_3x_2z_1\). Their terminal arrows \(z_n,x_3,y_3\) are not initial arrows of any forbidden word. We can choose \(x_1,y_1,z_1\) in the respective directions as arrows that do not occur as terminal arrows of forbidden words. Apply \hyperref[stmt:6.1]{Lemma 6.1}. Performing simultaneous extension $a-3$ times with $n=b-a+3$ yields type $(a,b,b)$.
+
+\subsection*{6.4. Rectangular seeds}\label{ux9577ux65b9ux5f62ux7a2e}
+
+A rectangular seed is a starting potential based on a set of cells in a rectangle. Assume \(4\leq a\leq b\) and put \(p=a-2\geq2,\ q=b-2\geq2\). Choose a set $D$ of cells of a \(p\times q\) rectangle with \(|D|=c-2\) containing the entire first row, the first $p-1$ cells of the first column, and $(p,q)$. The union of the prescribed cells has $p+q-1$ elements, so this is possible if \(a+b-3\leq c\leq(a-2)(b-2)+2\). Take the arrows to be (\(H_{1}\), $\ldots$, \(H_{p}\), $m,t$), ($S,\eta$, \(L_{1}\), $\ldots$, \(L_{q}\)), and ($h,v$, \(z_{ij}\) for $(i,j)\in D$).
+
+\[\begin{aligned} W_D={}&\sum_{(i,j)\in D} z_{ij}L_jH_i+v\eta H_1+hL_qm+\sum_{i=2}^p z_{i-1,1}SH_i\\ &+vSm+z_{p,q}St+h\eta t+\sum_{j=1}^{q-1}z_{1,j+1}L_jt.\end{aligned}\]
+
+In the first two directions, the arrows decrease in the displayed order. In the third direction, take \(h>z_{p,q}>v\), with all three larger than every remaining arrow. Among the remaining arrows, those with larger column indices are larger; the order within each column is arbitrary.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Derivative & Leading word \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(H_1,H_i\) (\(i\geq2\)) & \(v\eta,z_{i-1,1}S\) \\
+\(m,t\) & \(vS,z_{p,q}S\) \\
+\(S,\eta\) & \(tz_{p,q},th\) \\
+\(L_j\) (\(j<q\)), \(L_q\) & \(tz_{1,j+1},mh\) \\
+\(h,v,z_{ij}\) & \(L_qm,\eta H_1,L_jH_i\) \\
+\end{longtable}
+
+In the cyclic derivative with respect to \(H_1\) we have \(\eta>L_j\), and for \(H_i\) (\(i\geq2\)) we have \(S>L_j\). In the derivatives with respect to \(m,t\), the arrow \(S\) is also larger than the other candidates. For \(S\), the arrow \(z_{p,q}\) is larger than \(v,z_{i-1,1}\), and for \(\eta\) we have \(h>v\). For \(L_j\) (\(j<q\)), the arrow in column \(j+1\) is larger than those in column \(j\). For \(L_q\), the largest arrow is \(h\). For \(h,v\), the leading words are determined by \(m>t\) and \(H_1>m\), respectively. The other candidates for \(z_{ij}\), when present, are \(SH_{i+1}\) ($j=1$, \(i<p\)), \(L_{j-1}t\) ($i=1$, \(j\geq2\)), and \(St\) ($(i,j)=(p,q)$); all are smaller than \(L_jH_i\). Thus the table holds for every such $D$.
+
+The only common arrows in the initial and terminal arrow sets of $X,Y,Z$ are \(m,\eta,z_{p,q}\), respectively. Each is the initial arrow of precisely one forbidden word and the terminal arrow of precisely one forbidden word. The three overlaps are \(v\eta H_1,tz_{p,q}S,L_qmh\). Their terminal arrows \(v,t,L_q\) are not initial arrows of forbidden words. We may choose \(H_1,S,h\) in the respective directions as arrows not occurring as terminal arrows of forbidden words. Apply \hyperref[stmt:6.1]{Lemma 6.1}.
+
+\subsection*{6.5. Coverage of the PBW range}\label{pbwux7bc4ux56f2ux306eux5168ux88abux8986}
+
+\phantomsection\label{stmt:6.2}\textbf{Theorem 6.2.} If positive integers \(a,b,c\) satisfy \(3\leq a\leq b\leq c\leq(a-2)(b-2)+2\), there exists a single integer-coefficient homogeneous cubic potential on \(Q(a,b,c)\) that is Ginzburg regular after extension of scalars to every field.
+
+\emph{Proof.} Suppose \(3\leq a\leq b\leq c\leq(a-2)(b-2)+2\). If \(c=b\), use the construction in Section 6.3. If \(c>b\), then \(a\geq4\). Put \(d=c-b\geq1,\ r=\max(0,a+b-c-3)\). If \(r=0\), apply Section 6.4. If \(r>0\), set
+\[(a',b',c')=(d+3,b-a+d+3,b-a+2d+3).\]
+Then \(a',b'\geq4\), \(c'=a'+b'-3\), and
+\[(a'-2)(b'-2)+2-c'=d(b-a)+d^2\geq0.\] Apply Section 6.4 and perform simultaneous extension \(r\) times to obtain the desired type. Every coefficient is 1. Sections 6.1--6.4 apply in all characteristics, and \hyperref[stmt:5.4]{Proposition 5.4} is also applicable.\hfill\ensuremath{\square}
+
+\section*{7. Bridge extension}\label{ux67b6ux6a4bux62e1ux5927}
+\addcontentsline{toc}{section}{7. Bridge extension}
+
+Unlike simultaneous extension in Section 6, the construction in this section fixes the number of arrows in one direction and permits the other two numbers to increase by different amounts. We express the Koszul filtration criterion of Section 5.3 in terms of sets of basis indices and use bridge extensions preserving this criterion to treat infinite families not covered by the PBW construction of Section 6.
+
+\subsection*{7.1. Coordinate certificates}\label{ux5ea7ux6a19ux8a3cux660eux66f8}
+
+Let $k$ be an arbitrary field and let $I_0,I_1,I_2$ be the basis index sets of the three arrow directions in traversal order. Take the dual bases with the same indices for the degree-one part of $F$ in Section 5.3, and read $i$ modulo $3$.
+
+\begin{definitionA}{Partial Latin support}
+A subset $\mathcal S\subseteq I_0\times I_1\times I_2$ of the product of finite sets is a partial Latin support if every two-factor projection $\mathcal S\to I_i\times I_j$ ($0\le i<j\le2$) is injective and every one-factor projection $\mathcal S\to I_i$ is surjective.
+\end{definitionA}
+
+Regard $I_0$ as row indices, $I_1$ as column indices and $I_2$ as cell values. A partial Latin support is then a partially filled table with at most one value in each cell, no repeated value within any row or column, and every index occurring.
+
+Writing $a_{i,w_i}$ for the ordinary arrow with index $w_i$ in direction $i$, the potential is
+\[W=\sum_{w\in\mathcal S}T_w a_{2,w_2}a_{1,w_1}a_{0,w_0},\]
+where every $T_w$ is nonzero. All coefficients in the initial examples are one. Write $u_{i,x}$ ($x\in I_i$) for the basis of $V_i$ in Section 5.3 and $u_{i+2,z}^\vee$ ($z\in I_{i+2}$) for the dual basis of $V_{i+2}^\vee$. Then
+\[
+u_{i+1,y}u_{i,x}=
+\begin{cases}
+T_w u_{i+2,z}^\vee & (w\in\mathcal S,\ w_i=x,\ w_{i+1}=y,\ w_{i+2}=z),\\
+0 & (\text{if no such }w\text{ exists}).
+\end{cases}
+\]
+Injectivity of the projection to factors $(i,i+1)$ makes $w$ unique when it exists, and injectivity for $(i,i+2)$ makes the nonzero products for distinct $y$ with fixed $x$ nonzero multiples of distinct basis elements. Thus product images and degree-one colons can be described by sets of basis indices.
+
+A coordinate subspace is a subspace spanned by a subset of a fixed basis. Identifying such subspaces with their basis index sets, denote the basis index set of the product image in Section 5.3 by
+\[B_i:\mathcal P(I_i)\to\mathcal P(I_{i+2}),\qquad B_i(U)=\{w_{i+2}:w\in\mathcal S,\ w_i\in U\}.\]
+Since every index occurs, $B_i(I_i)=I_{i+2}$.
+
+\begin{definitionA}{Direct coordinate certificate}
+For each $i$ let $\mathcal F_i\subseteq\mathcal P(I_i)$. Suppose that the family \(\mathcal F_{i}\) contains both the empty set and the full set \(I_{i}\). We express the one-dimensional extensions of subspaces in the Koszul filtration criterion of Section 5.3 (Proposition 5.2) by adding a single basis index. Call each member of $\mathcal F_i$ a state, and call the operation of adding one index $x\in I_i\setminus J$ to a state $J$ to obtain a state $U=J\sqcup\{x\}\in\mathcal F_i$ a step.
+
+For each nonempty \(U\in \mathcal F_i\), choose one step \(J\in \mathcal F_i,\ x\notin J,\ U=J\cup\{x\}\) and require that
+
+\(D=I_{i+1}\setminus\{w_{i+1}:w\in\mathcal S,\ w_i=x,\ w_{i+2}\notin B_i(J)\}\)
+
+be nonempty and belong to \(\mathcal F_{i+1}\), and that \(B_{i+1}(D)\) be \(I_i\setminus\{x\}\) if \(J=\varnothing\) and \(I_i\) if \(J\ne\varnothing\).
+
+For each nonempty state $U$, represent its chosen step together with the corresponding set $D$ of basis indices of the degree-one colon (see below) by the triple $(J,x,D)$, and call it the designated step of $U$. The three families together with these choices form a direct coordinate certificate. A designated step with $J=\varnothing$ is called a principal step. Following the predecessors of $U$ in the designated steps and reversing their order gives
+\[\varnothing=U_0\subsetneq U_1\subsetneq\cdots\subsetneq U_m=U,\qquad |U_j|=j,\quad m=|U|.\]
+We call this the flag of $U$.
+\end{definitionA}
+
+We check the correspondence with Proposition 5.2. Here $J,U,D,B_i(J),B_i(U)$ also denote their coordinate subspaces. The equality $U=J\oplus ku_{i,x}$ is condition 1. By the product formula above, the nonzero basis images under the map induced by right multiplication,
+\[V_{i+1}\longrightarrow V_{i+2}^\vee/B_i(J),\qquad v\longmapsto vu_{i,x}+B_i(J),\]
+are independent, and the kernel has basis index set exactly $D$. We also call this index set the degree-one colon. The image is $B_i(U)/B_i(J)$, so rank-nullity gives the dimension equality in condition 2 of Proposition 5.2, and the kernel property together with $D\ne\varnothing,\ D\in\mathcal F_{i+1}$ gives the rest of that condition. The degree-two colon is the annihilating hyperplane of $u_{i,x}$ in a principal step and the whole degree-two component otherwise; the equality for $B_{i+1}(D)$ is condition 3.
+
+The degree-three colon is the entire degree-three component since $F_4=0$. On the other hand, $D\ne\varnothing$ ensures that the left submodule generated by $D$ contains this entire component. The degree-zero colon is zero since $x\notin J$, giving the colon equality in every degree. Following predecessors decreases the number of elements of the state, but references to other states via degree-one colons may be cyclic: the corresponding Tor degree decreases in the double induction of Proposition 5.2. Thus \hyperref[stmt:5.1]{Proposition 5.1} and Proposition 5.2 apply, and every potential with nonzero coefficients on a partial Latin support admitting a direct coordinate certificate is Ginzburg regular over any field.
+
+\subsection*{7.2. Conditions for preservation of a bridge}\label{ux6a4bux306eux4fddux5b58ux6761ux4ef6}
+
+\begin{definitionA}{Bridge and admissible set}
+Fix a partial Latin support and a direct coordinate certificate for it.
+For \(\alpha\in I_0,\ z_0\in I_1\) and nonempty \(L\subseteq I_0\setminus\{\alpha\}\), put \(H_L=I_0\setminus L,\quad S_L=\{\alpha\}\cup L\). We call $z_0$ a bridge and $L$ an admissible set for it if the following four conditions hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For every $y\in I_2$, $(\alpha,z_0,y)\notin\mathcal S$.
+\item
+  For each nonempty state $U\in\mathcal F_1$, let $(J,x,D)$ be its designated step (so $U=J\sqcup\{x\}$). If $x=z_0$, then $B_1(U)=B_1(J)$.
+\item
+  \(H_L\in \mathcal F_0\) and \(B_0(H_L)=I_2\).
+\item
+  For the designated step $(J,x,D)$ of each nonempty state $U\in\mathcal F_2$, its set $D$ of degree-one colon indices satisfies \(D\cap S_L\ne\varnothing\).
+\end{enumerate}
+\end{definitionA}
+
+We call $z_0$ a bridge because it serves as an index connecting the old support to the newly added support.
+
+The roles of the four conditions are as follows. Condition 1 prevents a collision of two-factor projections with the added support points. Condition 2 ensures that removing the old bridge from a state leaves its product image unchanged. Condition 3 ensures the required membership and product image of the degree-one colon $H_L$ at steps adding the new index $y^*$, and condition 4 ensures that the product images of the degree-one colons of the designated steps of nonempty states in the old family $\mathcal F_2$ also contain the new index $y^*$. These assertions are verified in the proof below.
+
+\begin{definitionA}{Family of admissible sets}
+For the same partial Latin support and direct coordinate certificate, and fixed $\alpha\in I_0,\ z_0\in I_1$, a nonempty family
+\[\mathcal L\subseteq\mathcal P(I_0\setminus\{\alpha\})\setminus\{\varnothing\}\]
+is called a family of admissible sets if every member $L$ satisfies the four conditions above. Such a family is used for repeated extensions and need not contain all possible admissible sets. Since $I_0$ is finite, so is $\mathcal L$.
+\end{definitionA}
+
+\begin{definitionA}{Bridge extension}
+Choose an admissible set $L$ for the fixed $\alpha,z_0$. Take a new index $y^*$ and distinct new indices $z_\beta$ for $\beta\in L$, and put
+\[I'_0=I_0,\qquad I'_1=I_1\sqcup\{z_\beta:\beta\in L\},\qquad I'_2=I_2\sqcup\{y^*\}.\]
+We call the operation of replacing the support by
+\[\mathcal S'=\mathcal S\cup\{(\alpha,z_0,y^*)\}\cup\{(\beta,z_\beta,y^*):\beta\in L\}\]
+bridge extension. In the table interpretation, place the new value $y^*$ in the empty cell $(\alpha,z_0)$ of the old bridge column, and for each $\beta\in L$ place the same value in cell $(\beta,z_\beta)$ of a new column. The indices $z_\beta$ are distinct from old indices and are taken afresh at each iteration.
+
+For the extended potential, retain the old coefficients and choose nonzero coefficients $\lambda_0,\lambda_\beta\in k$ for the new terms:
+\[\begin{aligned}
+W'={}&W+\lambda_0 a_{2,y^*}a_{1,z_0}a_{0,\alpha}\\
+&+\sum_{\beta\in L}\lambda_\beta a_{2,y^*}a_{1,z_\beta}a_{0,\beta}.
+\end{aligned}\]
+In our integer-coefficient construction all new coefficients are also one.
+\end{definitionA}
+
+\phantomsection\label{stmt:7.1}\textbf{Proposition 7.1 (Preservation under bridge extension).} Suppose the following data are given.
+\begin{itemize}
+\item Finite sets $I_0,I_1,I_2$ and a partial Latin support $\mathcal S\subseteq I_0\times I_1\times I_2$.
+\item A direct coordinate certificate for $\mathcal S$ as in Section 7.1.
+\item Fixed elements $\alpha\in I_0,\ z_0\in I_1$.
+\item A nonempty family $\mathcal L\subseteq\mathcal P(I_0\setminus\{\alpha\})\setminus\{\varnothing\}$.
+\end{itemize}
+Suppose that every $L\in\mathcal L$ satisfies the four bridge conditions with respect to the same $\alpha,z_0$ and the given direct coordinate certificate.
+
+Choose any $L\in\mathcal L$, and let $\mathcal S'$ be the support obtained by bridge extension using $L$. Then:
+\begin{enumerate}
+\item $\mathcal S'$ is a partial Latin support in $I'_0\times I'_1\times I'_2$.
+\item There exists a direct coordinate certificate for $\mathcal S'$.
+\item The certificate in (2) can be chosen so that, for every $\beta\in L$ and every $L'\in\mathcal L$, the four bridge conditions hold for $\alpha,z_\beta,L'$.
+\end{enumerate}
+Thus any new $z_\beta$ may be chosen as the next bridge while keeping $\alpha$ and the family of admissible sets $\mathcal L$ fixed.
+
+\emph{Proof.} Write \(I'_0=I_0,\ I'_1=I_1\sqcup N,\ I'_2=I_2\sqcup\{y^*\}\) for the extended sets, where \(N=\{z_\beta:\beta\in L\}\), and put \(E=\{z_0\}\cup N\). Denote the extended product images by \(B'_i\). Each old nonempty state is equipped with one designated step \((J,x,D)\). The new support retains injectivity of the two-factor projections and the occurrence of every index: the only pair containing no new index that could conflict with an old pair is \((\alpha,z_0)\), which is excluded by condition 1. The added triples have distinct projections onto each of the three pairs of factors. This proves conclusion (1). We prove conclusion (2) in (a)--(d) and conclusion (3) in (e).
+
+\textbf{(a) Construction and properties of the base family without the bridge.} Since extension may change the product image of the old bridge \(z_0\), first form the base family
+\[
+\mathcal G=\{U\setminus\{z_0\}:U\in\mathcal F_1\}
+\subseteq\mathcal P(I_1\setminus\{z_0\})
+\]
+by removing \(z_0\) from old states, and subsequently add back the needed indices. Only indices within states are removed; no support point or quiver arrow is deleted.
+
+\textbf{Claim (a).} The following three properties hold.
+\begin{enumerate}
+\item[(a1)] For every \(U\in\mathcal F_1\),
+\[
+B'_1(U\setminus\{z_0\})=B_1(U\setminus\{z_0\})=B_1(U).
+\]
+\item[(a2)] For every \(U\in\mathcal F_1\),
+\[
+U\setminus\{z_0\}=\varnothing\iff U=\varnothing.
+\]
+\item[(a3)] For every nonempty state \(G\in\mathcal G\), there exist a nonempty state \(U\in\mathcal F_1\) and its designated step \((J,x,D)\) such that
+\[
+x\ne z_0,\qquad G=U\setminus\{z_0\}
+=(J\setminus\{z_0\})\sqcup\{x\}.
+\]
+The predecessor \(J\setminus\{z_0\}\) belongs to \(\mathcal G\) and, by (a2), is empty exactly when the old predecessor \(J\) is empty.
+\end{enumerate}
+
+\emph{Proof of Claim (a).}
+(a1): If \(z_0\in U\), let \(J_0\) be the predecessor in the flag of \(U\) at the step that adds \(z_0\). Bridge condition 2 gives
+\[
+B_1(J_0\cup\{z_0\})=B_1(J_0).
+\]
+Since \(J_0\subseteq U\setminus\{z_0\}\), we have
+\[
+B_1(\{z_0\})\subseteq B_1(J_0)
+\subseteq B_1(U\setminus\{z_0\}).
+\]
+Thus \(B_1(U\setminus\{z_0\})=B_1(U)\). This equality also holds trivially if \(z_0\notin U\). Moreover, the \(I'_1\)-components of all added support points lie in \(E\), which is disjoint from \(U\setminus\{z_0\}\). Hence its product image is unchanged by bridge extension, giving the first equality in (a1).
+
+(a2): Since every index occurs, \(B_1(\{z_0\})\ne\varnothing\). If \(\{z_0\}\in\mathcal F_1\), then (a1) gives \(B_1(\{z_0\})=B_1(\varnothing)=\varnothing\), a contradiction. Thus \(\{z_0\}\notin\mathcal F_1\) and deleting \(z_0\) from a nonempty state leaves it nonempty.
+
+(a3): Write \(G=U\setminus\{z_0\}\) and let \((J,x,D)\) be the designated step of \(U\). If \(x\ne z_0\), this gives the required expression. If \(x=z_0\), then \(G=J\) is itself a nonempty old state not containing \(z_0\); take this \(G\) as \(U\) and use its designated step instead. This proves (a1)--(a3). We do not yet claim that \(\mathcal G\) gives a direct coordinate certificate.
+
+\textbf{(b) Construction of the three new families.} Since $I'_0=I_0$, retain the states of family 0. In family 1, build the target states required as new degree-one colons from the base family one index at a time. In family 2, retain the old states and adjoin $y^*$ to those that need it. For the designated step \((J,x,D)\) of a nonempty state in the old family \(\mathcal F_0\), denote the degree-one colon computed in the extended support by \(D'_0(J,x)\). Using the set \(S_L\) defined above, it is given explicitly by
+
+\[
+\begin{aligned}
+D'_0(J,x)={}&(D\setminus\{z_0\})\\
+&\cup\{z_0:z_0\in D,\ (x\ne\alpha\ \text{or}\ J\cap S_L\ne\varnothing)\}\\
+&\cup\{z_\beta:\beta\in L,\ (x\ne\beta\ \text{or}\ J\cap S_L\ne\varnothing)\}.
+\end{aligned}
+\]
+
+Here a conditional singleton is understood to be empty if the condition fails. The formula follows from \(B'_0(J)=B_0(J)\cup\{y^*:J\cap S_L\ne\varnothing\}\) and the fact that the only added triples are \((\alpha,z_0,y^*)\) and \((\beta,z_\beta,y^*)\).
+
+Let \(\mathcal T\subseteq\mathcal P(I'_1)\) be the family of required target states in the new family, consisting of all these \(D'_0(J,x)\) together with \(I'_1\). For each \(T\in\mathcal T\), put \(G_T=T\setminus E\) and list \(T\cap E\) in a fixed order as \(e_1,\dots,e_r\). Define \(P_j(T)=G_T\cup\{e_1,\dots,e_j\}\) (\(0\le j\le r\)). The $P_j(T)$ are intermediate states in the sequence of one-element additions from $G_T$ to $T$; include them as well to provide designated steps for the target states. Let \(\mathcal D\subseteq\mathcal P(I_2)\) be the family of old states to which $y^*$ must be added, consisting of the sets \(D\) of degree-one colon indices of all designated steps of nonempty states in the old family \(\mathcal F_1\) with added element \(x\ne z_0\), together with the full old set \(I_2\). Define the three new families by
+
+\[\begin{gathered} \mathcal F'_0=\mathcal F_0,\\ \mathcal F'_1=\mathcal G\cup\{P_j(T):T\in\mathcal T,\ 1\le j\le |T\cap E|\},\\ \mathcal F'_2=\mathcal F_2\cup\{D\cup\{y^*\}:D\in\mathcal D\} \end{gathered}\]
+
+\textbf{Claim (b).} The three families just defined satisfy the following properties.
+\begin{enumerate}
+\item[(b1)] For each \(i\), \(\varnothing,I'_i\in\mathcal F'_i\subseteq\mathcal P(I'_i)\).
+\item[(b2)] For every \(T\in\mathcal T\), \(G_T\in\mathcal G\), \(G_T\ne\varnothing\), and
+\[
+P_0(T)=G_T,\quad P_{|T\cap E|}(T)=T,\quad
+P_j(T)\in\mathcal F'_1\quad(0\le j\le |T\cap E|).
+\]
+In particular, \(\mathcal T\subseteq\mathcal F'_1\).
+\item[(b3)] For every \(R\in\mathcal D\), \(R\in\mathcal F_2\), \(R\ne\varnothing\), and \(R\cup\{y^*\}\in\mathcal F'_2\).
+\end{enumerate}
+
+\emph{Proof of Claim (b).}
+First verify (b2). For every \(T=D'_0(J,x)\), the explicit formula above gives \(G_T=D\setminus\{z_0\}\). The old degree-one colon \(D\) is a nonempty state of \(\mathcal F_1\), so the definition of \(\mathcal G\) and (a2) give \(G_T\in\mathcal G\) and \(G_T\ne\varnothing\). For \(T=I'_1\), the set \(G_T=I_1\setminus\{z_0\}\in\mathcal G\) is likewise nonempty. The remaining equalities and memberships follow from the definitions of \(P_j(T)\) and \(\mathcal F'_1\). This also covers \(T\cap E=\varnothing\), when \(T=P_0(T)=G_T\).
+
+(b3): Each member of \(\mathcal D\) is an old degree-one colon or the full old index set \(I_2\), so is nonempty and belongs to \(\mathcal F_2\). The membership of \(R\cup\{y^*\}\) follows from the definition of \(\mathcal F'_2\).
+
+(b1): Each member of the three families is a subset of its corresponding index set by construction. The empty states belong to the families by the definitions of the old families and \(\mathcal G\). The full state of family 0 is retained; the full state of family 1 follows by taking \(T=I'_1\) in (b2), and that of family 2 by taking \(R=I_2\) in (b3). This establishes the three families and the memberships needed below.
+
+\textbf{(c) Construction of candidates for designated steps.} Next give candidate triples for the designated steps of all nonempty states. In the table below, \((J,x,D)\) denotes the corresponding old designated step, and \(e_j,P_j\) have the meanings in (b). The last column is the proposed degree-one colon; its agreement with the actual degree-one colon is verified in (d).
+
+\textbf{Claim (c).} Every new state \(U'\) and triple \((J',x',D')\) occurring in the table satisfy, for the corresponding index direction \(i\),
+\[
+\begin{gathered}
+U'\in\mathcal F'_i,\quad J'\in\mathcal F'_i,\quad
+x'\in I'_i\setminus J',\quad U'=J'\sqcup\{x'\},\\
+D'\in\mathcal F'_{i+1},\quad D'\ne\varnothing
+\end{gathered}.
+\]
+Moreover, at least one candidate is listed for every nonempty state in each \(\mathcal F'_i\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Index direction and new state
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+New predecessor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Added element
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proposed colon
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(I_0:\ U\) & \(J\) & \(x\) & \(D'_0(J,x)\) \\
+\(I_1:\ U\setminus\{z_0\}\) (\(x\ne z_0\)) & \(J\setminus\{z_0\}\) & \(x\) & \(D\cup\{y^*\}\) \\
+\(I_2:\ U\) & \(J\) & \(x\) & \(D\) \\
+\(I_2:\ R\cup\{y^*\}\) (\(R\in\mathcal D\)) & \(R\) & \(y^*\) & \(H_L\) \\
+\(I_1:\ P_j(T)\) (\(j\ge1\)) & \(P_{j-1}(T)\) & \(e_j\) & \(I'_2\) \\
+\end{longtable}
+
+\emph{Proof of Claim (c).}
+Row 1 comes from an old designated step in family 0, and its proposed colon \(D'_0(J,x)\) belongs to \(\mathcal T\), so by (b2) it is nonempty and belongs to the new family 1. In row 2, the new state and predecessor belong to \(\mathcal G\), and \(x\ne z_0\) ensures that the disjoint-union equality is retained. Its proposed colon is a nonempty member of the new family 2 by (b3). Row 3 retains the old states and steps, and its old degree-one colon is a nonempty member of \(\mathcal F'_0=\mathcal F_0\). In row 4, membership of the new state and predecessor follows from (b3), and membership of the proposed colon \(H_L\) follows from condition 3. Since \(\alpha\in H_L\), it is nonempty. In row 5, (b2) gives membership of both the new state and predecessor in the new family 1, and the definition makes this a one-element addition; membership of the proposed colon \(I'_2\) follows from (b1).
+
+The nonempty states of family 0 are covered by row 1; the base states of family 1 by row 2 using (a3); and its remaining states by row 5. Old states of family 2 are covered by row 3, and the added states by row 4. Thus every nonempty state has a candidate. A state may have several candidates, but we verify all candidates below, so we may eventually choose any one.
+
+\textbf{(d) Establishing the direct coordinate certificate.} We now verify the two remaining conditions for a direct coordinate certificate for the candidates in (c). For each \(i\), \(J'\subseteq I'_i\), and \(x'\in I'_i\setminus J'\), write the actual set of degree-one colon indices as
+\[
+\operatorname{Col}'_i(J',x')=
+I'_{i+1}\setminus
+\{w_{i+1}:w\in\mathcal S',\ w_i=x',\ w_{i+2}\notin B'_i(J')\}
+\]
+
+\textbf{Claim (d).} For every candidate \((J',x',D')\) in the table, with corresponding index direction \(i\), the following hold.
+\begin{enumerate}
+\item[(d1)] The candidate \(D'\) agrees with the actual set of degree-one colon indices for the extended support \(\mathcal S'\), namely
+\[
+\operatorname{Col}'_i(J',x')=D'.
+\]
+\item[(d2)] The required product-image equality holds:
+\[
+B'_{i+1}(D')=
+\begin{cases}
+ I'_i\setminus\{x'\} & (J'=\varnothing),\\
+ I'_i & (J'\ne\varnothing).
+\end{cases}
+\]
+\end{enumerate}
+
+\emph{Proof of Claim (d).} We prove (d1) and (d2) in turn for each row of the table. Row 1 is dealt with last, since its verification of (d2) uses the product-image invariance for row 5.
+
+\textbf{Row 2}\ (\(i=1\), \(x\ne z_0\)). The required equalities are
+\[
+\begin{gathered}
+\operatorname{Col}'_1(J\setminus\{z_0\},x)=D\cup\{y^*\},\\
+B'_2(D\cup\{y^*\})=
+\begin{cases}
+I'_1\setminus\{x\}&(J=\varnothing),\\
+I'_1&(J\ne\varnothing).
+\end{cases}
+\end{gathered}
+\]
+By (a2), the new predecessor \(J\setminus\{z_0\}\) is empty exactly when \(J\) is empty. No new triple contains the old added element \(x\in I_1\setminus\{z_0\}\), and by (a1) the predecessor's product image remains \(B_1(J)\). Thus the old degree-one colon remains \(D\), and the new index \(y^*\) belongs to the degree-one colon, giving (d1). The old \(B_2(D)\) is \(I_1\setminus\{x\}\) for a principal step and \(I_1\) otherwise; both contain \(z_0\). Hence
+\[
+B'_2(D\cup\{y^*\})=B_2(D)\cup\{z_0\}\cup N=B_2(D)\cup N,
+\]
+giving (d2).
+
+\textbf{Row 3}\ (\(i=2\), old states). The required equalities are
+\[
+\begin{gathered}
+\operatorname{Col}'_2(J,x)=D,\\
+B'_0(D)=
+\begin{cases}
+I'_2\setminus\{x\}&(J=\varnothing),\\
+I'_2&(J\ne\varnothing).
+\end{cases}
+\end{gathered}
+\]
+The triples containing the old added element \(x\in I_2\) are unchanged, and the product image of the predecessor \(J\subseteq I_2\) is also unchanged. Since the degree-one colon consists of indices in \(I'_0=I_0\), we obtain (d1). Condition 4 gives \(D\cap S_L\ne\varnothing\), so
+\[
+B'_0(D)=B_0(D)\cup\{y^*\}.
+\]
+The required product-image equality of the old certificate implies (d2).
+
+\textbf{Row 4}\ (\(i=2\), \(x'=y^*\)). The predecessor \(R\in\mathcal D\) is nonempty by (b3), so the required equalities are
+\[
+\operatorname{Col}'_2(R,y^*)=H_L,\qquad B'_0(H_L)=I'_2.
+\]
+By the argument for row 2 (or by the occurrence of every index if \(R=I_2\)), \(z_0\in B_2(R)\). Since \(R\subseteq I_2\), its image \(B'_2(R)=B_2(R)\) contains no element of \(N\). For the added element \(y^*\), the nonzero product has output \(z_0\) for index \(\alpha\) and \(z_\beta\) for index \(\beta\in L\); the products with the other indices are zero. Thus the degree-one colon is exactly \(H_L=I_0\setminus L\), giving (d1). Condition 3 gives \(B_0(H_L)=I_2\), and \(\alpha\in H_L\) gives \(B'_0(H_L)=I'_2\). This is (d2) for a nonprincipal step.
+
+\textbf{Row 5}\ (\(i=1\), \(x'=e_j\)). The predecessor \(P_{j-1}(T)\) contains the nonempty state \(G_T\). Hence the required equalities are
+\[
+\operatorname{Col}'_1(P_{j-1}(T),e_j)=I'_2,\qquad B'_2(I'_2)=I'_1.
+\]
+To obtain (d1), first prove the following product-image invariance:
+\[
+B'_1(P_j(T))=B'_1(G_T)\qquad(0\le j\le |T\cap E|).
+\]
+Indeed, for \(T=D'_0(J,x)\), (a1) gives \(B'_1(G_T)=B_1(D)\); for \(T=I'_1\), the same reasoning gives \(B'_1(G_T)=I_0\). In the latter case the image of every added element is already contained in this base image, proving invariance. In the former case, if \(z_0\in T\), the old product image of \(z_0\) is contained in the base image by (a1). As for the newly added element \(\alpha\), the base image is \(I_0\) for a nonprincipal old step; for a principal step with \(x=\alpha\), the explicit formula in (b) gives \(z_0\notin T\); otherwise \(\alpha\in I_0\setminus\{x\}\). The unique product-image element \(\beta\) of a new index \(z_\beta\in T\) is handled similarly: in a principal step with \(x=\beta\), we have \(z_\beta\notin T\); otherwise \(\beta\) lies in the base image. Thus the entire product image of each added element is contained in the base image, proving the invariance above.
+
+In particular, each addition in row 5 leaves the product image unchanged, so no index is excluded from the degree-one colon, giving (d1). Condition (d2) follows from the occurrence of every index in \(\mathcal S'\). For use in row 1, record explicitly the consequence for \(T=D'_0(J,x)\):
+\[
+B'_1(D'_0(J,x))=B_1(D).
+\]
+
+\textbf{Row 1}\ (\(i=0\)). The required equalities are
+\[
+\begin{gathered}
+\operatorname{Col}'_0(J,x)=D'_0(J,x),\\
+B'_1(D'_0(J,x))=
+\begin{cases}
+I'_0\setminus\{x\}&(J=\varnothing),\\
+I'_0&(J\ne\varnothing).
+\end{cases}
+\end{gathered}
+\]
+Condition (d1) was already verified by the explicit formula for the degree-one colon in (b). The product-image invariance proved for row 5 and \(I'_0=I_0\) give equality of the old and new required product images, proving (d2).
+
+This establishes (d1) and (d2) for all candidates. By (b1), Claim (c), and Claim (d), all the conditions of a direct coordinate certificate in Section 7.1 hold. Choosing one of the listed candidates as the designated step of each nonempty state therefore gives a direct coordinate certificate. This proves conclusion (2).
+
+\textbf{(e) Preservation of the bridge conditions.} Finally, verify that the certificate constructed in (d) can be used for the next bridge extension.
+
+\textbf{Claim (e).} For the new certificate obtained by choosing any listed candidate as the designated step of each nonempty state, all four bridge conditions for \(\alpha,z_\gamma,L'\) hold for every \(z_\gamma\in N\) and every \(L'\in\mathcal L\).
+
+\emph{Proof of Claim (e).} Fix arbitrary \(z_\gamma\in N\) and \(L'\in\mathcal L\), and verify the four conditions in order.
+
+\emph{Condition 1.} The only first component of a triple incident with \(z_\gamma\) is \(\gamma\ne\alpha\).
+
+\emph{Condition 2.} Only a candidate in row 5 can add \(z_\gamma\), and the product-image invariance proved for row 5 in (d) gives this condition.
+
+\emph{Condition 3.} The set \(H_{L'}\) belongs to the old family \(\mathcal F_0=\mathcal F'_0\), with \(B_0(H_{L'})=I_2\) by the old condition 3. Since \(\alpha\in H_{L'}\), we obtain \(B'_0(H_{L'})=I'_2\).
+
+\emph{Condition 4.} The designated-step candidates for the new family 2 lie in row 3 or row 4. The degree-one colon in row 3 is the old degree-one colon, so satisfies the old condition 4. The degree-one colon in row 4 is \(H_L\), and \(\alpha\in H_L\cap S_{L'}\) gives this condition.
+
+These verifications hold for all candidates, independently of the choices for duplicate states. A single new certificate thus satisfies the four conditions simultaneously for every \(z_\gamma\in N\) and every \(L'\in\mathcal L\). This proves conclusion (3). Induction therefore permits arbitrarily many extensions while retaining the same family of admissible sets \(\mathcal L\).\hfill\ensuremath{\square}
+
+\Needspace{16\baselineskip}\subsection*{7.3. Five initial examples}\label{ux4e94ux3064ux306eux958bux59cbux4f8b}
+
+The existing certificates retain the index names $(X,Z,Y)$, corresponding to the general notation $(I_0,I_1,I_2)=(X,Z,Y)$. Lemma 2.4 permits reordering of the type as needed.
+
+The supports and all designated steps are specified in \nolinkurl{certificates/bridge_direct.json}. Each nonempty state is recorded as $(i,U,J,x,D)$. The empty state is implicitly included in every family. The script \nolinkurl{verifier/verify_bridge.py} performs no search: it directly checks the above set equalities and the four conditions. The argument does not require the search used to generate the certificates to be exhaustive. Verifying the equalities and membership conditions of each initial certificate establishes the hypotheses of \hyperref[stmt:5.2]{Proposition 5.2} and Proposition 7.1.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Cyclic order $(X,Z,Y)$ & Nonempty states in $X,Z,Y$ & $(\alpha,z_0)$ & Admissible $L$ \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(3,6,5) & 5,7,7 & $(0,2)$ & \{2\} \\
+(3,7,5) & 6,12,6 & $(2,3)$ & \{1\}, \{0,1\} \\
+(4,8,4) & 9,21,9 & $(0,0)$ & \{1,3\} \\
+(4,7,4) & 8,9,7 & $(0,3)$ & \{1,2\} \\
+(5,9,4) & 12,16,10 & $(4,6)$ & \{0,2,3\} \\
+\end{longtable}
+
+Indices start at zero, and the last column lists the members of the family of admissible sets. In total, we use 144 nonempty states, five specified bridge pairs $(\alpha,z_0)$, and six admissible sets. We make no claim that the numbers of states are minimal.
+
+For example, in the first initial example take $\alpha=0,z_0=2,L=\{2\}$ and add $(0,2,5),(2,6,5)$ to the old support. The type in traversal order changes as $(3,6,5)\mapsto(3,7,6)$; the next bridge is 6, while $\alpha$ and the family of admissible sets remain unchanged.
+
+In general, for an initial type $(n_0,n_1,n_2)$ in traversal order and a sequence $L_1,\ldots,L_m\in\mathcal L$, the type after $m$ bridge extensions is
+\[\left(n_0,\ n_1+\sum_{j=1}^m|L_j|,\ n_2+m\right).\]
+Section 9 uses this formula to obtain the required types.
+
+\phantomsection\label{stmt:7.2}\textbf{Corollary 7.2.} For every type obtained from the five initial examples by any finite number of extensions as specified in Section 9, there exists a single integer-coefficient homogeneous cubic potential with all support coefficients equal to 1 that is Ginzburg regular after extension of scalars to every field.
+
+\emph{Proof.} The finite certificates of the initial examples satisfy the hypotheses of \hyperref[stmt:5.2]{Proposition 5.2} and \hyperref[stmt:7.1]{Proposition 7.1}. Apply \hyperref[stmt:7.1]{Proposition 7.1} the required number of times. Since all coefficients are 1, the same certificates are valid over every field.\hfill\ensuremath{\square}

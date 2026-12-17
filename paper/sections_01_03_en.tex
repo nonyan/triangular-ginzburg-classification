@@ -1,0 +1,263 @@
+\subsection*{Abstract}\label{ux8981ux65e8}
+
+For an oriented triangular quiver \(Q(a,b,c)\), we classify the existence of homogeneous cubic potentials whose Ginzburg dg algebras have no negative cohomology. Over any field, such a potential exists if and only if \(a^2+b^2+c^2-abc\leq0\) and \(a^2+b^2+c^2-abc\ne-2\). For every admissible type, we construct a single example with integer coefficients that is regular over every commutative ring. Necessity is proved using the matrix Hilbert series, numerical mutation, and a universal obstruction involving six rank-one points of a Segre section. Sufficiency is proved using noncommutative Gröbner bases, Koszul filtrations, and iterated bridge extensions. The finite inputs consist of coordinate certificates with 144 steps for five initial bridge examples, a signed subspace certificate with 31 steps for type (3,4,5), and 29 monic rules over the integers for type (3,4,6). The finite certificates are verified using only exact integer and rational arithmetic. The conclusions in all degrees and for infinitely many types are guaranteed by general mathematical arguments. No growth hypothesis is imposed.
+
+\tableofcontents
+\clearpage
+
+\section*{1. Introduction}\label{ux5e8fux8ad6}
+\addcontentsline{toc}{section}{1. Introduction}
+
+Let \(Q(a,b,c)\) denote the oriented triangular quiver
+
+\[0\xrightarrow{a}1\xrightarrow{b}2\xrightarrow{c}0.\]
+
+The aim of this paper is to determine, solely in terms of the numbers of arrows, when there exists a Ginzburg-regular homogeneous cubic potential. Ginzburg regularity is defined in Section 2. We occasionally abbreviate a type such as (3,3,4) as 334. A certificate in this paper is finite data whose prescribed finite verification conditions imply the desired conclusion by a general criterion proved in the text.
+
+\phantomsection\label{stmt:1.1}\textbf{Theorem 1.1 (Existence classification).} Let \(a,b,c\) be positive integers, and put \(C=a^2+b^2+c^2-abc\). The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  There exist a field \(k\) and a Ginzburg-regular homogeneous cubic potential on \(Q(a,b,c)\) with coefficients in \(k\).
+\item
+  For every field \(k\), there exists a Ginzburg-regular homogeneous cubic potential on \(Q(a,b,c)\) with coefficients in \(k\).
+\item
+  \(C\leq0\) and \(C\ne-2\).
+\item
+  There exists a single homogeneous cubic potential \(W_{\mathbb Z}\) with integer coefficients such that, after extension of scalars to any commutative ring, the negative cohomology of the Ginzburg dg algebra vanishes and each homogeneous component of its zeroth cohomology in the path-length grading is finite free.
+\end{enumerate}
+
+Unlike condition (2), condition (4) requires a single potential with integer coefficients, independent of the ground field. The main theorem imposes no assumption of finite Gelfand--Kirillov (GK) dimension. Moreover, it classifies the existence of at least one regular example, rather than the locus of regularity in the coefficient space of potentials.
+
+\subsection*{1.1. Relation to previous work}\label{ux5148ux884cux7814ux7a76ux3068ux306eux95a2ux4fc2}
+
+Our starting points are the matrix Hilbert series and Gröbner criteria of Bocklandt {[}B{]}, the Markov-type mutations of Beineke--Brüstle--Hille {[}BBH, Thm. 1.2{]}, quiver-with-potential mutation of Derksen--Weyman--Zelevinsky {[}DWZ{]}, and preservation of concentration in degree zero due to Keller--Yang {[}KY{]}. Over an algebraically closed field of characteristic zero, Gaddis--Rogalski {[}GR, Prop. 2.4{]} showed that the existence of a cubic potential yielding a 3-Calabi--Yau Jacobian algebra of GK dimension 3 is equivalent to \(C=0\) (the construction establishing existence goes back to Iyama--Reiten {[}IR, \S~7{]}). This classification is thus already known. Moreover, in the same characteristic-zero setting these known 3-CY examples are regular in our sense. Indeed, {[}GR, Thm. 1.3{]} (in the 3-CY case of GK dimension 3 and cubic potential) gives \(H(t)D(t)=I\), where \(D(t)=I-Mt+M^{\mathsf T}t^2-It^3\); comparison of degree-two coefficients gives independence of the cyclic derivatives. Here \(A=A_W,\ S=A_0,\ V=A_1\). Also, {[}RR, Thm. 5.15 and its proof{]} gives \(\operatorname{Hom}_A(S,A)=0\), so \(K=\{a\in A:Va=0\}=0\). Thus the sufficient conditions of Proposition 5.3 hold. Proposition 2.5 also shows that for a regular example in this paper, \(A_W\) has GK dimension 3 if \(C=0\) and exponential growth if \(C<0\). Indeed, for \(C=0\) the common denominator of the Hilbert matrix is \((1-s)^3\), and the numerator of \(H_{00}\) does not vanish at \(s=1\). For \(C<0\), the polynomial \(1+(C-2)s+s^2\) has a simple root \(\rho\) in \((0,1)\), where the numerator of \(H_{00}\) equals \((b^2-C)\rho>0\), so the coefficients of \(H_{00}\) grow exponentially.
+
+Moreover, the three coefficientwise nonnegativity conditions (I1)--(I3) of {[}B, \S~4.3{]} are not sufficient for cubic potentials on triangular quivers. Indeed, type 334 satisfies all three conditions in every degree, but admits no regular potential by Theorem 4.1 (Section 4.8). This provides a counterexample to the computational expectation expressed in the paragraph following {[}B, Remark 5.6{]}, where Bocklandt explicitly states that no proof is given.
+
+For the existence of equigenerated types there is also a more direct precedent than the elliptic-helix construction. For the one-vertex quiver with \(d\geq3\) loops \(u_1,\ldots,u_d\), {[}B, Lemma 5.2(1){]} gives the cubic potential
+\[
+ w=u_1u_2u_3+u_1u_3u_2+\sum_{j=4}^{d}u_1u_j^2.
+\]
+Here words are read in the order of traversal from left to right. Lift each term to a closed path with the same label sequence starting at each of the three vertices of \(Q(d,d,d)\), and sum their cyclic classes. The cyclic derivative with respect to a fixed arrow is the lift of the derivative with respect to the corresponding loop with the prescribed endpoints. Indeed, for each occurrence in each term, the starting vertex of a lift passing through the prescribed arrow is uniquely determined. With the order corresponding to \(u_1>u_2>\cdots>u_d\) in each direction, the leading words are lifts of the original \(u_2u_3,u_1u_3,u_1u_2,u_1u_j\) (\(j\geq4\)). Thus the unique overlap at each vertex is a lift of \(u_1u_2u_3\), no path of length four has all three consecutive quadratic subwords forbidden, and no forbidden word ends in an arrow labelled \(u_1\). By Lemma 6.1, we obtain an integral example valid in all characteristics for every equigenerated type with \(d\geq3\). This is a concrete consequence of the existing one-vertex construction.
+
+The construction of regular \(\mathbb Z\)-algebras from elliptic helices originating with Bondal--Polishchuk {[}BP{]} has been developed by Chan--Nyman {[}CN, CN26{]}, including examples of exponential growth (see {[}CN26, Prop. 5.7, \S~10{]}). Some existence results in this paper also follow from this theory. Indeed, the quadratic dual of the quadratic cover associated with an elliptic helix is a Koszul Frobenius \(\mathbb Z\)-algebra of index 3 ({[}BP, Thm. 7.4{]}, {[}CN, Thm. 5.4 and its proof{]}). Fold it using the 3-periodicity isomorphisms defined by the fixed Frobenius pairings ({[}BP, \S~5{]}). Write \(\mathcal B\) for this Frobenius \(\mathbb Z\)-algebra, and let \(\mathcal B_{ij}\) denote its component from vertex \(i\) to vertex \(j\). Fix isomorphisms \(\lambda_i:\mathcal B_{i,i+3}\xrightarrow{\sim}k\) for all \(i\). The periodicity isomorphism \(\sigma:\mathcal B_{ij}\xrightarrow{\sim}\mathcal B_{i+3,j+3}\) is characterized, for \(x\in\mathcal B_{ij}\) and \(y\in\mathcal B_{j,i+3}\), by
+\[
+ \lambda_j(\sigma(x)y)=\lambda_i(yx).
+\]
+Nondegeneracy of the Frobenius pairings and associativity imply that \(\sigma\) is multiplicative, and on the top components \(\lambda_{i+3}\circ\sigma=\lambda_i\). Thus multiplication after identifying vertices modulo 3 and retaining degrees is independent of the choice of representatives, yielding a finite-dimensional algebra in degrees 0 through 3. The sum of the \(\lambda_i\) on the degree-three components, extended by zero on other degrees, gives a symmetric nondegenerate trace. Regard the trilinear form given by this trace on triple products of degree-one elements as a potential \(W\) on the dual arrow spaces. Cyclic compatibility of multiplication and nondegeneracy of the pairings identify this algebra with \(E_W\) of Section 5.1 (or its opposite, depending on the multiplication convention). The bar complex with fixed starting vertex and fixed total degree identifies with the corresponding complex before folding by uniquely lifting the vertices to integers; hence Koszulity is preserved. Proposition 5.1 shows that \(W\) is Ginzburg regular. Thus, for example, existence on \(Q(d,d,d)\) for odd \(d\geq5\) over an algebraically closed field of characteristic zero follows from {[}CN, Thm. 1.3{]}. The same construction applies to nonequigenerated examples obtained from the general constructions of {[}CN26, Prop. 1.3, \S~10{]} (for example, \(Q(12,12,24)\) and \(Q(13,19,21)\)).
+
+Type (3,4,5) over an algebraically closed field of characteristic zero is also a consequence of this general theory. Start with three line bundles of degrees \(-3,0,4\) on an elliptic curve; the three consecutive Hom dimensions are \(3,4,5\) ({[}CN26, Eq. (5-2){]}). Let \(\Delta_i\) be the 3-periodic sequence \(\Delta_1=3,\Delta_2=4,\Delta_3=5\), and define integer sequences by \(r_0=r_1=r_2=1\), \(r_{i+3}=r_i-\Delta_{i+1}r_{i+1}+\Delta_i r_{i+2}\), and \(s_i=\Delta_{i+1}r_{i+1}-r_i\) ({[}CN26, Eq. (5-3), \S~10{]}). The characteristic polynomial of the three-step operator is \((t-1)(t^2-12t+1)\); hence first differences of each residue-class subsequence of \(r_i,s_i\) satisfy \(u_{n+1}=12u_n-u_{n-1}\). Each subsequence contains three consecutive terms with a positive middle term smaller than both neighbors: for \(r_i\) these are \((9,1,3),(6,1,6),(2,1,10)\), and for \(s_i\) they are \((9,2,15),(21,2,3),(22,3,14)\). Thus the magnitudes of the outward differences increase in both directions and all terms are positive. The two-sided numerical criterion of {[}CN26, \S~10{]} (applying {[}CN, Thm. 7.14{]} in both directions) gives an elliptic helix to which the preceding folding applies. The integral certificate in Section 8.1 is a different construction valid uniformly in all characteristics.
+
+On the other hand, a stable bundle on an elliptic curve has coprime rank and degree ({[}CN, opening of \S~6 and Prop. 6.2{]}, which attributes this fact to Atiyah's classification). For the pairwise determinants of three primitive integer vectors, if an integer \(m>1\) divides two, it divides the third (the vector common to the two pairs is unimodular over \(\mathbb Z/m\mathbb Z\)). For consecutive Hom dimensions \(a,b,c\), the three determinants are, up to sign, \(a,b,ab-c\) ({[}CN26, Eq. (5-2){]}). Thus this construction requires \(\gcd(a,b)=\gcd(b,c)=\gcd(c,a)\), and in particular cannot give type (3,4,6). Moreover, \(\gcd(a,ab-c)=\gcd(a,c)\) and \(\gcd(b,ab-c)=\gcd(b,c)\), so this condition is preserved by permutations and numerical mutation. Hence starting from this stable-bundle construction and using the mutations of Proposition 3.2 still cannot reach type (3,4,6). We do not use this theory in constructing our integral examples valid for all admissible types and all characteristics.
+
+Chang--Tang {[}CT, Prop. 5.1, Rem. 5.2{]} study obstructions to finite-dimensionality (Jacobi-finiteness) of completed Jacobian algebras. For example, they show that no potential on \(Q(4,4,4)\) over any field is Jacobi-finite. This does not assert existence or nonexistence of Ginzburg-regular potentials. In contrast, the Jacobian algebra of any regular potential in this paper is infinite-dimensional: in the rational function \(H_{00}\) of Proposition 2.5, the numerator at \(s=1\) is \(b^2>0\) and the denominator vanishes. Hence it is not a polynomial, and the completed Jacobian algebra is also infinite-dimensional. Our Koszul filtration criterion is based on the theory of Piontkovski {[}P{]}, and the noncommutative Gröbner basis criterion uses Bergman's Diamond Lemma {[}D, Thm. 1.2{]}.
+
+Bigraded Koszul duality for cubic potentials has a precedent in Li {[}Li, \S~2.4, Prop. 2.3{]}, while the matrix normal form for six points in the earlier proof has a precedent in the classical Gale correspondence {[}EP, Introduction, Def. 1.1{]}. Section 4 now uses a general linear section of the Segre variety in place of that earlier matrix proof. Our goal is not to establish these general theories anew, but to classify existence by concrete constructions and universal obstructions.
+
+The main contributions of this paper are universal nonexistence for type (3,3,4), arising from \(C=-2\), in arbitrary characteristic; a complete existence classification over any field; and the construction, for every admissible type, including type (3,4,6) and the bridge families, of a single integral potential valid after extension of scalars to any commutative ring. Where finite certificates are used, the paper states the mathematical criteria that deduce regularity in all degrees from the verification conditions. These criteria establish the conclusions in all degrees, rather than extrapolating from computations in finitely many degrees.
+
+\subsection*{1.2. Organization of the proof}\label{ux8a3cux660eux306eux69cbux6210}
+
+Section 2 gives the definitions and the Hilbert matrix formula. Section 3 establishes the numerical necessary conditions and reduces the problem by mutation to types satisfying \(3\leq a\leq b\leq c,\ 2c\leq ab\). Section 4 shows that among these types, \((3,3,4)\) admits no regular example. Section 5 introduces a finite-dimensional algebra and common criteria for regularity. For sufficiency, Section 6 gives general constructions using quadratic Gröbner bases, Section 7 treats the remaining infinite families by bridge extensions, and Section 8 constructs the two boundary examples \((3,4,5)\) and \((3,4,6)\). Section 9 shows that these constructions cover all admissible types and proves \hyperref[stmt:1.1]{Theorem 1.1}. Section 10 specifies the finite certificates and verification procedures.
+
+\section*{2. Definitions and the Hilbert matrix}\label{ux5b9aux7fa9ux3068-hilbert-ux884cux5217}
+\addcontentsline{toc}{section}{2. Definitions and the Hilbert matrix}
+
+\subsection*{2.1. Quivers, potentials, and Ginzburg dg algebras}\label{ux7b99ux30ddux30c6ux30f3ux30b7ux30e3ux30ebginzburg-dg-ux4ee3ux6570}
+
+Let \(k\) be a commutative ring with identity, and let \(a,b,c\) be positive integers. Ring homomorphisms are assumed to preserve the identity. Set \(Q=Q(a,b,c)\), and write the free \(k\)-modules spanned by the arrows along the three edges as \(X=k^a\) (\(0\to1\)), \(Y=k^b\) (\(1\to2\)), and \(Z=k^c\) (\(2\to0\)). Denote their basis arrows by \(x_i,y_j,z_l\), respectively; the indices distinguish basis elements, and numbering starts at either 0 or 1 depending on the construction. We use the composition convention for path multiplication. Thus, for \(u:i\to j\) and \(v:j\to l\), we set \(vu=v\circ u:i\to l\), and noncomposable products are zero. Put \(S=\bigoplus_i ke_i\), and let \(V=X\oplus Y\oplus Z\) be the \(S\)-bimodule of arrows. For \(u:i\to j\) we have \(e_jue_i=u\), and \(kQ=T_S(V)\). For an arrow \(u\), denote its source and target by \(s(u),t(u)\), respectively. Let \([kQ,kQ]\) be the \(k\)-submodule spanned by commutators. Define the space of homogeneous cubic potentials by
+\[\operatorname{Pot}_3(Q)=(kQ/[kQ,kQ])_3\]
+A nonclosed path is a commutator with a vertex idempotent, and the difference of cyclic rotations of a closed path is a commutator. Conversely, commutators of paths are linear combinations of nonclosed paths and differences of cyclic rotations. Thus the cyclic rotation classes of closed paths form a basis of the cyclic quotient. Every cyclic rotation class of length 3 in a triangular quiver contains precisely one path starting at vertex 0. Multiplication therefore induces an isomorphism of \(k\)-modules
+\[ Z\otimes_k Y\otimes_k X\xrightarrow{\sim}\operatorname{Pot}_3(Q),\qquad z\otimes y\otimes x\longmapsto [zyx]\]
+Via this isomorphism, a homogeneous cubic potential is written as
+
+\[W=\sum_{i,j,l}T_{ijl}z_l y_j x_i\in Z\otimes_k Y\otimes_k X\]
+
+Define the coefficient tensor by \(T(W)=\sum_{i,j,l}T_{ijl}x_i\otimes y_j\otimes z_l\in X\otimes_k Y\otimes_k Z\). It is obtained from \(W\) by the natural isomorphism of \(k\)-modules \(z\otimes y\otimes x\mapsto x\otimes y\otimes z\). The cyclic derivative \(\partial_u W\) is obtained by rotating each cyclic path, for each occurrence of the arrow \(u\), so that the arrow is at the right end, deleting it, and summing the resulting paths with their coefficients. For example,
+\[\partial_{x_i}W=\sum_{j,l}T_{ijl}z_l y_j,\quad \partial_{y_j}W=\sum_{i,l}T_{ijl}x_i z_l,\quad \partial_{z_l}W=\sum_{i,j}T_{ijl}y_j x_i.\]
+Define the Jacobian algebra by \(A_W=kQ/(\partial_u W:u\in Q_1)\). Since the cyclic derivatives are homogeneous with respect to path length, \(A_W\) has a natural \(\mathbb Z_{\geq0}\)-grading by path length.
+
+Following Ginzburg's construction {[}Gin, \S~5.2, (5.2.1)--(5.2.2){]} (see also {[}KY, \S~2.6{]} for the quiver conventions), we define a differential directly on the path algebra over the commutative ring \(k\).
+
+Let \(\widetilde Q\) be the quiver obtained from \(Q\) by adjoining a new reverse arrow \(u^*:t(u)\to s(u)\) for each \(u\in Q_1\) and a new loop \(t_i:i\to i\) at each vertex \(i\in Q_0\). The underlying graded algebra of the Ginzburg dg algebra \(\Gamma_W\) is the path algebra \(k\widetilde Q\) with the cohomological grading specified below. In addition to the cohomological grading, we introduce an auxiliary grading, called the weight grading. The cohomological degrees and weights of the generators are
+
+\[\begin{gathered}
+(|u|,|u^*|,|t_i|)=(0,-1,-2),\\
+(\mathrm{wt}(u),\mathrm{wt}(u^*),\mathrm{wt}(t_i))=(1,2,3)
+\end{gathered}\]
+
+The cohomological degree and weight of each vertex idempotent are both zero, and both gradings extend additively to products. Write \(\ell(p)\) for the length of a path \(p\) in \(\widetilde Q\). Each arrow has length one, and \(\mathrm{wt}(p)=\ell(p)-|p|\). The differential is defined by the Leibniz rule and the formulas
+
+\[\begin{gathered}
+du=0,\qquad du^*=\partial_u W,\\
+dt_i=\sum_{t(u)=i}uu^*-\sum_{s(u)=i}u^*u
+\end{gathered}\]
+
+The cyclic derivative identity \(\sum_u[u,\partial_uW]=0\) (ordinary arrows have degree zero) gives \(d^2=0\). Indeed, \(d^2(t_i)=e_i\bigl(\sum_u[u,\partial_uW]\bigr)e_i=0\), and the square of the differential on ordinary and reverse arrows is also clearly zero. The differential preserves weight. We have \(H^0(\Gamma_W)=A_W\), and the induced weight grading on \(A_W\) agrees with its path-length grading.
+
+We denote the component of weight \(n\), source \(i\), and target \(j\) by \((A_W)_{n,ij}=e_j(A_W)_ne_i\), and use the same indexing convention for \(\Gamma_W\) and its cohomology.
+
+\phantomsection\label{stmt:2.1}\textbf{Definition 2.1.} A potential \(W\) is called Ginzburg regular if \(H^j(\Gamma_W)=0\) for every \(j<0\).
+
+\phantomsection\label{stmt:2.2}\textbf{Lemma 2.2.} If \(k\) is a field and \(K/k\) is a field extension, then cohomology in each fixed weight commutes with extension of scalars, and Ginzburg regularity of \(W\) is equivalent before and after extension of scalars. Moreover, over any commutative ring \(k\), Ginzburg regularity is equivalent for the uncompleted algebra and its completion with respect to \(J=(\widetilde Q_1)\subseteq k\widetilde Q\), the two-sided ideal generated by all arrows of the enlarged quiver.
+
+\emph{Proof.} Let \(W_K\) denote the extension of scalars of \(W\) to \(K\). In each weight \(q\geq0\), the definitions of the generators and differential give a natural isomorphism of complexes \((\Gamma_{W_K})_q\cong(\Gamma_W)_q\otimes_k K\). Since \(K\) is flat over \(k\), for every \(j\in\mathbb Z\) we have
+\[H^j(\Gamma_W)_q\otimes_k K\cong H^j(\Gamma_{W_K})_q.\]
+Moreover, \(K\) is faithfully flat over \(k\), so \(H^j(\Gamma_W)_q=0\iff H^j(\Gamma_{W_K})_q=0\), and regularity is equivalent before and after extension of scalars.
+
+Now let \(k\) be any commutative ring. For a path \(p\) in \(\widetilde Q\),
+\[\ell(p)\leq\mathrm{wt}(p)\leq3\ell(p).\]
+With the weight filtration \(F^n\Gamma_W=\bigoplus_{q\geq n}(\Gamma_W)_q\), we have \(F^{3n}\Gamma_W\subseteq J^n\subseteq F^n\Gamma_W\), so the two filtrations are cofinal. The differential preserves weight and does not decrease path length. Thus the \(J\)-adic completion \(\widehat\Gamma_W\), taken degreewise in the cohomological grading, gives the following decompositions of complexes:
+\[\Gamma_W=\bigoplus_{q\geq0}(\Gamma_W)_q,\qquad \widehat\Gamma_W\cong\prod_{q\geq0}(\Gamma_W)_q.\]
+Since direct sums and products are exact in the category of \(k\)-modules, for every \(j\in\mathbb Z\) we have
+\[\begin{gathered}
+H^j(\Gamma_W)\cong\bigoplus_{q\geq0}H^j(\Gamma_W)_q,\\
+H^j(\widehat\Gamma_W)\cong\prod_{q\geq0}H^j(\Gamma_W)_q.
+\end{gathered}\]
+Hence Ginzburg regularity is equivalent for the two versions.\hfill\ensuremath{\square}
+
+For a finite free \(k\)-module \(U\), denote its dual by \(U^\vee=\operatorname{Hom}_k(U,k)\). For \(W\), define the three flattenings by cyclic differentiation:
+\[\begin{gathered}
+X^\vee\longrightarrow Z\otimes_k Y,\quad x_i^\vee\longmapsto\partial_{x_i}W,\\
+Y^\vee\longrightarrow X\otimes_k Z,\quad y_j^\vee\longmapsto\partial_{y_j}W,\\
+Z^\vee\longrightarrow Y\otimes_k X,\quad z_l^\vee\longmapsto\partial_{z_l}W
+\end{gathered}\]
+Here the maps are specified on the dual bases. For instance, the third map is contraction of the coefficient tensor in the \(Z\)-direction, written in the order of path composition.
+
+\phantomsection\label{stmt:2.3}\textbf{Lemma 2.3.} If \(W\) is Ginzburg regular, then all three flattenings are injective.
+
+\emph{Proof.} Let \(X^*,Y^*,Z^*\) be the free \(k\)-modules spanned by the reverse arrows \(x_i^*,y_j^*,z_l^*\), respectively. Under the isomorphisms \(X^\vee\cong X^*\), \(Y^\vee\cong Y^*\), \(Z^\vee\cong Z^*\) sending the dual basis vectors to the corresponding reverse arrows, and the isomorphisms from tensor products to paths given by path multiplication (for example, \(Z\otimes_k Y\cong e_0(\Gamma_W)^0_2e_1\)), the three flattenings \(f_X,f_Y,f_Z\) agree with the restrictions of the differential to \(X^*,Y^*,Z^*\), respectively.
+
+The only paths of weight 2 and cohomological degree $-1$ are reverse arrows, and there are no paths of weight 2 and cohomological degree $-2$ (a vertex loop has weight 3, and two reverse arrows have total weight 4). Thus \((\Gamma_W)^{-1}_2=X^*\oplus Y^*\oplus Z^*\) and \((\Gamma_W)^{-2}_2=0\). Since the differential preserves weight and endpoints, we have
+\[H^{-1}(\Gamma_W)_2\cong\ker f_X\oplus\ker f_Y\oplus\ker f_Z.\]
+By Ginzburg regularity the left-hand side is zero, so each flattening is injective.\hfill\ensuremath{\square}
+
+A potential for which the three flattenings are injective is called concise. The above isomorphism shows that \(W\) is concise if and only if \(H^{-1}(\Gamma_W)_2=0\).
+
+\phantomsection\label{stmt:2.4}\textbf{Lemma 2.4 (Reversal).} Let \(\bar W\) be the potential on the quiver with all arrows reversed that is obtained from \(W\) by reversing the order of every cyclic word. Ginzburg regularity of \(W\) is equivalent to Ginzburg regularity of \(\bar W\). In particular, the existence of a Ginzburg-regular homogeneous cubic potential on \(Q(a,b,c)\) is invariant under any permutation of \(a,b,c\).
+
+\emph{Proof.} Write \(\bar u,\bar u^*,\bar t_i\) for the ordinary arrows, reverse arrows, and loops of the reversed quiver, respectively, and \(\bar W\) for the reversed potential. Set \(\rho(u)=\bar u,\ \rho(u^*)=\bar u^*,\ \rho(t_i)=-\bar t_i\) and extend to homogeneous elements by \(\rho(ab)=(-1)^{|a||b|}\rho(b)\rho(a)\). This is a graded anti-isomorphism fixing vertices and interchanging endpoints; reversing twice gives the identity. Compatibility with the differential is immediate for ordinary arrows, and for reverse arrows it follows because cyclic differentiation commutes with word reversal. For loops,
+
+\[\rho(dt_i)=\sum_{t(u)=i}\bar u^*\bar u-\sum_{s(u)=i}\bar u\bar u^*=-d\bar t_i=d\rho(t_i).\]
+
+For homogeneous \(a,b\), set \(p=|a|,q=|b|\) and assume compatibility with the differential for the two factors. Then
+
+\[\rho(d(ab))=(-1)^{pq}\bigl((-1)^q\rho(b)d\rho(a)+d\rho(b)\rho(a)\bigr)=d\rho(ab).\]
+
+Thus the identity holds for all words, and \(\Gamma_W^{\mathrm{op,gr}}\simeq\Gamma_{\bar W}\) is an isomorphism of dg algebras. Here the multiplication in the graded opposite algebra is \(a\cdot_{\mathrm{op}}b=(-1)^{|a||b|}ba\). All signs are identities over the integers and remain valid in characteristic 2. Cyclic relabeling of the vertices gives \(Q(a,b,c)\cong Q(b,c,a)\), and the quiver with all arrows reversed is isomorphic to \(Q(c,b,a)\) after relabeling the vertices. Transporting a potential along a quiver isomorphism induces an isomorphism of Ginzburg dg algebras. Since cyclic permutation and reversal of the triple generate the symmetric group \(\mathfrak S_3\), existence is invariant under arbitrary permutations.\hfill\ensuremath{\square}
+
+\subsection*{2.2. The Hilbert matrix}\label{hilbert-ux884cux5217}
+
+Unless otherwise specified, from now on \(k\) denotes an arbitrary field, with no restriction on its characteristic and no assumption that it is algebraically closed. When considering potentials with integer coefficients or extension of scalars to general commutative rings, we specify the ground ring explicitly. Let \(W\) be a homogeneous cubic potential on \(Q(a,b,c)\).
+
+Define the adjacency matrix and the matrix polynomial by
+
+\[M=\begin{pmatrix}0&a&0\\0&0&b\\c&0&0\end{pmatrix},\qquad D(t)=I-Mt+M^{\mathsf T}t^2-It^3\]
+
+For a nonnegatively graded \(S\)-bimodule \(U\) with finite-dimensional homogeneous components, define its matrix Hilbert series (hereafter, Hilbert matrix) by
+\[H_U(t)_{ij}=\sum_{n\geq0}\dim_k(e_j U_ne_i)t^n\]
+(rows index sources and columns index targets). In particular, write \(H=H_{A_W}\). For another such bimodule \(V\), the natural graded isomorphism
+\[e_j(U\otimes_S V)e_i\cong\bigoplus_{\ell\in Q_0}(e_j Ue_\ell)\otimes_k(e_\ell Ve_i)\]
+gives, with this indexing convention,
+\[H_{U\otimes_S V}(t)=H_V(t)H_U(t).\]
+
+Let \(K_{q,ij}^\bullet=e_j(\Gamma_W^\bullet)_qe_i\) be the complex of fixed weight and endpoints. In this section, we call the matrix whose entries are the generating series of their Euler characteristics the Euler matrix, defined by
+\[\begin{gathered}
+F(t)_{ij}=\sum_{q\geq0}\chi(K_{q,ij}^\bullet)t^q,\\
+\chi(K_{q,ij}^\bullet)=\sum_{d\in\mathbb Z}(-1)^d\dim_k K_{q,ij}^d.
+\end{gathered}\]
+Each fixed-weight complex is finite-dimensional, and the coefficients are counted as integers.
+
+\phantomsection\label{stmt:2.5}\textbf{Proposition 2.5.} If \(W\) is Ginzburg regular, then \(H=D(t)^{-1}\). For \(s=t^3\) and \(C=a^2+b^2+c^2-abc\), we have \(\Delta(s)=\det D(t)=(1-s)(1+(C-2)s+s^2)\), and representative entries of the inverse matrix are
+
+\[\begin{gathered}
+H_{00}=\frac{1+(b^2-2)s+s^2}{\Delta(s)},\\
+H_{01}=\frac{t(a+(bc-a)s)}{\Delta(s)},\qquad H_{02}=\frac{t^2(ab-c+cs)}{\Delta(s)}.
+\end{gathered}\]
+
+\emph{Proof.} The signed weight matrices of ordinary arrows, reverse arrows, and loops are \(Mt,-M^{\mathsf T}t^2,It^3\), respectively, with the weight as exponent and the parity of the cohomological degree determining the sign. The signed weight matrix of free paths of length \(r\) is \((Mt-M^{\mathsf T}t^2+It^3)^r\). Hence, independently of regularity, the following identity of formal power series holds:
+\[F(t)=\sum_{r\geq0}(Mt-M^{\mathsf T}t^2+It^3)^r=D(t)^{-1}.\]
+Under regularity the Euler--Poincaré formula gives \(\chi(K_{q,ij}^\bullet)=\dim_k H^0(K_{q,ij}^\bullet)\). The isomorphism between zeroth cohomology and \(A_W\) preserves weight and endpoints, and in cohomological degree zero the weight agrees with ordinary path length. Thus \(H^0(K_{q,ij}^\bullet)\cong e_j A_{W,q}e_i\), and
+\[\begin{aligned}
+F(t)_{ij}&=\sum_{q\geq0}\dim_k H^0(K_{q,ij}^\bullet)t^q\\
+&=\sum_{q\geq0}\dim_k(e_j A_{W,q}e_i)t^q=H_{A_W}(t)_{ij}.
+\end{aligned}\]
+The remaining identities follow by computing the determinant and cofactors.\hfill\ensuremath{\square}
+
+This formula is related to {[}B, Thm. 4.6{]} for graded 3-Calabi--Yau algebras over the complex numbers. Here it is deduced directly from Ginzburg regularity over an arbitrary field, using the Euler characteristic in each fixed weight.
+
+\section*{3. Numerical necessary conditions and mutation}\label{ux6570ux5024ux7684ux5fc5ux8981ux6761ux4ef6ux3068ux5909ux7570}
+\addcontentsline{toc}{section}{3. Numerical necessary conditions and mutation}
+
+The transformation $(a,b,c)\mapsto(a,b,ab-c)$ and its analogues obtained by permuting the components are called numerical mutations. Numerical descent uses such mutations within the positive integers to decrease the sum of the components.
+
+\subsection*{3.1. Numerical necessary conditions}\label{ux6570ux5024ux7684ux5fc5ux8981ux6761ux4ef6}
+
+\phantomsection\label{stmt:3.1}\textbf{Proposition 3.1.} Let \(k\) be an arbitrary field, and let \(W\) be a homogeneous cubic potential on \(Q(a,b,c)\) with coefficients in \(k\). If \(W\) is Ginzburg regular, then \(C=a^2+b^2+c^2-abc\leq0\).
+
+\emph{Proof.} We first determine the possible types under the assumption \(C\geq4\), and then exclude them. Finally we treat the case \(0<C<4\).
+
+\textbf{(i) Constraints from the Hilbert series.} By \hyperref[stmt:2.5]{Proposition 2.5}, the diagonal entry can be written as follows.
+
+\[H_{00}=\frac{1+(b^2-2)s+s^2}{\Delta(s)}=\frac1{1-s}+\frac{(b^2-C)s}{(1-s)(1+(C-2)s+s^2)}.\]
+
+Suppose \(C\geq4\) and put \(L=C-2\geq2\). Expanding
+
+\[\frac{1}{1+Ls+s^2}=\sum_{n\geq0}(-1)^nu_ns^n\]
+
+gives \(u_0=1,u_1=L,u_n=Lu_{n-1}-u_{n-2}\). From \(u_1-u_0\geq1\) and
+
+\[u_n-u_{n-1}=(L-2)u_{n-1}+(u_{n-1}-u_{n-2})\]
+
+we obtain \(u_n-u_{n-1}\geq1\) and \(u_n>0\) by induction. Put \(v_n=\sum_{j=0}^n(-1)^ju_j\). Pairing adjacent terms gives \(v_{2r}\geq 1+r\) and \(v_{2r+1}\leq-(r+1)\). Thus the absolute values of both subsequences are unbounded.
+
+For \(n\geq1\), we have \([s^n]H_{00}=1+(b^2-C)v_{n-1}\). If \(b^2-C\ne0\), some coefficient is negative, contradicting regularity. In \(H_{11},H_{22}\), the quantity \(b^2\) is replaced by \(c^2,a^2\), respectively. Using all three diagonal entries gives \(a^2=b^2=c^2=C\). Setting \(a=b=c=d\) gives \(d^2=3d^2-d^3\) and hence \(d=2\).
+
+\textbf{(ii) Exclusion of type \((2,2,2)\).} By Lemma 2.2 we pass to an algebraic closure. Contract the coefficient tensor against the basis \(x_0^\vee,x_1^\vee\) of \(X^\vee\) dual to \(x_0,x_1\) and express the resulting two tensors in \(Z\otimes Y\) in path-composition order, and identify them with the matrices \(A=(T_{0jl})_{l,j}, B=(T_{1jl})_{l,j}\). That is,
+\[
+W=\sum_{j,l=0}^1 z_l y_j(A_{lj}x_0+B_{lj}x_1).
+\]
+Changes of bases in the arrow spaces induce graded isomorphisms of the path algebras. Since the relation spaces spanned by the cyclic derivatives are the images of the contraction maps, the Jacobian ideals correspond under these isomorphisms. Thus changes of bases preserve the dimensions of all weight and endpoint components of the Jacobian algebra.
+
+Suppose that \(A\) is invertible and \(A^{-1}B\) has two distinct eigenvalues \(\lambda_0,\lambda_1\). By common left and right matrix transformations arising from changes of bases in \(Y,Z\), the pair \((A,B)\) can be transformed into \((I,A^{-1}B)\) and then into \((I,\operatorname{diag}(\lambda_0,\lambda_1))\). Thus, writing \(y_i,z_i\) again for the new bases, we have \(W=\sum_{i=0}^1 z_i y_i(x_0+\lambda_i x_1)\). Since \(\lambda_0\ne\lambda_1\), the vectors \(x_0+\lambda_0x_1,x_0+\lambda_1x_1\) form a basis of \(X\). Denoting them again by \(x_0,x_1\), we obtain \(W=z_0y_0x_0+z_1y_1x_1\). These conditions define a nonempty Zariski open set, as witnessed by \((I,\operatorname{diag}(0,1))\). The only openness conditions used here are the nonvanishing of the determinant and the discriminant of a quadratic polynomial (the square of the difference of its roots, also in characteristic 2), after clearing denominators.
+
+For this normal form, the Jacobian ideal is generated by \(y_i x_i,z_i y_i,x_i z_i\) (\(i=0,1\)). Thus the quotient space of closed paths of length 3 at vertex 0 is two-dimensional, with basis given by the residue classes of \(z_0y_1x_0,z_1y_0x_1\).
+
+The lower bound of 2 holds for arbitrary tensors as well. Indeed, the space of free closed paths of length 3 at vertex 0 has dimension 8, and its relation subspace is spanned by \((\partial_{x_i}W)x_j,z_i(\partial_{z_j}W)\) (\(i,j=0,1\)). The entries of the relation matrix with these columns are linear in the entries of the coefficient tensor. Its rank is 6 on the above nonempty open set, so all its \(7\times7\) minors vanish there and hence vanish as polynomials (over an infinite field, a product of nonzero polynomials has a nonzero evaluation). Thus for every tensor the rank is at most 6, and the quotient has dimension at least 2. Rank is unchanged by field extension. On the other hand, under the assumption of regularity, Proposition 2.5 gives dimension 1, a contradiction. This excludes the case \(C\geq4\).
+
+\textbf{(iii) The case \(0<C<4\).} First we show, using only numerical mutations, that if positive integers \(a,b,c\) satisfy \(0<C<4\), then \((a,b,c)=(1,1,1)\). Arrange the entries in nondecreasing order. For \(a=1\), the identity \(C=1+(b-c)^2+bc\) leaves only (1,1,1), while for \(a=2\) we have \(C\geq4\). If \(a\geq3,\ 2c\leq ab\), then \(c(c-ab)\leq b(b-ab)\) (\(\text{difference}=(c-b)(c+b-ab)\leq0\)), so \(C\leq a^2-(a-2)b^2\leq a^2(3-a)\leq0\), a contradiction. If \(2c>ab\), then \(c'=ab-c=(a^2+b^2-C)/c>0\) and \(c'<c\), while $C$ is unchanged. Rearranging the entries in nondecreasing order after each mutation, the process reaches (1,1,1) in finitely many steps because the sum strictly decreases. Each numerical mutation is an involution, however, and mutating any entry of this type gives zero. Thus this type has no neighbor in the positive-integer region, and the initial type was already (1,1,1). If \(W\ne0\), all paths of length at least 2 vanish in \(A_W\). Under the assumption of regularity, however, Proposition 2.5 gives coefficient 1 at \(t^4\) in \(H_{01}\), a contradiction. If \(W=0\), negative cohomology is nonzero in weight 2. Thus $C\leq0$.\hfill\ensuremath{\square}
+
+\subsection*{3.2. Preservation under mutation}\label{ux5909ux7570ux306eux4fddux5b58ux6027}
+
+\phantomsection\label{stmt:3.2}\textbf{Proposition 3.2.} Let \(k\) be an arbitrary field. For a mutation \((a,b,c)\mapsto(a,b,ab-c)\) that keeps all entries positive integers, the existence of a Ginzburg-regular homogeneous cubic potential with coefficients in \(k\) is equivalent before and after mutation. Mutation also preserves the existence of a single homogeneous cubic potential with integer coefficients that is Ginzburg regular after extension of scalars to every field.
+
+\emph{Proof.} Quiver-with-potential mutation is due to {[}DWZ{]}, and preservation of regularity for completed Ginzburg dg algebras follows from {[}KY, Thm. 6.2{]}. Preservation of cubic homogeneity under mutation of triangular quivers also appears in {[}GR, proof of Prop. 2.4{]}. Below we verify the hypotheses of the Keller--Yang theorem and show that cubic homogeneity and the existence of an integral regular example are preserved. \par\noindent\textbf{(a) Hypotheses of Keller--Yang.} By \hyperref[stmt:2.2]{Lemma 2.2} we pass to the completed version. We mutate at vertex 1. The conditions of {[}KY, \S~2.4{]}---(c1) the quiver has no loops; (c2) no 2-cycle is incident to the mutation vertex; (c3) no cyclic word in the chosen expression of the potential begins and ends at the mutation vertex---are satisfied because of the shape of the triangular quiver and because each cyclic representative is chosen to start at vertex 0. Since the potential is homogeneous cubic, its cyclic derivatives consist only of paths of length two, so it is reduced (all cyclic derivatives belong to the square of the arrow ideal of the completed path algebra). There are no loops at the mutation vertex, so the sphericity condition of {[}KY, Thm. 6.2{]} is also satisfied. The cited theorem holds over an arbitrary field and does not require the Jacobian algebra to be finite-dimensional.
+
+\noindent\textbf{(b) Premutation and splitting off the trivial part.} By \hyperref[stmt:2.3]{Lemma 2.3}, the map \(m_W:Z^\vee\to Y\otimes X\) is injective. Identify each composite arrow \([y_j x_i]\) in the premutation (mutation of the quiver with potential before reduction) with \(y_j\otimes x_i\). Denote the ordinary arrows reversed by mutation by \(y_j^\vee,x_i^\vee\). These are new ordinary arrows, not the degree $-1$ reverse arrows of the Ginzburg dg algebra. Up to cyclic equivalence, the premutated potential is
+\[\widetilde W=\sum_{i,j,l}T_{ijl}z_l[y_jx_i]+\sum_{i,j}x_i^\vee y_j^\vee[y_jx_i].\]
+For \(R=\operatorname{im}m_W\), take the basis \(r_l=m_W(z_l^\vee)\) and a basis \(u_s\) of a complement \(U'\) with \(Y\otimes X=R\oplus U'\). Expanding each composite arrow in this basis, the quadratic part becomes \(\sum_l z_lr_l\); collecting the cubic part by basis arrows gives
+\[\widetilde W=\sum_l z_lr_l+\sum_l P_lr_l+\sum_s Q_su_s.\]
+Here \(P_l,Q_s\) are quadratic expressions in the reversed ordinary arrows and do not involve any old arrows \(z_l\). The paths \(z_l\) and \(P_l\) have the same endpoints. Consider the automorphism of the completed path algebra given by \(z_l\mapsto z_l+P_l\), fixing the other arrows and the vertex idempotents. Since \(P_l\) contains no old arrows, its inverse is given by \(z_l\mapsto z_l-P_l\). This automorphism is a right-equivalence taking \(\sum_l z_lr_l+\sum_s Q_su_s\) to \(\widetilde W\). In the new coordinates \(\widetilde z_l=z_l+P_l\), the trivial quadratic part \(\sum_l\widetilde z_lr_l\) splits off. Right-equivalences induce isomorphisms of completed Ginzburg dg algebras {[}KY, Lem. 2.9{]}. The morphism removing the trivial direct summand is a quasi-isomorphism {[}KY, Lem. 2.10{]}. Splitting and reduction are carried out in the completed setting (the substitution is not homogeneous with respect to ordinary path length). \par\noindent\textbf{(c) Reduced potential and change of type.} Let \(q:Y\otimes X\to U=(Y\otimes X)/R\) be the quotient map. Its restriction \(q|_{U'}:U'\xrightarrow{\sim}U\) is an isomorphism. Identifying the remaining composite arrow space with \(U\) via this isomorphism, the \(R\)-components disappear, and the reduced potential \(\sum_s Q_su_s\) becomes
+
+\[W'=\sum_{i,j}x_i^\vee y_j^\vee q(y_j\otimes x_i)\]
+
+The mutated quiver is \(0\to2\to1\to0\), with arrow multiplicities \((ab-c,b,a)\) in cyclic order. Relabeling vertices \(0,2,1\) as \(0,1,2\), respectively, gives the oriented triangular quiver of this type. To reorder the edge multiplicities as \((a,b,ab-c)\), apply \hyperref[stmt:2.4]{Lemma 2.4} (reversal and cyclic permutation). We have \(\dim U=ab-c>0\). \par\noindent\textbf{(d) Equivalence of existence over a field.} Regularity of the completed version is preserved by {[}KY, Thm. 6.2{]}. The resulting reduced potential \(W'\) is homogeneous cubic, so \hyperref[stmt:2.2]{Lemma 2.2} allows us to return to the uncompleted version. Conversely, applying the construction above to a regular example of type \((a,b,ab-c)\) gives a regular example of type \((a,b,ab-(ab-c))=(a,b,c)\). This proves equivalence of existence.
+
+\noindent\textbf{(e) Preservation of a single integral example.} For an integral example, denote the arrow spaces by \(X_{\mathbb Z},Y_{\mathbb Z},Z_{\mathbb Z}\) and regard the contraction \(m_{\mathbb Z}:Z_{\mathbb Z}^\vee\to Y_{\mathbb Z}\otimes_{\mathbb Z}X_{\mathbb Z}\) as an integer matrix. Since it is injective over every field, all nonzero invariant factors in its Smith normal form are 1. Thus its image \(R_{\mathbb Z}=\operatorname{im}m_{\mathbb Z}\) is a direct summand over the integers, and the quotient \(U_{\mathbb Z}\) is a free abelian group. For \(R_{\mathbb Z}\) take the basis \(m_{\mathbb Z}(z_l^\vee)\), and lift a basis of \(U_{\mathbb Z}\) to obtain an integral basis. In this basis, the splitting of the trivial part and the formula using the quotient map give \(W'_{\mathbb Z}\) with integer coefficients. Moreover, the split exact sequence
+\[0\to R_{\mathbb Z}\to Y_{\mathbb Z}\otimes_{\mathbb Z}X_{\mathbb Z}\to U_{\mathbb Z}\to0\]
+remains split exact after extension of scalars to any field \(k\). Thus \(U_{\mathbb Z}\otimes_{\mathbb Z}k\simeq (Y_k\otimes_k X_k)/\operatorname{im}m_{W_k}\), and the quotient map and the fixed basis are compatible with the same premutation and reduction construction. Hence extension of the single \(W'_{\mathbb Z}\) to each field realizes mutation, and it is regular over every field. Here the integer basis is fixed, and the theorem of Keller--Yang {[}KY, Thm. 6.2{]} is applied separately over each field. Also for integral examples, starting with a single integral example of the new type regular over every field and applying the same integral construction gives one of the original type, by involutivity of numerical mutation.\hfill\ensuremath{\square}
+
+\subsection*{3.3. Numerical descent}\label{ux6570ux5024ux964dux4e0b}
+
+\phantomsection\label{stmt:3.3}\textbf{Lemma 3.3.} For positive integers \(a,b,c\), if \(C=a^2+b^2+c^2-abc\leq0\), then a finite sequence of permutations and mutations preserving positive integers takes the type to one satisfying \(3\leq a\leq b\leq c\) and \(2c\leq ab\). If \(C=-2\), the terminal type is \((3,3,4)\).
+
+\emph{Proof.} For the numerical descent below, see also {[}BBH, Thm. 1.2{]}. If the smallest entry is 1, then \(C=1+(b-c)^2+bc>0\); if it is 2, then \(C=4+(b-c)^2>0\). Order the entries in nondecreasing order. If \(2c>ab\), then \(c'=ab-c=(a^2+b^2-C)/c>0\) and \(c'<c\). Mutation preserves \(C\), so the descent by decreasing sum terminates after finitely many steps. The stopping condition is \(2c\leq ab\). At this point,
+
+\[C\leq a^2-(a-2)b^2\leq a^2(3-a)\]
+
+holds. If \(C=-2\), then \(a\geq4\) is impossible, and \(a=3,b\geq4\) is also impossible, since it implies \(C\leq-7\). If \(a=b=3\), only \(c=3,4\) are possible, and \(C=-2\) corresponds to \(c=4\).\hfill\ensuremath{\square}
+
+We call a type in nondecreasing order satisfying this stopping condition a reduced type. This numerical condition is distinct from reducedness of a potential. Uniqueness of the terminal type is not needed for \hyperref[stmt:1.1]{Theorem 1.1}.

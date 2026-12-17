@@ -1,0 +1,125 @@
+\section*{8. Two boundary examples}\label{ux4e8cux3064ux306eux5883ux754cux4f8b}
+\addcontentsline{toc}{section}{8. Two boundary examples}
+
+\subsection*{8.1. Type (3,4,5)}\label{ux578b}
+
+Here we give an explicit example over the integers. Unlike Section 7, we do not restrict the families to coordinate subspaces, but apply \hyperref[stmt:5.2]{Proposition 5.2} directly to families of general subspaces specified by integer coordinates.
+
+\phantomsection\label{stmt:8.1}\textbf{Theorem 8.1.} The following 15-term integer-coefficient potential on \(Q(3,4,5)\) is Ginzburg regular after extension of scalars to any field \(k\).
+
+\[
+\begin{aligned}
+W={}&(z_3y_1-z_3y_2-z_4y_2+z_1y_3+z_2y_3)x_0\\
+ &+(z_0y_0+z_2y_1+z_3y_1+z_1y_2+z_1y_3)x_1\\
+ &+(z_2y_0+z_4y_0+z_2y_1+z_1y_2+z_4y_2)x_2.
+\end{aligned}
+\] After extension of scalars to any commutative ring \(R\), the same integer-coefficient potential \(W\) also has vanishing negative Ginzburg cohomology and finite free \(R\)-modules as degree-zero cohomology in each weight.
+
+\emph{Proof.} Take the multiplication table of the opposite algebra \(F\) of Section 5.1 in cyclic order \((X,Y,Z)\). We verify the finite conditions of \hyperref[stmt:5.2]{Proposition 5.2} by the following rank checks over the integers.
+
+\noindent\textbf{(a) Transfer of ranks and inclusions to arbitrary fields.} The vectors in the certificate \nolinkurl{certificates/345_signed.json} have integer coordinates. A unit minor means a minor with determinant $\pm1$. Let $A$ be an integer matrix of rank $r$ over $\mathbb Q$, and suppose that some $r\times r$ minor is $\pm1$. All minors of size $r+1$ vanish over the integers, whereas the same unit minor remains nonzero over every field. Hence the rank is $r$ over every field. If $r=0$, all entries are zero. In particular, the basis property for the subspaces, the ranks of the product images, and the rank of the matrix obtained by adjoining $a$ to the rows representing $J$ are preserved. Since the last rank equals \(\dim U=\dim J+1\) over every field, the rows representing $J$ together with $a$ are linearly independent over every field, and hence \(a\notin J\) over every field. In particular, if \(J=0\), then \(a\ne0\) over every field, and \(a^\perp\) in condition 3 is a hyperplane.
+
+For integer matrices \(A,B\) with the same number of columns, write \(\operatorname{Row}_k(A),\operatorname{Row}_k(B)\) for their row spaces over a field \(k\). If \(\operatorname{Row}_{\mathbb Q}(B)\subseteq\operatorname{Row}_{\mathbb Q}(A)\) and the rank of \(A\) is constant over all fields, then \(\operatorname{Row}_k(B)\subseteq\operatorname{Row}_k(A)\) for every field \(k\). Indeed,
+\[
+ \operatorname{rank}_{\mathbb Q}\binom{A}{B}=\operatorname{rank}_{\mathbb Q}A=r,
+\]
+so all minors of size \(r+1\) of the stacked matrix vanish over the integers. Hence
+\[
+ r=\operatorname{rank}_k A\leq\operatorname{rank}_k\binom{A}{B}\leq r,
+\]
+which gives the inclusion. The orthogonality conditions for the evaluation pairing are checked directly by verifying that the corresponding integer dot products vanish.
+
+\noindent\textbf{(b) Verification of the finite conditions.} The verifier \nolinkurl{verifier/verify_345.py}, which uses only the Python standard library, checks the full spaces in the three families, the bases of the subspaces and the ranks of their product images, the rank and inclusion conditions for \(U=J\oplus ka\), the dimension and inclusion conditions of condition 2, and the dimension and orthogonality conditions of condition 3. The three families have sizes \(9,12,13\), including the zero subspaces. The basis and product-image generator matrices for these 34 family members and the matrices obtained by adjoining \(a\) to a basis of \(J\) at the 31 steps give \(2\cdot34+31=99\) matrices. The verifier computes their ranks over \(\mathbb Q\) and, for each positive rank, checks the existence of a unit minor of maximal rank. This verifies all 31 steps. These checks guarantee the same rank conditions over every field. A supplementary computation using an independent implementation of Smith normal form is preserved in the research records, but is not included in the distributed files and is not needed for the proof in this paper. The proof requires only the verification using unit minors. The equality of the 15 displayed terms with the input tensor is also checked by \nolinkurl{verifier/check_article_inputs.py}, as described in Section 10.
+
+\noindent\textbf{(c) Regularity and extension to arbitrary commutative rings.} By the conditions of \hyperref[stmt:5.2]{Proposition 5.2}, \(F\) is Koszul over every field, so \hyperref[stmt:5.1]{Proposition 5.1} implies that \(W\) is Ginzburg regular. For extension to arbitrary commutative rings, apply \hyperref[stmt:5.4]{Proposition 5.4}. The Ginzburg complex in each fixed weight is a complex of finite free abelian groups; the result follows by splitting off contractible two-term complexes using Smith normal form, starting in the lowest degree.\hfill\ensuremath{\square}
+
+\subsection*{8.2. Type (3,4,6)}\label{ux578b-1}
+
+\phantomsection\label{stmt:8.2}\textbf{Theorem 8.2.} The following 11-term integer-coefficient potential on \(Q(3,4,6)\) is Ginzburg regular after extension of scalars to any field \(k\).
+
+\[\begin{aligned}
+W={}&(z_0y_1+z_1y_2+z_2y_3)x_0\\
+&+(z_3y_0+z_1y_1+z_2y_2+z_4y_3)x_1\\
+&+(z_4y_0+z_3y_1+z_5y_2+z_0y_3)x_2.
+\end{aligned}\] After extension of scalars to any commutative ring \(R\), the same integer-coefficient potential \(W\) also has vanishing negative Ginzburg cohomology and finite free \(R\)-modules as degree-zero cohomology in each weight.
+
+\emph{Proof.} We use the accompanying certificate \nolinkurl{certificates/id204.json}. Compare paths first by length and, for equal lengths, lexicographically from the left end of the product notation (the terminal end of the path). Section 6.1 compares from the right end of the product notation (the initial end of the path), but both orders are compatible with path multiplication on both sides. The increasing order of the arrows is
+
+\texttt{x0\ z0\ y1\ x2\ z5\ z2\ z4\ y2\ x1\ z3\ y0\ z1\ y3}
+
+The verifier \nolinkurl{verifier/verify_id204.py} performs the following finite checks.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Relation ideal.} The cyclic derivatives with respect to the 13 arrows are computed directly. The first 13 of the 29 rules are unit multiples of these derivatives. The remaining 16 rules are verified as integer linear combinations of previously established rules multiplied by paths on either side. Thus the ideal generated by all the rules is precisely the Jacobian ideal. Their leading coefficients are $\pm1$, and the signs are normalized to make the rules monic.
+\item
+  \textbf{Normal-word basis.} The length-first, left-to-right lexicographic term order is a well-order compatible with multiplication by paths on both sides. Each rewriting strictly decreases the order. All overlap and inclusion ambiguities are enumerated, and the critical differences are reduced to zero over the integers. Rewritings at disjoint positions commute. Since each rule preserves endpoints, the Diamond lemma for the linearized path category ({[}D, Thm. 1.2, \S~9.4{]}) gives a basis of normal words over the integers. The same rules are monic and all critical pairs are resolvable over any field, so they give a normal-word basis over every field as well.
+\item
+  \textbf{Finite automaton.} In the DFA (deterministic finite automaton), paths are represented by arrow sequences in traversal order. A state consists of the current vertex and the longest suffix of the sequence read so far that is a proper prefix of the arrow sequence of a forbidden word. When an arrow is appended at the terminal vertex, a new forbidden word can occur only at the end of the sequence, and the part preceding the new arrow is contained in the recorded suffix. Hence the transitions count normal words exactly. All 36 states reachable from the three initial states (one per starting vertex) are enumerated.
+\item
+  \textbf{Hilbert matrix in all degrees.} Number the 36 DFA states \(q_1,\ldots,q_{36}\). The entry \(T_{\alpha\beta}\) of the transition matrix \(T\in M_{36}(\mathbb Z_{\geq0})\) is the number of arrows inducing a transition from \(q_\alpha\) to \(q_\beta\). The entry \(S_{i\alpha}\) of the initial-state matrix \(S\in M_{3,36}(\mathbb Z)\) is 1 if \(q_\alpha\) is the initial state at vertex \(i\) (with empty suffix), and 0 otherwise. The entry \(B_{\alpha j}\) of the terminal-vertex selection matrix \(B\in M_{36,3}(\mathbb Z)\) is 1 if the current vertex of \(q_\alpha\) is \(j\), and 0 otherwise. Thus the matrix counting normal words of length \(n\) by endpoints is \(N_n=ST^nB\).
+
+  On the other hand, the coefficients \(H_n\) of the inverse of \(D(t)=I-Mt+M^{\mathsf T}t^2-It^3\) satisfy \(H_0=I,\ H_{-1}=H_{-2}=0\) and, for \(n\geq1\),
+  \[
+    H_n=H_{n-1}M-H_{n-2}M^{\mathsf T}+H_{n-3}
+  \]
+  (negative indices are zero). Writing \(h_n^{(i)}\) for the \(i\)-th row of \(H_n\), the nine-component row vector \((h_n^{(i)},h_{n-1}^{(i)},h_{n-2}^{(i)})\) advances to the next state by right multiplication by
+  \[
+    L=\begin{pmatrix}
+          M&I&0\\
+          -M^{\mathsf T}&0&I\\
+          I&0&0
+       \end{pmatrix}\in M_9(\mathbb Z),
+  \]
+  with \(3\times3\) blocks. Put \(S'=(I\ \ 0\ \ 0)\) and \(B'=\begin{pmatrix}I\\0\\0\end{pmatrix}\). Then \(H_n=S'L^nB'\), and the difference is
+  \[
+    N_n-H_n=(S\ \ S')
+    \begin{pmatrix}T&0\\0&L\end{pmatrix}^{n}
+    \binom{B}{-B'}.
+  \]
+  Applying the Cayley--Hamilton theorem to this \(45\times45\) block diagonal matrix, each entry of the difference satisfies a homogeneous linear recurrence of order 45, so if the first 45 terms vanish, all terms vanish. The verifier compares exact integers for all nine endpoint pairs and \(n=0,\ldots,44\). Hence \(N_n=H_n\) in every degree, not merely by empirical extrapolation from the finite range checked.
+\item
+  \textbf{Vanishing annihilator.} Every reachable state admits an extension at the terminal vertex. Choose the largest word \(p\) in the normal-word expansion of a nonzero homogeneous element, and choose an arrow \(u\) such that \(up\) is normal. Left multiplication of the other words gives smaller words in the term order (or zero if the paths are not composable), and subsequent reductions decrease the order further. Consequently, under left multiplication by \(u\), the coefficient of \(up\) cannot cancel. Hence \(K=\{a\in A:Va=0\}=0\).
+\item
+  \textbf{Conciseness.} Every arrow occurs, and each projection of the support onto two factors is injective. Hence the cyclic derivatives in the same direction have pairwise disjoint nonempty supports and are linearly independent over every field. The three flattenings are therefore injective.
+\end{enumerate}
+
+\noindent\textbf{Conclusion.} Since the full Hilbert matrix is \(D(t)^{-1}\) and the left-multiplication annihilator \(K\) is zero, the Euler identity implies that the standard potential complex is exact. By \hyperref[stmt:5.3]{Proposition 5.3} and Proposition 5.1, the negative Ginzburg cohomology vanishes in every degree. The extension of this integer-coefficient example to arbitrary commutative rings follows from \hyperref[stmt:5.4]{Proposition 5.4}.
+
+
+\hfill\ensuremath{\square}
+
+\section*{9. Proof of the main theorem}\label{ux4e3bux5b9aux7406ux306eux8a3cux660e}
+\addcontentsline{toc}{section}{9. Proof of the main theorem}
+
+The implications $(4)\Rightarrow(2)\Rightarrow(1)$ of \hyperref[stmt:1.1]{Theorem 1.1} are immediate. For $(1)\Rightarrow(3)$, apply \hyperref[stmt:3.1]{Proposition 3.1} and \hyperref[stmt:4.5]{Corollary 4.5} to the field \(k\) in (1). It remains to prove $(3)\Rightarrow(4)$. By \hyperref[stmt:3.3]{Lemma 3.3}, we pass to a reduced type.
+
+\noindent\textbf{(a) Coverage of reduced types.} First partition all reduced types satisfying \(3\leq a\leq b\leq c\) and \(2c\leq ab\) into the following disjoint cases. For fixed \(a,b\), compare the reduced range \(b\leq c\leq\lfloor ab/2\rfloor\) with the upper bound \(c\leq(a-2)(b-2)+2\) for the PBW construction of Section 6, denoted by PBW in the table. The excluded type with \(C=-2\) is also listed in the last row; the constructions cover all other cases.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Range
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Construction
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(a\geq6\) & PBW (\(((a-4)(b-4)-4)/2\geq0\)) \\
+\(a=5,\ c\leq3b-4\) & PBW \\
+\(a=5,\ c>3b-4\) & Only $(5,5,12)$ and $(5,6,15)$: extend the fifth initial example by bridge extension once and twice, respectively \\
+\(a=4,\ c\leq2b-2\) & PBW \\
+\(a=4,\ c=2b-1,2b\) & $b-4$ extensions of the fourth and third initial examples, respectively \\
+\(a=3,\ c=b\) & PBW \\
+\(a=3,\ b\geq5,\ c>b\) & Put $d=c-b$. If $d=1$: $b-5$ extensions of the first initial example. If $d\geq2$: $d-2$ bridge extensions with $|L|=2$ and $b-d-3$ bridge extensions with $|L|=1$ of the second initial example \\
+\(a=3,\ b=4,\ c=5,6\) & \hyperref[stmt:8.1]{Theorem 8.1} and Theorem 8.2 \\
+\(a=b=3,\ c=4\) & \(C=-2\), excluded \\
+\end{longtable}
+
+For \(a=5,b\geq7\) we have \(\lfloor5b/2\rfloor\leq3b-4\). The remaining cases with \(a=5,b=5,6\) are the two in the table. As for the numbers of bridge extensions, \(d\leq\lfloor b/2\rfloor\) and \(b\geq5\) imply \(b-d-3\geq0\). The initial examples are numbered in the order of the table in Section 7.3, and the numbers of extensions count applications of bridge extension (zero applications give the initial example itself). The initial examples have the cyclic orders given in Section 7.3, and each extension induces \((|X|,|Z|,|Y|)\mapsto(|X|,|Z|+|L|,|Y|+1)\). For instance, if \(a=3,d\geq2\), starting from the second initial example \((3,7,5)\) and performing \(d-2\) bridge extensions with \(|L|=2\) and \(b-d-3\) bridge extensions with \(|L|=1\) gives \((3,b+d,b)\). The other bridge rows of the table follow from the same formula. The bridge rows follow from \hyperref[stmt:7.1]{Proposition 7.1} and \hyperref[stmt:7.2]{Corollary 7.2}, the PBW rows from \hyperref[stmt:6.2]{Theorem 6.2}, and the rows for (3,4,5) and (3,4,6) from \hyperref[stmt:8.1]{Theorem 8.1} and Theorem 8.2. Each construction yields a single integer-coefficient potential for its type that is Ginzburg regular after extension of scalars to any field. \par\noindent\textbf{(b) Return to the original type and base change.} Follow the descent path of Lemma 3.3 in reverse order, applying the preservation of integer-coefficient examples in \hyperref[stmt:3.2]{Proposition 3.2} at each mutation and \hyperref[stmt:2.4]{Lemma 2.4} at each permutation. This gives a single integer-coefficient potential on the original type that is regular after extension of scalars to every field. Finally apply \hyperref[stmt:5.4]{Proposition 5.4} to the integer complex in each fixed weight to obtain (4). This proves the equivalence.\hfill\ensuremath{\square}

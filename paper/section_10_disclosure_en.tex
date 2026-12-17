@@ -1,0 +1,81 @@
+\section*{10. Certificates and reproducibility}\label{ux8a3cux660eux66f8ux3068ux518dux73feux65b9ux6cd5}
+\addcontentsline{toc}{section}{10. Certificates and reproducibility}
+
+The finite computations in this paper use the following three JSON files as input. We distinguish the verification of these finite inputs from the application of the general mathematical arguments in the paper. In the certificates, a path \(u_m\cdots u_1\) is encoded by the arrow sequence \((u_1,\ldots,u_m)\) in traversal order. Extending the sequence at its terminal vertex corresponds to left multiplication in the path algebra. For the term orders, Section 6 compares arrow sequences lexicographically from the beginning, whereas Section 8.2 compares them from the end. Coefficient tensors are stored in the index order for the respective arrow spaces, independently of the notation for path products. The support indices are ordered as \((X,Z,Y)\) in Section 7 and \((X,Y,Z)\) in Section 8. The inputs are included in the distribution accompanying the paper. The public repository for the certificates and verification scripts is \url{https://github.com/nonyan/triangular-ginzburg-classification}; the three finite inputs used in this paper are identical to those in its fixed release \texttt{v1.0-ja}. The verification instructions below refer to the accompanying distribution of this paper, with updated bilingual manuscripts and manuscript-consistency checkers.
+
+{\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3100}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3100}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verifier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Finite checks required for the proof
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\nolinkurl{certificates/345_signed.json} & \nolinkurl{verifier/verify_345.py} & 31 subspace steps; 99 rank conditions in all characteristics \\
+\nolinkurl{certificates/bridge_direct.json} & \nolinkurl{verifier/verify_bridge.py} & Five initial examples; direct set equalities for 144 steps; five bridge pairs and six admissible sets \\
+\nolinkurl{certificates/id204.json} & \nolinkurl{verifier/verify_id204.py} & Ideal membership and monicity of 29 rules; 47 overlaps and no inclusions; normal-word counts with 36 states; 45 coefficients for each of nine endpoint pairs; extension from every state \\
+\end{longtable}
+}
+
+The following SHA-256 digests (hashes of the original byte sequences) identify the JSON certificates used in the proof. Before running the verification scripts, check that the distributed files have these digests. Matching hashes identify the version of the files; they do not replace mathematical verification.
+
+\begin{itemize}
+\tightlist
+\item
+  \nolinkurl{345_signed.json}: \par \nolinkurl{53ba5d4f2e0e9fa9217ca19ca7e89aa94c380970e0bcc5293202b3ea4d0dff85}
+\item
+  \nolinkurl{bridge_direct.json}: \par \nolinkurl{9cafc3adedc6501da6a7873a5af7c0f9e65d555f0100a03db1db39800a3cbad6}
+\item
+  \nolinkurl{id204.json}: \par \nolinkurl{929ba53a3e7f739fffacadbbdf0028883daf8cad503b273ef6d11c87e7546374}
+\end{itemize}
+
+The scripts require only the Python standard library (Python 3.11 or later). Run the following commands from the root of the distribution. The first command is a supplementary check: it verifies that the coefficients of the boundary examples displayed in both the Japanese and English manuscripts (the original TeX sources) agree with the certificates, and it independently counts the dimensions of the weight-five complex for type (3,3,4). The second command checks the displayed boundary examples in both languages using a separate parser. These first two commands provide manuscript-consistency and supplementary checks; the last three are the principal checks of the respective finite certificates.
+
+\begin{samepage}
+\begin{verbatim}
+python3 verifier/check_article_inputs.py
+python3 verifier/check_tex_inputs.py
+python3 verifier/verify_345.py
+python3 verifier/verify_bridge.py
+python3 verifier/verify_id204.py
+\end{verbatim}
+\end{samepage}
+
+The conclusions in arbitrary characteristic follow from monic rules over the integers, unit minors, and equalities of coordinate sets. The conclusions in all degrees follow from \hyperref[stmt:5.1]{Propositions 5.1}--5.4, the Diamond lemma, the Cayley--Hamilton theorem, and the inductive proof of bridge extension. Checks over a selection of finite fields or computations truncated at a fixed path length do not by themselves establish regularity.
+
+Supplementary checks are provided in \nolinkurl{verifier/check_334.py}, \nolinkurl{verifier/check_common_homology.py}, \nolinkurl{verifier/check_pbw.py}, and \nolinkurl{verifier/check_coverage.py}. Examples of type (3,3,4) over finite fields corresponding to the earlier matrix proof, finite comparisons of bar signs, finite-range checks of the general PBW constructions, and finite searches over numerical types are not assumptions of the general proofs. Tests that reject corrupted inputs are provided in \nolinkurl{verifier/test_345.py}, \nolinkurl{verifier/test_bridge.py}, and \nolinkurl{verifier/test_verifier.py}. Do not disable assertions by using Python's optimization options. Local modules are imported by explicitly specifying the directory containing the scripts, so Python's safe-path mode is also supported. For execution results and version identification, see \nolinkurl{docs/REPRODUCE_en.md}.
+
+\section*{Use of Generative AI}
+\addcontentsline{toc}{section}{Use of Generative AI}
+This research began with advice from the author's academic supervisor. Generative AI was involved from the initial formation of conjectures and partial results. The author repeatedly instructed ChatGPT (OpenAI, GPT-6.2 Thinking) to carry out the research. The first proof of the existence classification over algebraically closed fields of characteristic zero was obtained in this process. The principal mathematical arguments and proofs, the computational certificates and verification scripts, and the manuscript of this paper were produced primarily by generative AI. The proof for the (3,4,6) case in the present manuscript uses the results of independent research conducted by GPT-6.2 Astra.
+
+Claude (Anthropic, Opus 5.5) was used to investigate alternative proofs, to conduct independent AI reviews of the mathematical arguments, and to perform finite checks using independent implementations. Revisions and further checks were carried out in response to the findings.
+
+With the assistance of generative AI, the author read the mathematical arguments and proofs throughout the paper, examined the definitions, hypotheses, structure of the arguments, and relationship to prior work, and considered the necessary revisions. However, the author has not completed an independent verification of every detail of every proof. The author also examined how the operations of the three principal verifiers and the two manuscript-consistency checkers correspond to the mathematical conditions in the paper. The code review included comparisons with independent implementations and tests of rejection of corrupted inputs. The certificates and verification scripts are available in a public repository.
+
+These AI reviews and checks are not a substitute for independent peer review by human experts. At present, this manuscript has not undergone independent peer review by human experts. The author takes ultimate responsibility for the content and publication of this paper.
+
+\section*{Lean Formalization}
+\addcontentsline{toc}{section}{Lean Formalization}
+A Lean formalization of the main theorem, based on an earlier version of this paper, has been carried out. Generative AI was also used extensively in developing this formalization. Its source code is publicly available in the following repository:
+
+\url{https://github.com/uedakazushi/triangular-ginzburg-lean}
+
+With the assistance of generative AI (Claude), the author has confirmed the mathematical equivalence of the formalized top-level theorem and Theorem 1.1 of the present manuscript. This examination included the differences in the conventions for path multiplication and the signs of the Ginzburg differential, the form of quantification, and universe levels. The author also examined the correspondence between the main theorems constituting the formal proof and the corresponding statements in the present manuscript.
+
+The source examined is commit \nolinkurl{37da6687882528eb87b7446352a231306d658e2c}. The formal verification relies on the existing build and axiom-dependency checks (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The equivalence of the top-level theorem and Theorem 1.1 was established by the author's mathematical comparison described above, not by a Lean proof of that equivalence.
+
+Parts of the formalized proof follow different proof methods from those in the present manuscript. Thus, the formalization provides formal verification of the mathematical content of the main theorem, not a formalization of every proof presented in the current paper.
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+The author is deeply grateful to their academic supervisor for the advice that initiated this research and for their substantial support throughout its development.

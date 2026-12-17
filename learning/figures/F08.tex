@@ -1,6 +1,0 @@
-\begin{tikzpicture}
-\node[box](a){$A\otimes_S C_3$};\node[box,right=5mm of a](b){$A\otimes_S R$};\node[box,right=5mm of b](c){$A\otimes_S V$};\node[box,right=5mm of c](d){$A$};\node[box,right=5mm of d](e){$S$};
-\draw[arr](a)--node[above]{$d_3$}(b);\draw[arr](b)--node[above]{$d_2$}(c);\draw[arr](c)--node[above]{$d_1$}(d);\draw[arr](d)--node[above]{$\epsilon$}(e);
-\node[below=3mm of a]{$E_3\simeq K(-3)$};\node[below=3mm of b]{$E_2$};\draw[ink] ([yshift=-3mm]c.south west)--++(0,-2mm)--([yshift=-5mm]e.south east)--++(0,2mm);\node[below=8mm of d]{右側は完全};
-\node[box,below=15mm of b,anchor=north] (h) {concise, $K=0$, $HD=I_3$\\$\Longrightarrow E_3=E_2=0$};
-\end{tikzpicture}

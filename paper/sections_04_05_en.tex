@@ -1,0 +1,323 @@
+\section*{4. Universal nonexistence for type (3,3,4)}\label{ux578bux306eux666eux904dux975eux5b58ux5728}
+\addcontentsline{toc}{section}{4. Universal nonexistence for type (3,3,4)}
+
+\phantomsection\label{stmt:4.1}\textbf{Theorem 4.1.} For any homogeneous cubic potential \(W\) of type \((3,3,4)\) over any field \(k\), we have
+
+\[\begin{gathered}\dim_k(A_W)_{5,02}\geq30,\\\dim_kH^{-1}(\Gamma_W)_{5,02}\geq1\end{gathered}\]
+
+Consequently, no regular potential exists for type (3,3,4).
+
+We prove the theorem in Sections 4.1--4.7. Whereas regularity requires dimension 29 (\hyperref[stmt:2.5]{Proposition 2.5}), a general linear section of the Segre variety supplies six points from which we construct thirty independent elements of the dual of the quotient. Upper semicontinuity extends the bound to all potentials; the Euler characteristic and the leftmost differential then give the negative cohomology bound. The earlier explicit Gale-matrix proof is preserved separately as an alternative proof. Finite-field computations are auxiliary checks, not hypotheses of the proof.
+
+\subsection*{4.1. Notation and objective}\label{ux8a18ux53f7ux3068ux76eeux6a19}
+
+Set \(X=Y=k^3,\quad Z=k^4\). We use ordinary coordinate tensors of \(k\)-vector spaces, with factors arranged in path traversal order. In particular, the space of paths of weight 5 from vertex 0 to vertex 2 is identified via
+\[X\otimes Y\otimes Z\otimes X\otimes Y\longrightarrow e_2(kQ)_5e_0,\qquad x\otimes y\otimes z\otimes x'\otimes y'\longmapsto y'x'zyx\]
+We use \(X\otimes Y\otimes Z\otimes X\otimes Y\) in this coordinate convention. By the isomorphism of Section 2.1, regard \(W\in Z\otimes Y\otimes X\), and denote the Jacobian algebra by \(A_W\). Write \(T(W)\in X\otimes Y\otimes Z\) for the coefficient tensor; duals and annihilators are those of ordinary vector spaces. We prove \(\dim_k(A_W)_{5,02}\geq30\) for every $W$. Since extension of fields preserves the cohomology in each fixed weight and the ranks of matrices, we may assume that \(k\) is algebraically closed (hence infinite) within the proof of Theorem 4.1 (Sections 4.1--4.7). The resulting dimension inequalities also hold over the original field.
+
+In this section put \(\mathcal V=X^\vee\otimes Y^\vee\) and \(\mathcal V^\vee=X\otimes Y\). Using bases \((x_i),(y_j)\) and their dual bases, identify \(x_i\otimes y_j\) and \(x_i^\vee\otimes y_j^\vee\) with the matrix unit \(E_{ij}\) in their respective spaces. Under these identifications the natural dual pairing is
+\[
+\langle p,b\rangle=\sum_{i,j}p_{ij}b_{ij}
+=\operatorname{tr}(p^{\mathsf T}b)
+\qquad(p\in\mathcal V,\ b\in\mathcal V^\vee).
+\]
+In particular, writing \(\xi\in X^\vee,\eta\in Y^\vee\) as column vectors, \(\xi\otimes\eta\) corresponds to \(\xi\eta^{\mathsf T}\).
+
+Let \(B\subset X\otimes Y\) be the image of the contraction map
+\[
+ Z^\vee\longrightarrow X\otimes Y,\qquad
+ \zeta\longmapsto(\operatorname{id}_X\otimes\operatorname{id}_Y\otimes\zeta)(T(W)),
+\]
+and put \(P=B^\perp=\{p\in\mathcal V:\langle p,b\rangle=0\ \forall b\in B\}\). The space \(B\) is the quadratic relation space spanned by \(\partial_{z_l}W\), expressed in traversal order. Hence \(P\) consists of functionals annihilating these relations and is naturally identified with \(((X\otimes Y)/B)^\vee\). We first consider a general subspace with injective contraction, so that \(\dim B=4,\dim P=5\).
+
+\subsection*{4.2. Six points on the Segre variety}\label{ux516dux3064ux306eux968eux65701ux884cux5217}
+
+Let \(\Sigma=\mathbb P(X^\vee)\times\mathbb P(Y^\vee)\subset\mathbb P(\mathcal V)\simeq\mathbb P^8\) be the Segre embedding (projectivization parametrizes lines). Its points are the projective classes of nonzero rank-one tensors; it is smooth, integral and four-dimensional. Its hyperplane bundle is \(\mathcal H=\mathcal O_\Sigma(1,1)\). By the Künneth formula, \(h^0(\Sigma,\mathcal H^{\otimes t})=\binom{t+2}{2}^2\) for \(t\geq0\). The leading coefficient of the Hilbert polynomial is \(1/4\), so \(\deg\Sigma=4!/4=6\).
+
+Cut successively by four general hyperplanes \(H_1,\ldots,H_4\). Bertini smoothness for a projective embedding holds in every characteristic ({[}SP, Tag 0FD6{]}). When the variety before cutting has dimension at least two, a general section is connected and smooth, hence integral (connectedness of hyperplane sections and Bertini, {[}SP, Tags 0FD9, 0G4G{]}). Thus
+\[
+ E=\Sigma\cap H_1\cap H_2\cap H_3\subset\mathbb P^5
+\]
+is a smooth integral curve, and the final section is a reduced scheme of length six, consisting of six distinct points \(q_1,\ldots,q_6\). Here \(\mathbb P^5=H_1\cap H_2\cap H_3\) and \(\mathbb P(P)=\bigcap_{r=1}^4H_r\). Genericity is justified in Section 4.4.
+
+Since \(\omega_\Sigma\simeq\mathcal O_\Sigma(-3,-3)=\mathcal H^{-3}\), adjunction gives \(\omega_E\simeq(\omega_\Sigma\otimes\mathcal H^{\otimes3})|_E\simeq\mathcal O_E\). Hence the genus is one. The bundle \(\mathcal L_E=\mathcal O_E(1)\) has degree six, so Serre duality and Riemann--Roch give \(h^0(E,\mathcal L_E)=6\).
+
+The Segre variety \(\Sigma\subset\mathbb P^8\) is nondegenerate. Over an algebraically closed field of arbitrary characteristic, a general hyperplane section of a reduced, connected, nondegenerate projective scheme is nondegenerate in that hyperplane ({[}BCG, Lemma 1.4(i){]}). Applying this successively, we conclude that \(E\subset\mathbb P^5\) is nondegenerate. The restriction map
+\[
+ H^0(\mathbb P^5,\mathcal O(1))\longrightarrow H^0(E,\mathcal L_E)
+\]
+is therefore injective, and is an isomorphism since both dimensions are six.
+
+Let \(\Delta=\sum_{i=1}^6q_i\) be the divisor cut out by the final hyperplane. We have \(\mathcal L_E\simeq\mathcal O_E(\Delta)\), and for each \(i\),
+\[
+ h^0(E,\mathcal L_E(-\Delta+q_i))
+ =h^0(E,\mathcal O_E(q_i))=1
+\]
+by Riemann--Roch and \(\omega_E\simeq\mathcal O_E\). Thus the only hyperplane of \(\mathbb P^5\) containing any five points is the restriction of the final hyperplane, so the five points span \(\mathbb P(P)\). Taking representatives \(p_i=\xi_i\otimes\eta_i\in P\), any five are independent. All coefficients of the unique relation are nonzero; rescaling the representatives yields \(\sum_{i=1}^6p_i=0\).
+
+\subsection*{4.3. Excluding rank one and consequences of a finite section}\label{ux975eux6d88ux6ec5ux6761ux4ef6ux3068ux4e8cux3064ux306eux88dcux984c}
+
+\phantomsection\label{stmt:4.2}\textbf{Lemma 4.2.} A general \(B\in\operatorname{Gr}(4,X\otimes Y)\) contains no nonzero rank-one tensor.
+
+\emph{Proof.} The Segre variety on the dual side, \(\Sigma'=\mathbb P(X)\times\mathbb P(Y)\subset\mathbb P(X\otimes Y)\), has dimension four. For the incidence variety
+\[
+ I=\{(q,B)\in\Sigma'\times\operatorname{Gr}(4,9):q\in\mathbb P(B)\},
+\]
+each fiber of the first projection is isomorphic to \(\operatorname{Gr}(3,8)\), by quotienting by the line corresponding to \(q\). Hence \(\dim I=4+15=19<20=\dim\operatorname{Gr}(4,9)\). The second projection is projective, so its image is a proper closed subset, and the claim holds on its complement.\hfill\ensuremath{\square}
+
+\phantomsection\label{stmt:4.3}\textbf{Lemma 4.3.} For distinct points of the finite section in Section 4.2, the pairs \(\xi_i,\xi_j\) and \(\eta_i,\eta_j\) are each independent, and \(\xi_j\otimes\eta_i\notin P\).
+
+\emph{Proof.} For example, if \([\xi_i]=[\xi_j]\), the line joining the points lies both in the Segre variety and in \(\mathbb P(P)\), contradicting finiteness. The second factor is analogous. If \(\xi_j\otimes\eta_i\in P\), the line joining this projective point to \([p_j]\) has a fixed first factor and again lies in the finite section, a contradiction.\hfill\ensuremath{\square}
+
+\subsection*{4.4. Simultaneous genericity}\label{ux884cux5217ux65cfux306eux4e00ux822cux6027}
+
+\phantomsection\label{stmt:4.4}\textbf{Lemma 4.4.} The properties in Sections 4.2--4.3 hold simultaneously on one nonempty Zariski-open subset of the space of potentials.
+
+\emph{Proof.} Consider the open set of four independent hyperplane equations. For each \(1\leq r\leq4\), the condition that the differentials on \(\Sigma\) of the first \(r\) equations are dependent at a common zero is closed. Projecting the corresponding incidence set along the projective variety \(\Sigma\) gives a closed set. The open subset avoiding all four closed sets is nonempty by successive Bertini. On it the sections are smooth of expected dimension; for the first three, connectedness of ample hyperplane sections ({[}SP, Tag 0FD9{]}) also gives integrality. Nondegeneracy of each of the first three sections in its respective intersection of hyperplanes is also an open condition. Indeed, over this open set the families of sections are smooth and hence flat, and their ambient projective spaces form projective bundles, so the relative ideal sheaves are flat. The vanishing of the zeroth cohomology of their twists by degree one is open by upper semicontinuity. By successive application of {[}BCG, Lemma 1.4(i){]} and Bertini, imposing all these open conditions still leaves a nonempty open set.
+
+The morphism from independent ordered equations to their common kernel \(P\) is the locally trivial frame bundle over the Grassmannian (ordered bases of \(P^\perp\)); it is surjective and open. Thus there is a nonempty open set of \(P\)'s satisfying Section 4.2. Annihilator duality \(B\mapsto B^\perp\) is an isomorphism between \(\operatorname{Gr}(4,9)\) and \(\operatorname{Gr}(5,9)\). By irreducibility of the Grassmannian, this open set and the nonempty open set of Lemma 4.2 hold simultaneously. Lemma 4.3 follows from finiteness.
+
+Finally, tensors for which \(Z^\vee\to X\otimes Y\) is injective form a nonempty open subset, and taking the image gives a surjective morphism to \(\operatorname{Gr}(4,9)\). The inverse image of the preceding open subset is therefore nonempty and open, hence dense in the irreducible affine space of potentials.\hfill\ensuremath{\square}
+
+\subsection*{4.5. Thirty dual elements}\label{ux500bux306eux53ccux5bfeux5143}
+
+Take \(W\) satisfying the genericity conditions of Section 4.4. Set \(D=(X\otimes Y)/B\), so that \(D^\vee=P\).
+
+\noindent\textbf{(a) Description of the quotient.} Let the contraction images of the coefficient tensor \(T(W)\) by \(X^\vee,Y^\vee,Z^\vee\), respectively, be
+\[R_X\subset Y\otimes Z,\qquad R_Y\subset Z\otimes X,\qquad R_Z=B\subset X\otimes Y\]
+These are the relation spaces spanned by the cyclic derivatives, expressed in the coordinate convention of Section 4.1. First quotienting \(X\otimes Y\otimes Z\otimes X\otimes Y\) by the relations at the two occurrences of \(R_Z\) gives \(D\otimes Z\otimes D\). Let \(L\subset D\otimes Z\) be the image of \(X\otimes R_X\) and \(R'\subset Z\otimes D\) the image of \(R_Y\otimes Y\). The remaining relation space is \(L\otimes D+D\otimes R'\). Hence the component in question is
+\[(A_W)_{5,02}\simeq (D\otimes Z\otimes D)/(L\otimes D+D\otimes R').\]
+
+The dual of this quotient is a subspace of \(P\otimes Z^\vee\otimes P\). We therefore place the rank-one matrices \(p_i,p_j\) of Section 4.2 at the two ends and seek a middle functional annihilating the remaining quadratic relations. There are \(6\cdot5=30\) ordered pairs \((i,j)\) with distinct indices; constructing an independent element for each will give the desired lower bound.
+
+\noindent\textbf{(b) Existence of the middle functional.} We show that for each \(i\ne j\) one can choose \(0\ne\zeta_{ij}\in(U_i+V_j)^\perp\), where \(U_i,V_j\) are defined below. Define the bilinear map \(\tau:X^\vee\times Y^\vee\to Z\) by \(\tau(\xi,\eta)=(\xi\otimes\eta\otimes\operatorname{id}_Z)(T(W))\). For every \(\zeta\in Z^\vee\),
+\[
+ \zeta(\tau(\xi,\eta))
+ =\langle\xi\otimes\eta,
+ (\operatorname{id}_X\otimes\operatorname{id}_Y\otimes\zeta)(T(W))\rangle.
+\]
+Thus \(\tau(\xi,\eta)=0\) if and only if \(\xi\otimes\eta\in P\). In particular, \(\tau(\xi_i,\eta_i)=0\), and for \(i\ne j\) the inequality \(\tau(\xi_j,\eta_i)\ne0\) follows from \hyperref[stmt:4.3]{Lemma 4.3}.
+
+Put \(U_i=\tau(X^\vee,\eta_i),\quad V_j=\tau(\xi_j,Y^\vee)\). The respective defining maps have \(\xi_i\) and \(\eta_j\) in their kernels, so each image has dimension at most two. When \(i\ne j\) they have the common nonzero element \(\tau(\xi_j,\eta_i)\). Thus \(\dim(U_i+V_j)\leq3\). Since $Z$ has dimension four, we can choose \(0\ne\zeta_{ij}\in(U_i+V_j)^\perp\).
+
+\noindent\textbf{(c) Functionals on the quotient.} We show that \(F_{ij}=p_i\otimes\zeta_{ij}\otimes p_j\) annihilates \(L\otimes D+D\otimes R'\). For instance, its value on a tensor in traversal coordinates is
+\[
+ F_{ij}(x\otimes y\otimes z\otimes x'\otimes y')
+ =\xi_i(x)\eta_i(y)\zeta_{ij}(z)\xi_j(x')\eta_j(y')
+\]
+(evaluated via the quotient projection). An element of \(R_X\) is a contraction of \(T(W)\) by some \(\xi\in X^\vee\); its evaluation by \(\eta_i\otimes\zeta_{ij}\) is \(\zeta_{ij}(\tau(\xi,\eta_i))=0\). Likewise, evaluating an element of \(R_Y\) by \(\zeta_{ij}\otimes\xi_j\) gives \(\zeta_{ij}(\tau(\xi_j,\eta))=0\) for \(\eta\in Y^\vee\). Thus \(F_{ij}\) annihilates \(L\otimes D+D\otimes R'\) and defines a functional on the quotient.
+
+\noindent\textbf{(d) Independence for reversed pairs.} The elements \(\zeta_{ij}\) and \(\zeta_{ji}\) are not proportional. Suppose that they are proportional, and let \(\zeta\in Z^\vee\) be a nonzero vector spanning their common line. Regard the contraction \(B_\zeta=(\operatorname{id}_X\otimes\operatorname{id}_Y\otimes\zeta)(T(W))\in B\subset X\otimes_kY\) as a linear map \(Y^\vee\to X\). Its kernel contains the linearly independent vectors \(\eta_i,\eta_j\), so its rank is at most one. Since \(Z^\vee\to B\) is injective, \(B_\zeta\ne0\). Hence \(B_\zeta\) is a nonzero rank-one element of \(B\), contradicting \hyperref[stmt:4.2]{Lemma 4.2}.
+
+\noindent\textbf{(e) Independence of the thirty dual elements.} We show that all thirty \(F_{ij}\) are linearly independent. Suppose \(\sum_{i\ne j}\lambda_{ij}F_{ij}=0\). The elements \(p_{1}\), $\ldots$, \(p_{5}\) form a basis, and \(p_6=-\sum_{i\leq5}p_i\). For \(1\leq r\leq5\), comparing the components of type \(p_r\otimes(-)\otimes p_r\) gives \(-\lambda_{r6}\zeta_{r6}-\lambda_{6r}\zeta_{6r}=0\), so both coefficients vanish because \(\zeta_{r6}\) and \(\zeta_{6r}\) are not proportional. In the remaining twenty terms, the pairs of basis elements at the ends are distinct and \(\zeta_{ij}\) is nonzero, so all coefficients vanish. Thus we obtain thirty independent elements in the dual of the quotient, and \(\dim_k(A_W)_{5,02}\geq30\).
+
+\subsection*{4.6. Extension to all potentials}\label{ux5168ux30ddux30c6ux30f3ux30b7ux30e3ux30ebux3078ux306eux62e1ux5f35}
+
+In the basis of 324 paths in Section 4.1, form the matrix \(R(W)\) of size \(450\times324\) whose rows are the 450 insertions of quadratic relations. The four positions give \(144+81+81+144\) rows, and \(3\cdot3\cdot4\cdot3\cdot3=324\) columns. Its entries are linear forms in the 36 coefficients of \(W\), and
+\[
+ \dim_k(A_W)_{5,02}=324-\operatorname{rank}R(W).
+\]
+Thus dimension at least 30 is a Zariski-closed condition, given by vanishing of all minors of size 295. Section 4.5 proves it on the dense open subset of Lemma 4.4. Hence the closed subset is the entire space of potentials. This is the extension by upper semicontinuity of cokernel dimension, including tensors of lower contraction rank. No individual minor need be computed.
+
+\subsection*{4.7. Negative cohomology}\label{ux8ca0ux30b3ux30dbux30e2ux30edux30b8ux30fc}
+
+The Ginzburg complex of weight 5 from vertex 0 to vertex 2 has dimensions 8, 163, 450, and 324 in degrees $-3,-2,-1,0$, respectively (by counting ordinary arrows, reverse arrows, and vertex loops of weights 1, 2, and 3). A basis in degree $-3$ is \(z_j^*t_0, t_2z_j^*\) (\(j=0,1,2,3\)). The words \(z_j^*x_1^*x_1,\quad y_1y_1^*z_j^*\) appearing in the differential occur with coefficient $\pm1$ only for their respective basis elements, so the leftmost map is injective. The Euler characteristic is \(-8+163-450+324=29\). Write \(h^j=\dim_k H^j(\Gamma_W)_{5,02}\). From \(h^0\geq30\) and \(h^{-3}=0\) we obtain \(h^{-1}=h^0+h^{-2}-29\geq1\). Hence over a field of any characteristic, no \(W\) is Ginzburg regular.\hfill\ensuremath{\square}
+
+\phantomsection\label{stmt:4.5}\textbf{Corollary 4.5.} Over any field \(k\), if a homogeneous cubic potential \(W\) on \(Q(a,b,c)\) is Ginzburg regular, then \(C=a^2+b^2+c^2-abc\ne-2\).
+
+\emph{Proof.} Suppose \(C=-2\). By \hyperref[stmt:3.3]{Lemma 3.3}, a finite sequence of permutations and mutations preserving positive integers takes \((a,b,c)\) to \((3,3,4)\). By \hyperref[stmt:3.2]{Proposition 3.2} and \hyperref[stmt:2.4]{Lemma 2.4}, a Ginzburg-regular potential on \(Q(a,b,c)\) over \(k\) would yield one of type \((3,3,4)\) over \(k\), contradicting \hyperref[stmt:4.1]{Theorem 4.1}.\hfill\ensuremath{\square}
+
+\subsection*{4.8. Insufficiency of Bocklandt's numerical necessary conditions}\label{sec:bocklandt_334}
+
+For type 334, put
+\[
+ M=\begin{pmatrix}0&3&0\\0&0&3\\4&0&0\end{pmatrix},\quad
+ D(t)=I-Mt+M^{\mathsf T}t^2-It^3,\quad F(t)=D(t)^{-1}.
+\]
+Here \(F(t)\) is a formal matrix series, not assumed to be the Hilbert matrix of an actual Jacobian algebra. For cubic potentials, the conditions (I1)--(I3) of {[}B, \S~4.3{]} require coefficientwise nonnegativity of the three series
+\[
+ P_1=F,\qquad P_2=(M^{\mathsf T}-tI)F,\qquad
+ P_3=(M-M^{\mathsf T}t-t^2I)F.
+\]
+respectively. Reversing the indexing convention for the adjacency matrix gives equivalent conditions for this type. Indeed, let \(J\) be the permutation matrix interchanging vertices 0 and 2. Then \(M^{\mathsf T}=JMJ^{-1}\), and regarding the three matrix series above as functions of \(M\), we have
+\[
+ P_\ell(M^{\mathsf T})=JP_\ell(M)J^{-1}\qquad(\ell=1,2,3).
+\]
+Thus in every degree the coefficients are related by a permutation of entries. We show that type 334 satisfies these conditions.
+
+Set \(s=t^3\). The common denominator is \(\det D(t)=(1-s)(1-4s+s^2)=1-5s+5s^2-s^3\). Since \(F=\operatorname{adj}(D)/\det D\), the numerators of the three matrix series have degree at most 8 in \(t\). Fix \(i,j\in\{0,1,2\}\), \(\ell\in\{1,2,3\}\), and \(r\in\{0,1,2\}\), and put \(f_n=[t^{3n+r}](P_\ell)_{ij}\) (\(n\geq0\)). Multiplying by the denominator and comparing coefficients gives
+\[
+ f_n=5f_{n-1}-5f_{n-2}+f_{n-3}\qquad(n\geq3).
+\]
+Since \(M\) counts arrows in one cyclic direction, each entry can have nonzero coefficients only in one residue class, namely \(r\equiv j-i-\varepsilon_\ell\pmod3\), where \((\varepsilon_1,\varepsilon_2,\varepsilon_3)=(0,2,1)\). The coefficients in the other residue classes are all zero. Writing \(F_m=[t^m]F(t)\), with \(F_0=I\) and \(F_m=0\) for \(m<0\), we obtain \(F_m=MF_{m-1}-M^{\mathsf T}F_{m-2}+F_{m-3}\) (\(m\geq1\)) from \(DF=I\). Computing with this recurrence for \(m\leq8\) and using the definitions of \(P_1,P_2,P_3\) above gives the following initial triples \((f_0,f_1,f_2)\) in the corresponding residue class of each entry.
+\[
+\begin{array}{c|ccc}
+(i,j)&P_1&P_2&P_3\\ \hline
+(0,0)&(1,12,56)&(15,88,364)&(10,32,109)\\
+(0,1)&(3,24,105)&(33,168,675)&(3,18,57)\\
+(0,2)&(5,29,120)&(4,43,195)&(5,19,62)\\
+(1,0)&(9,48,195)&(3,27,120)&(9,30,99)\\
+(1,1)&(1,19,91)&(8,53,224)&(17,53,179)\\
+(1,2)&(3,24,105)&(12,63,255)&(3,18,57)\\
+(2,0)&(4,25,105)&(23,119,480)&(4,17,55)\\
+(2,1)&(9,48,195)&(3,48,225)&(9,30,99)\\
+(2,2)&(1,12,56)&(8,60,259)&(10,32,109)\\
+\end{array}
+\]
+In every initial triple, \(f_0>0\) and \(f_2-f_1>f_1-f_0>0\). The differences \(u_n=f_n-f_{n-1}\) (\(n\geq1\)) satisfy \(u_n=4u_{n-1}-u_{n-2}\) (\(n\geq3\)). If \(u_{n-1}>u_{n-2}>0\), then \(u_n>u_{n-1}>0\), so induction shows that all \(f_n\) are positive. Thus all three conditions hold in every degree.
+
+On the other hand, Theorem 4.1 gives \(\dim_k(A_W)_{5,02}\geq30\) over any field, whereas \([t^5]F_{02}=29\). In particular, even over the complex numbers there is no cubic potential giving a 3-Calabi--Yau Jacobian algebra, by the necessary condition of {[}B, Thm. 4.6{]}. Hence (I1)--(I3) are not sufficient.
+
+\section*{5. Common regularity criteria}\label{ux6b63ux5247ux6027ux306eux5171ux901aux5224ux5b9a}
+\addcontentsline{toc}{section}{5. Common regularity criteria}
+
+\subsection*{5.1. The finite-dimensional algebra associated with a potential}\label{ux6709ux9650ux7a4dux8868ux3068ux5411ux304dux306eux898fux7d04}
+
+In Sections 5.1--5.4, let \(k\) be an arbitrary field. Set \(S=\bigoplus_i ke_i\), \(V=X\oplus Y\oplus Z\), and \(W=\sum_{i,j,l}T_{ijl}z_l y_j x_i\). Bimodule duality \((-)^\vee\) exchanges endpoints, and dualizing a tensor product reverses the order of the factors. Let \(E=E_W\) be the algebra with components \(S,V^\vee,V,\bigoplus_i k\tau_i\) in degrees 0, 1, 2, and 3, respectively. Products of degree-one elements are given by
+\[\begin{gathered}
+x_i^\vee y_j^\vee=\sum_l T_{ijl}z_l,\qquad y_j^\vee z_l^\vee=\sum_i T_{ijl}x_i,\\
+z_l^\vee x_i^\vee=\sum_j T_{ijl}y_j.
+\end{gathered}\]
+For an ordinary arrow \(u:i\to j\) and \(f\in V^\vee\), the corresponding products are \(fu=f(u)\tau_i\) and \(uf=f(u)\tau_j\). Noncomposable products and all other products of positive-degree elements are zero; the vertex actions are determined by endpoints.
+
+We verify associativity. For a product of three positive-degree factors, only the case of total degree three requires checking: both parenthesizations of three degree-one elements give the same tensor coefficient. For total degree at least four both sides vanish. Setting \(\operatorname{tr}(\tau_i)=1\) and the trace of all other basis elements equal to zero, we obtain \(\operatorname{tr}(ab)=\operatorname{tr}(ba)\), and the pairings between degrees zero and three and between degrees one and two are nondegenerate. Hence this is a symmetric Frobenius algebra in the usual sense, of dimension \(6+2(a+b+c)\). Neither this terminology nor general Frobenius algebra theory is needed for the subsequent criteria.
+
+\textbf{Opposite algebra.} The finite multiplication table used for the finite subspace criterion below is that of \(F=E^{\mathrm{op}}\) (the ordinary opposite algebra, without graded signs). The left-right symmetry of Tor,
+\[\operatorname{Tor}^E_p(S,S)_q\simeq\operatorname{Tor}^F_p(S,S)_q,\]
+obtained by exchanging tensor factors and using projective resolutions over the opposite algebra (see also {[}BGS, Prop. 2.2.1{]}), shows that \(E\) is Koszul if and only if \(F\) is Koszul. The difference between the cyclic order used in the certificates and the increasing-order notation for types is handled by \hyperref[stmt:2.4]{Lemma 2.4}.
+
+\subsection*{5.2. Comparison via the bar complex}\label{bar-ux8907ux4f53ux306bux3088ux308bux6bd4ux8f03}
+
+Let \(S_j=Ee_j/E_{>0}e_j\) be the simple left module at vertex \(j\). We say that \(E\) is Koszul if \(\operatorname{Tor}^E_p(S,S)_q=0\ (p\ne q)\), or equivalently if $S$ has a linear minimal graded projective resolution. A minimal resolution is constructed from homogeneous generators of each successive kernel modulo \(E_{>0}\). Tensoring with \(S\) makes the minimal differential zero, proving the equivalence. Applying \(\operatorname{Hom}_E(-,S)\) gives the same diagonal vanishing condition (with the endpoints exchanged and the internal degree counted as the positive degree of a generator).
+
+\phantomsection\label{stmt:5.1}\textbf{Proposition 5.1.} For \(W\) over any field \(k\) and the associated algebras \(E=E_W, F=E^{\mathrm{op}}\) defined above, for each weight \(q\geq0\) and each \(0\leq p\leq q\) there is a linear isomorphism, componentwise at the vertices,
+
+\[H^{p-q}(\Gamma_W)_q\simeq\operatorname{Ext}^{p,q}_E(S,S)\]
+
+Ext is taken in the category of left modules, with the correspondence of vertex components given by
+\[e_jH^{p-q}(\Gamma_W)_qe_i\simeq\operatorname{Ext}^{p,q}_E(S_j,S_i)\]
+Consequently, \(W\) is Ginzburg regular if and only if \(E\) is Koszul, or equivalently, \(F\) is Koszul.
+
+\emph{Proof.}\par\noindent\textbf{(a) Linear isomorphism in fixed weight.} Put \(J=E_{>0}\). The relative normalized bar resolution of the simple left module \(S_j\) is \(B_p=E\otimes_S J^{\otimes_S p}\otimes_S S_j\). Each term is projective since \(S\) is semisimple, and exactness follows by normalization of the usual bar resolution. For the differential \(B_p\to B_{p-1}\) take the internal product sign to be \((-1)^{p-1-k}\) (factors \(k,k+1\), indexed from 1), and the sign of the leftmost action to be \((-1)^{p-1}\). This differs from the usual bar differential only by an overall sign. Upon applying \(\operatorname{Hom}_E(-,S_i)\), the leftmost action term vanishes.
+
+The Hom adjunction gives
+\[\operatorname{Hom}_E(B_p,S_i)\simeq(e_iJ^{\otimes_S p}e_j)^\vee,\]
+where \(\operatorname{Hom}\) here includes all internal degrees. Taking all vertex components together, write \(\mathcal B^{p,q}=((J^{\otimes_S p})_q)^\vee\) for the underlying spaces of the dual bar complex and \(\delta:\mathcal B^{p,q}\to\mathcal B^{p+1,q}\) for its differential. Reversing tensor factors under dualization and identifying the duals of \(E_1,E_2,E_3\) with ordinary arrows, reverse arrows, and vertex loops, respectively, gives the natural linear isomorphism
+\[\Phi_{0,p,q}:\mathcal B^{p,q}\xrightarrow{\sim}(\Gamma_W)_q^{p-q}.\]
+Indeed, a word of length \(p\) and total weight \(q\) has cohomological degree \(p-q\). Compatibility with the differentials is not yet asserted.
+
+\noindent\textbf{(b) Chain isomorphism by sign adjustment.} The term splitting the factor at position \(h\) of a dual word of length \(p\) into weights \(r,s\) corresponds to multiplying factors \(k,k+1\) in the original word of length \(p+1\) before dualization. Reversing factors gives \(h=p+1-k\), so the original sign is \((-1)^{p-k}=(-1)^{h-1}\). Read the dual word, that is, the product expression \(g_1\cdots g_p\) in \(\Gamma_W\), from left to right and put \(n_l=\mathrm{wt}(g_l)\). Define the linear automorphism \(\Sigma\) on each ordered weight component by
+\[\begin{gathered}
+\Sigma(g_1\cdots g_p)=\sigma(n_1,\ldots,n_p)g_1\cdots g_p,\\
+\sigma(n_1,\ldots,n_p)=(-1)^{\sum_{l=1}^{p-1}(n_1+\cdots+n_l-1)}\qquad(p\ge1),
+\end{gathered}\]
+and take the identity in length zero. Put \(\Phi=\Sigma\circ\Phi_0\), where \(\Phi_0\) is the direct sum of the above isomorphisms; we show that \(d\circ\Phi=\Phi\circ\delta\). Splitting the weight \(n_h=r+s\) into \(r,s\) inserts a single new prefix term \(\sum_{l<h}n_l+r-1\) in the exponent, leaving all other prefix terms unchanged. Thus the resulting sign is
+\[(-1)^{\sum_{l<h}(1-n_l)+r-1}.\]
+This is the product of the Leibniz sign for dual generators of cohomological degree \(1-n\) and the generator splitting sign \((-1)^{r-1}\). A generator of weight one cannot split. Splitting in weight two is dual to the product of two degree-one elements and agrees with cyclic differentiation. Splitting in weight three is dual to the evaluation products. Reversal under dualization sends the products \(uf\) and \(fu\) of Section 5.1 to \(uu^*\) (\(r=1\)) and \(u^*u\) (\(r=2\)), respectively, with positive and negative generator splitting signs. Thus at vertex \(i\) gives \(\sum_{t(u)=i}uu^*-\sum_{s(u)=i}u^*u\). Hence \(\Phi\) is an isomorphism of complexes. \par\noindent\textbf{(c) Equivalence of regularity and Koszulity.} In each vertex component we obtain \(e_jH^{p-q}(\Gamma_W)_qe_i\simeq\operatorname{Ext}^{p,q}_E(S_j,S_i)\). Since every bar factor has positive internal degree, the components with \(p>q\) vanish. Thus vanishing in negative degree \(p-q<0\) is equivalent to the vanishing of all off-diagonal Ext components, hence to Koszulity. Passage to the opposite algebra exchanges left and right modules, so \(\operatorname{Tor}^E_p(S,S)_q\) and \(\operatorname{Tor}^F_p(S,S)_q\) are linearly isomorphic and their diagonal vanishing conditions agree. Characteristic two is handled by reducing the integral signs. No comparison of Yoneda products is needed for this argument.\hfill\ensuremath{\square}
+
+\hyperref[stmt:5.1]{Proposition 5.1} is an explicit form of the bigraded Koszul duality for cubic potentials in {[}Li, \S~2.4, Prop. 2.3{]}. The original result states a quasi-isomorphism of bigraded \(A_\infty\) algebras over a semisimple ground ring. Here we prove directly only the necessary linear isomorphisms in fixed weight over arbitrary fields, tracking the endpoints of simple left modules and the signs. We do not use Prop. 2.4 of that paper, which additionally assumes finite dimensionality in each ordinary cohomological degree; neither Yoneda products nor a quasi-isomorphism with the double dual are needed for our criterion.
+
+\subsection*{5.3. Finite subspace certificates}\label{ux6709ux9650ux90e8ux5206ux7a7aux9593ux306eux8a3cux660eux66f8}
+
+Let the degree-one arrow space of the opposite algebra \(F\) be \(V_i=e_{i+1}F_1e_i\) (indices modulo \(3\)). This is the linear dual of the original arrow space \(e_{i+1}Ve_i\). Via the natural dual pairing, view the coefficient tensor as a trilinear form \(T:V_0\times V_1\times V_2\to k\), using the same notation for its cyclic permutations. Write \(P_i=Fe_i\) for the left projective modules. For \(u\in V_i,\ v\in V_{i+1}\), the product is \(vu=T(u,v,-)\in V_{i+2}^\vee\), and products between degrees one and two are given by evaluation. For a subspace \(U\subset V_i\) define
+\[I_i(U)=FU,\qquad B_i(U)=\operatorname{span}\{T(u,v,-):u\in U,v\in V_{i+1}\}\]
+For \(J\subset V_i\) and \(a\in V_i\), define the colon submodule for right multiplication \(f\mapsto fa\) by
+\[(I_i(J):a)=\{f\in P_{i+1}:fa\in I_i(J)\}\]
+This is a left submodule of \(P_{i+1}\) and is the kernel of the composite \(P_{i+1}\to P_i/I_i(J)\) given by right multiplication. We refer to the degree-one and degree-two components of this colon submodule as the degree-one and degree-two colons, respectively.
+
+Assume the full-space product image condition \(B_i(V_i)=V_{i+2}^\vee\). Then $F$ is generated in degree one (evaluation products generate degree three as well). The left submodule \(I_i(U)\subseteq P_i\) has component $U$ in degree one, \(B_i(U)\) in degree two, and $k$ if $U\ne0$ and zero if $U=0$ in degree three; its degree-zero component is zero.
+
+\phantomsection\label{stmt:5.2}\textbf{Proposition 5.2 (Finite subspace criterion).} Over a field \(k\), consider \(F,V_i,B_i\) as above. Assume that \(B_i(V_i)=V_{i+2}^\vee\) for all \(i\). For each \(i\) let \(\mathcal F_i\) be a family of subspaces of \(V_i\) such that \(0,V_i\in\mathcal F_i\). Suppose that for each nonzero \(U\in\mathcal F_i\) there exist \(J\in\mathcal F_i\), \(a\in U\setminus J\), and \(C\in\mathcal F_{i+1}\) satisfying the following three conditions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(U=J\oplus ka\).
+\item
+  \(C\ne0\), \(T(a,C,-)\subset B_i(J)\), and \(\dim C=\dim V_{i+1}-\dim B_i(U)+\dim B_i(J)\).
+\item
+  If \(J=0\), then \(B_{i+1}(C)=a^\perp\); if \(J\ne0\), then \(B_{i+1}(C)=V_i^\vee\).
+\end{enumerate}
+
+Then \(W\) is Ginzburg regular. Here \(a^\perp=\{f\in V_i^\vee:f(a)=0\}\).
+
+\emph{Proof.}\par\noindent\textbf{(a) Colon equality.} For \(U,J,a,C\) satisfying conditions 1--3, we prove
+\[(I_i(J):a)=I_{i+1}(C).\]
+Both sides are graded submodules, so compare them degree by degree.
+\begin{itemize}
+\item Degree zero: the colon is zero since \(a\notin J\).
+\item Degree one: it is the kernel of \(V_{i+1}\to V_{i+2}^\vee/B_i(J),\ v\mapsto T(a,v,-)+B_i(J)\). By condition 1 its image is \(B_i(U)/B_i(J)\). The inclusion and dimension equality in condition 2 identify the kernel with \(C\).
+\item Degree two: by evaluation the colon is \(a^\perp\) if \(J=0\) and \(V_i^\vee\) if \(J\ne0\). By condition 3 it agrees in either case with \(B_{i+1}(C)\).
+\item Degree three: the colon is the entire component since products of degree four are zero. By \(C\ne0\) in condition 2 the degree-three component of \(I_{i+1}(C)\) is also the entire component.
+\end{itemize}
+All other degrees are zero, giving the required equality.
+
+\noindent\textbf{(b) Short exact sequence.} Using (a), we obtain the following graded short exact sequence:
+\[0\to(P_{i+1}/I_{i+1}(C))(-1)\xrightarrow{\,\cdot a\,}P_i/I_i(J)\to P_i/I_i(U)\to0.\]
+The first map is induced by right multiplication \(f\mapsto fa\) and is injective by (a). Its image is \(I_i(U)/I_i(J)\) by condition 1, and the shift \((-1)\) compensates for the increase in internal degree under right multiplication. The second map is the natural quotient map.
+
+\noindent\textbf{(c) Diagonal vanishing of Tor.} For all vertices \(i\) and \(U\in\mathcal F_i\), we prove
+\[\operatorname{Tor}^F_p(S,P_i/I_i(U))_q=0\qquad(p\ne q)\]
+simultaneously by induction in the lexicographic order on \((p,\dim_k U)\). For \(p=0\) this holds because the module is generated in degree zero, and for \(U=0\) because it is projective. In the remaining cases use the exact segment of the long exact sequence from (b),
+\[
+\begin{aligned}
+\operatorname{Tor}^F_p(S,P_i/I_i(J))_q
+ &\longrightarrow\operatorname{Tor}^F_p(S,P_i/I_i(U))_q\\
+ &\longrightarrow\operatorname{Tor}^F_{p-1}(S,P_{i+1}/I_{i+1}(C))_{q-1}.
+\end{aligned}
+\]
+The left term vanishes by induction since \(\dim J=\dim U-1\), and the right term since \(p-1<p\) and \(q-1\ne p-1\). Hence the middle term vanishes.
+
+\noindent\textbf{(d) Simple modules and regularity.} By the full-space product image condition, for \(U=V_i\) the quotient \(P_i/I_i(V_i)=Fe_i/F_{>0}e_i\) is the simple left module at vertex \(i\). Their direct sum is \(S\), so (c) gives Koszulity of \(F\). By \hyperref[stmt:5.1]{Proposition 5.1}, \(W\) is Ginzburg regular.\hfill\ensuremath{\square}
+
+This is the Koszul filtration criterion (the semisimple-degree-zero version of {[}P, Def. 4, Prop. 2.1{]}). The original result concerns right ideals of a standard algebra generated in degree one with degree-zero part a field. Here we prove the result directly for \(S=\bigoplus_i ke_i\), using quotients of the individual left projective modules, the above exact sequence, and double induction on Tor. Finiteness of the families is not needed for the mathematical criterion, but we take finite families in the certificates. Acyclicity of the colon references is not necessary, since $p$ decreases.
+
+We apply this criterion to coordinate subspaces in Section 7 and to general subspaces specified by integer coordinates (the signed subspace certificate) in Section 8.1. The cyclic order specified in the finite certificates is \((X,Y,Z)\) for type (3,4,5) and \((X,Z,Y)\) for the starting examples of bridge extensions. These are the arrow labels and cyclic orders fixed in the certificates, not a change in the manuscript convention for \(X,Y,Z\). In the latter case we regard the quiver as having its edges reordered by \hyperref[stmt:2.4]{Lemma 2.4} when necessary.
+
+\subsection*{5.4. The standard potential complex}\label{ux6a19ux6e96ux30ddux30c6ux30f3ux30b7ux30e3ux30ebux8907ux4f53}
+
+The following criterion for the one-sided standard complex is related to the Calabi--Yau criterion via the bimodule standard potential complex over the complex numbers {[}B, Thm. 4.3{]} and to the matrix Hilbert series formula {[}B, Thm. 4.6{]}. Rather than applying these results directly over an arbitrary field, we identify the standard complex with the ordinary Koszul complex and use classical Koszul duality to establish sufficiency for Ginzburg regularity.
+
+Let \(W\) be a concise homogeneous cubic potential. Write \(A=A_W=T_S(V)/(R)\), where $R$ is the quadratic relation space spanned by the independent cyclic derivatives. Set \(C_i=E_i^\vee\), with \(C_0=S,\ C_1=V,\ C_2=R\) (identified by cyclic differentiation) and \(C_3=\bigoplus_i ke_i\). The space \(C_{3}\) embeds into \((V\otimes_S R)\cap(R\otimes_S V)\) by the cyclic tensors written starting at each vertex. Explicitly the map is \(e_i\mapsto\sum_{s(u)=i}\partial_uW\otimes u\). At each vertex \(i\), the right factors \(u\) are distinct basis arrows, and conciseness gives \(\partial_uW\ne0\). Since at least one arrow leaves each vertex, the image at each vertex is nonzero; the images belong to distinct vertex components, so the map is injective.
+
+Consider the complex of right \(A\)-modules (retaining the left vertex components)
+\[0\to C_3\otimes_S A\xrightarrow{d_3} R\otimes_S A\xrightarrow{d_2} V\otimes_S A\xrightarrow{d_1} A\to S\to0\]
+Place \(C_j\) in internal degree \(j\). The differentials are \(d_1(u\otimes a)=ua\), \(d_2(r\otimes a)=\sum u\otimes va\) (where \(r=\sum u\otimes v\)), and \(d_3(e_i\otimes a)=\sum_{s(u)=i}\partial_uW\otimes ua\). The identity \(d^2=0\) follows from the intersection above. We establish three facts for testing exactness of the standard complex.\par\noindent\textbf{(a) Exactness at the two right-hand terms.} We verify exactness at \(A\) and \(V\otimes_S A\). Set \(T=T_S(V)\), \(I=TRT\), and \(T_+=\bigoplus_{n\ge1}V^{\otimes_S n}\). The isomorphism \(V\otimes_S T\simeq T_+\) separating the leftmost factor, together with exactness of tensoring over \(S\), gives \(V\otimes_S A\simeq T_+/(VI)\). In this description \(d_1\) is the restriction of the quotient map; its image is \(A_{>0}\) and its kernel is \(I/(VI)\). On the other hand, the image of \(d_2\) is \((RT+VI)/(VI)\). Indeed, lifting \(r\otimes a\) to \(r\otimes\widetilde a\), the map \(d_2\) corresponds to the residue class of \(r\widetilde a\). We have \(I=TRT=RT+VI\): if the path on the left has length zero the term lies in \(RT\); if it has positive length, separating the leftmost arrow shows that the term lies in \(VI\). The reverse inclusion is clear. Thus \(\ker d_1=\operatorname{im}d_2\), and also \(\operatorname{im}d_1=\ker(A\to S)\).
+
+\noindent\textbf{(b) Identification of the leftmost kernel.} The leftmost kernel corresponds to \(K=\{a\in A:Va=0\}\). Explicitly, write an element of \(C_3\otimes_S A\) uniquely as \(\sum_i e_i\otimes e_i a\). Its image under \(d_3\) is \(\sum_u\partial_uW\otimes ua\). Since the cyclic derivatives are independent by conciseness, this image vanishes if and only if \(ua=0\) for every arrow \(u\). Therefore \(\ker d_3\simeq K(-3)\), preserving both vertex components. \par\noindent\textbf{(c) Exactness from the Euler identity.} We show that \(HD=I\) and \(K=0\) imply exactness. Let \(M\) be the adjacency matrix, set \(D(t)=I-Mt+M^{\mathsf T}t^2-It^3\), and let \(H\) be the Hilbert matrix of \(A\). With the indexing convention of Section 2.2, the Euler identity of the above complex is \(HD-I=H_2-H_3\), with \(H_3=t^3H_K\). Here \(H_j\) denotes the Hilbert matrix of the homology at position \(j\) of the standard complex. Thus if \(HD=I\) and \(K=0\), the complex is exact.
+
+\phantomsection\label{stmt:5.3}\textbf{Proposition 5.3 (Standard complex criterion).} For a concise \(W\) over a field \(k\), if the above standard complex is exact, then \(W\) is Ginzburg regular. In particular, \(H(t)D(t)=I\) and \(K=0\) are sufficient conditions.
+
+\emph{Proof.} We use the ordinary Koszul complex of a quadratic algebra, without comparing universal twisted complexes.\par\noindent\textbf{(a) Terms of the Koszul complex.} In general, for a quadratic algebra \(A=T_S(V)/(R)\), set \(L_0=S\), \(L_1=V\), and for \(n\geq2\) set
+
+\[L_n=\bigcap_{j=0}^{n-2} V^{\otimes_S j}\otimes_S R\otimes_S V^{\otimes_S(n-2-j)}.\]
+
+For the quadratic dual \(A^!=T_S(V^\vee)/(R^\perp)\) we have \((A^!_n)^\vee=L_n\). This follows because the degree-$n$ part of the relation ideal is a sum of subspaces, whose annihilator is the intersection of their respective annihilators (with order reversed under duality). The differential of the right Koszul complex \(L_n\otimes_S A\) moves the rightmost factor of \(L_n\) into the product with \(A\).
+
+\noindent\textbf{(b) \(C_3=L_3\) and \(L_n=0\) for \(n\ge4\).} Assume the standard complex is exact. In internal degree three, \(d_2\) is \(R\otimes_S V\hookrightarrow V^{\otimes_S3}\twoheadrightarrow V\otimes_S(V^{\otimes_S2}/R)\), whose kernel is \((V\otimes_S R)\cap(R\otimes_S V)=L_3\). In the same internal degree, \(d_3\) is \(C_3\hookrightarrow R\otimes_S V\), so exactness identifies \(C_3=L_3\). Next, in internal degree four, \(d_3\) is
+\[L_3\otimes_S V\hookrightarrow R\otimes_S V^{\otimes_S2}\twoheadrightarrow R\otimes_S(V^{\otimes_S2}/R)\]
+Its kernel is therefore \((L_3\otimes_S V)\cap(R\otimes_S R)\). Since \(L_3\otimes_S V\subset R\otimes_S V^{\otimes_S2}\) and exactness of tensor products gives \((R\otimes_S V^{\otimes_S2})\cap(V^{\otimes_S2}\otimes_S R)=R\otimes_S R\), the kernel coincides with \((L_3\otimes_S V)\cap(V^{\otimes_S2}\otimes_S R)=L_4\). Injectivity of the leftmost map gives \(L_4=0\). For \(n\ge4\) we have \(L_{n+1}\subset L_n\otimes_S V\), so all higher spaces vanish. Hence the standard complex coincides with the ordinary right Koszul complex.
+
+\noindent\textbf{(c) Identification of the quadratic dual.} The algebra $E$ is generated in degree one: conciseness makes the degree-two product surjective, and evaluation generates degree three. With the convention reversing the factors in tensor duality, for example \(x_i^\vee y_j^\vee\) is the dual basis element corresponding to \(y_j x_i\). The quadratic product corresponds to restriction to the relation space \(R\), so its kernel is \(R^\perp\). Thus \(A^!\to E\) is surjective. The dimensions in each degree are the dimensions of \(L_{n}\), so the identifications of \(L_{0}\), $\ldots$, \(L_{3}\) above and \(L_{\geq4}=0\) show that this is an isomorphism.
+
+\noindent\textbf{(d) Koszul duality and regularity.} The standard complex coincides with the ordinary right Koszul complex, and its exactness gives a linear graded projective resolution of \(S\). Hence \(A\) is Koszul. This also follows by applying {[}BGS, Thm. 2.6.1{]} to the opposite algebra and using preservation of Koszulity under passage to the opposite algebra ({[}BGS, Prop. 2.2.1{]}). In general, the quadratic dual of a left finite Koszul algebra (each graded component is a finitely generated left module over its degree-zero ring) is Koszul ({[}BGS, Prop. 2.9.1{]}). Here \(A_0=S=\bigoplus_i ke_i\) is semisimple, and \(V\) is finite-dimensional, so each \(A_n\) is finite-dimensional and in particular finitely generated as a left \(A_0\)-module. The theorem therefore applies, and \(E\simeq A^!\) is Koszul. By \hyperref[stmt:5.1]{Proposition 5.1}, \(W\) is regular.\hfill\ensuremath{\square}
+
+\subsection*{5.5. Extension to arbitrary commutative rings}\label{ux4efbux610fux306eux53efux63dbux74b0ux3078ux306eux62e1ux5f35}
+
+\phantomsection\label{stmt:5.4}\textbf{Proposition 5.4.} Let \(K^\bullet\) be a bounded complex of finite free \(\mathbb Z\)-modules in nonpositive degrees. If for every field \(k\) we have \(H^j(K^\bullet\otimes_{\mathbb Z} k)=0\) (\(j<0\)), then the following hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(K^\bullet\) is isomorphic to a direct sum of a finite free \(\mathbb Z\)-module concentrated in degree zero and finitely many contractible two-term complexes (two-term complexes with an isomorphism as differential).
+\item
+  For every commutative ring \(R\), we have \(H^j(K^\bullet\otimes_{\mathbb Z}R)=0\) (\(j<0\)), and the natural map
+  \[H^0(K^\bullet)\otimes_{\mathbb Z}R\longrightarrow H^0(K^\bullet\otimes_{\mathbb Z}R)\]
+  is an isomorphism of finite free \(R\)-modules.
+\end{enumerate}
+
+\emph{Proof.} If there are no nonzero terms in negative degrees, the conclusion is immediate. Otherwise take the lowest nonzero term \(K^j\ (j<0)\). Over every field, \(d^j\) is injective (there is no incoming term). All nonzero Smith invariant factors are one: the column rank over $\mathbb Q$ is maximal, and the rank does not drop modulo any prime $p$, so no factor is divisible by $p$. Hence over the integers we obtain a decomposition \(K^{j+1}=\operatorname{im}d^j\oplus L\), and \(d^j\) is an isomorphism \(K^j\to\operatorname{im}d^j\). Since \(d^{j+1}d^j=0\), this two-term complex splits off as a direct summand. The remaining complex still has zero negative cohomology over every field. Repeating this procedure from the lowest degree splits off all negative terms in contractible two-term complexes. The remaining module in degree zero is finite free, proving (1). The isomorphisms and direct sum decompositions persist after extension of scalars to any commutative ring \(R\), and the contractible two-term complexes remain contractible. Hence negative cohomology vanishes and zeroth cohomology is isomorphic to the scalar extension of the remaining finite free module in degree zero. Moreover, since \(K^\bullet\) is concentrated in nonpositive degrees, \(H^0(K^\bullet)=\operatorname{coker}d^{-1}\). Right exactness of tensor products shows that the natural comparison map in degree zero is an isomorphism, proving (2).\hfill\ensuremath{\square}
+
+Assume that extension of scalars of the integral potential \(W\) to each field is Ginzburg regular. Then \(\Gamma_{W,\mathbb Z}\) in each fixed weight is a finite free complex satisfying the hypotheses of Proposition 5.4, so negative cohomology vanishes after extension to any commutative ring, and zeroth cohomology is finite free in each weight. No argument using the universal coefficient exact sequence or \(\operatorname{Tor}_1^{\mathbb Z}\) is needed. The proposition also applies to the integral potentials obtained by mutation in \hyperref[stmt:3.2]{Proposition 3.2}.
