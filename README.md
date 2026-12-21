@@ -1,6 +1,8 @@
 # 三角箙における Ginzburg 正則ポテンシャルの存在分類
 # Existence Classification of Ginzburg-Regular Potentials on Triangular Quivers
 
+著者 / Author：中村 章仁（Akihito Nakamura）
+
 任意の体 k と正整数 a,b,c に対し、三角箙 Q(a,b,c) 上の斉次三次 Ginzburg 正則ポテンシャルの存在は C=a²+b²+c²−abc ≤ 0 かつ C≠−2 と同値。許容型には任意の可換環に共通する整数係数例が存在する。
 
 ## 論文 / Manuscripts
@@ -19,6 +21,11 @@
 - `CERTIFICATE_SHA256SUMS.txt` and `SHA256SUMS.txt`: file identity.
 
 Use Python 3.11+ without optimization. Run `python3 run_regression.py` from the distribution root. Finite checks must be combined with the general mathematical arguments.
+
+## Lean形式化 / Lean formalization
+
+主定理に対応する定理の Lean 形式化は別リポジトリで公開されている / A Lean formalization of a theorem corresponding to the main theorem is published separately:
+[nonyan/triangular-ginzburg-lean-formalization](https://github.com/nonyan/triangular-ginzburg-lean-formalization)（固定コミット / fixed commit `18c321108c47ee960805d9f1506d997535602e68`）。主定理との関係と検証の範囲は各論文の「Lean による形式化について」/ "Lean Formalization" を参照。
 
 ## 研究履歴 / History
 

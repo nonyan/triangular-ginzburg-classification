@@ -52,7 +52,7 @@ python3 verifier/verify_id204.py
 
 The conclusions in arbitrary characteristic follow from monic rules over the integers, unit minors, and equalities of coordinate sets. The conclusions in all degrees follow from \hyperref[stmt:5.1]{Propositions 5.1}--5.4, the Diamond lemma, the Cayley--Hamilton theorem, and the inductive proof of bridge extension. Checks over a selection of finite fields or computations truncated at a fixed path length do not by themselves establish regularity.
 
-Supplementary checks are provided in \nolinkurl{verifier/check_334.py}, \nolinkurl{verifier/check_common_homology.py}, \nolinkurl{verifier/check_pbw.py}, and \nolinkurl{verifier/check_coverage.py}. Examples of type (3,3,4) over finite fields corresponding to the earlier matrix proof, finite comparisons of bar signs, finite-range checks of the general PBW constructions, and finite searches over numerical types are not assumptions of the general proofs. Tests that reject corrupted inputs are provided in \nolinkurl{verifier/test_345.py}, \nolinkurl{verifier/test_bridge.py}, and \nolinkurl{verifier/test_verifier.py}. Do not disable assertions by using Python's optimization options. Local modules are imported by explicitly specifying the directory containing the scripts, so Python's safe-path mode is also supported. For execution results and version identification, see \nolinkurl{docs/REPRODUCE_en.md}.
+Supplementary checks are provided in \nolinkurl{verifier/check_334.py}, \nolinkurl{verifier/check_common_homology.py}, \nolinkurl{verifier/check_pbw.py}, and \nolinkurl{verifier/check_coverage.py}. Matrix computations over finite fields for type (3,3,4), finite comparisons of bar signs, finite-range checks of the general PBW constructions, and finite searches over numerical types are not assumptions of the general proofs. Tests that reject corrupted inputs are provided in \nolinkurl{verifier/test_345.py}, \nolinkurl{verifier/test_bridge.py}, and \nolinkurl{verifier/test_verifier.py}. Do not disable assertions by using Python's optimization options. Local modules are imported by explicitly specifying the directory containing the scripts, so Python's safe-path mode is also supported. For execution results and version identification, see \nolinkurl{docs/REPRODUCE_en.md}.
 
 \section*{Use of Generative AI}
 \addcontentsline{toc}{section}{Use of Generative AI}
@@ -66,16 +66,16 @@ These AI reviews and checks are not a substitute for independent peer review by 
 
 \section*{Lean Formalization}
 \addcontentsline{toc}{section}{Lean Formalization}
-A Lean formalization of the main theorem, based on an earlier version of this paper, has been carried out. Generative AI was also used extensively in developing this formalization. Its source code is publicly available in the following repository:
+A theorem corresponding to the main theorem of this paper has been formally proved in Lean. Generative AI was also used extensively in developing this formalization. Its source code is publicly available in the following repository:
 
-\url{https://github.com/uedakazushi/triangular-ginzburg-lean}
+\url{https://github.com/nonyan/triangular-ginzburg-lean-formalization}
 
 With the assistance of generative AI (Claude), the author has confirmed the mathematical equivalence of the formalized top-level theorem and Theorem 1.1 of the present manuscript. This examination included the differences in the conventions for path multiplication and the signs of the Ginzburg differential, the form of quantification, and universe levels. The author also examined the correspondence between the main theorems constituting the formal proof and the corresponding statements in the present manuscript.
 
-The source examined is commit \nolinkurl{37da6687882528eb87b7446352a231306d658e2c}. The formal verification relies on the existing build and axiom-dependency checks (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The equivalence of the top-level theorem and Theorem 1.1 was established by the author's mathematical comparison described above, not by a Lean proof of that equivalence.
+The distributed source code is fixed at commit \nolinkurl{18c321108c47ee960805d9f1506d997535602e68}. A reproduction run using Lean sources, pinned dependencies, and verification scripts identical to those in the distribution successfully completed a build with Lean 4.35.0 and an axiom-dependency audit, confirming that the top-level theorem \nolinkurl{TriangularGinzburg.classification} depends only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The equivalence of the top-level theorem and Theorem 1.1 was established by the author's mathematical comparison described above, not by a Lean proof of that equivalence.
 
 Parts of the formalized proof follow different proof methods from those in the present manuscript. Thus, the formalization provides formal verification of the mathematical content of the main theorem, not a formalization of every proof presented in the current paper.
 
 \section*{Acknowledgments}
 \addcontentsline{toc}{section}{Acknowledgments}
-The author is deeply grateful to their academic supervisor for the advice that initiated this research and for their substantial support throughout its development.
+The author is deeply grateful to their academic supervisor, Kazushi Ueda, for the advice that initiated this research and for their substantial support throughout its development.

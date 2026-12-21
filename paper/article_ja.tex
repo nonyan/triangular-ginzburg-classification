@@ -8,7 +8,7 @@
 \setlength{\emergencystretch}{3em}
 \allowdisplaybreaks
 \title{三角箙における Ginzburg 正則ポテンシャルの存在分類}
-\author{}
+\author{中村 章仁}
 \date{}
 \providecommand{\passthrough}[1]{#1}
 \providecommand{\real}[1]{#1}
@@ -26,11 +26,17 @@
 \section*{1. 序論}\label{ux5e8fux8ad6}
 \addcontentsline{toc}{section}{1. 序論}
 
-有向三角箙 \(Q(a,b,c)\) を
+箙とポテンシャルは、3-Calabi--Yau 代数を構成するための基本的な枠組みの一つである（{[}Gin{]}）。箙 \(Q\) とその上のポテンシャル \(W\) に対しては、Jacobian 代数 \(A_W\) と Ginzburg dg 代数 \(\Gamma_W\) が定まり、前者は後者の零次コホモロジーとして得られる。Ginzburg dg 代数の負コホモロジーがすべて消滅するとき、自然な射 \(\Gamma_W\to A_W\) は擬同型となる。本稿ではこの性質を Ginzburg 正則性と呼ぶ（第2節）。
+
+本稿では、ループも有向2-cycleも持たない箙における最も短い有向閉路に着目し、有向三角箙 \(Q(a,b,c)\) を
 
 \[0\xrightarrow{a}1\xrightarrow{b}2\xrightarrow{c}0\]
 
-とする。本稿の目的は斉次三次ポテンシャルに関する存在問題を矢印数のみから判定することである。Ginzburg 正則性は第2節で定義する。以下，例えば $(3,3,4)$ 型を334型と略記する。本稿で証明書とは，所定の有限条件を満たすことを検証すれば本文の一般判定により所望の結論が従う有限データをいう。
+とする。この箙の斉次三次ポテンシャルは三方向の矢空間に関するテンソルとして記述できる（第2.1節）。また、三角箙の変異に伴う矢の本数の変化には Markov 型の数値変異が現れる（第3節）。
+
+\hyperref[rem:cy-equivalence]{第5.4節の系}で述べるように、体上のこのような箙の斉次三次ポテンシャルについて、Ginzburg 正則性は通常の非完備 Jacobian 代数の両側加群としての3-Calabi--Yau 性（以下、3-CY 性と略す）と同値である。従ってこの場合、Ginzburg 正則ポテンシャルの存在問題は、与えられた箙の上で3-Calabi--Yau Jacobian 代数を実現する問題でもある。
+
+本稿の目的は、Ginzburg 正則な斉次三次ポテンシャルが存在するための必要十分条件を矢の本数のみから求めることである。特に、基礎体の標数や Jacobian 代数の増大度に制限を課さず、存在する場合には基礎体に依存しない整数係数の構成を与えることを目指す。以下、例えば \((3,3,4)\) 型を334型と略記する。
 
 \phantomsection\label{stmt:1.1}\textbf{定理1.1（存在分類）.} \(a,b,c\) を正整数とし、\(C=a^2+b^2+c^2-abc\) とおく。このとき次は同値である。
 
@@ -47,21 +53,31 @@
   一つの整数係数の斉次三次ポテンシャル \(W_{\mathbb Z}\) が存在し、任意の可換環への係数拡大で Ginzburg dg 代数の負コホモロジーが消え、零次コホモロジーの道長に関する各斉次成分が有限自由となる。
 \end{enumerate}
 
-条件 (4) では、条件 (2) とは異なり、基礎体によらず一つの整数係数ポテンシャルを選ぶことを要求している。主定理は有限 GK 次元を仮定しない。また、ポテンシャルの係数空間における正則性成立領域の分類ではなく、少なくとも一つの正則例の存在分類である。
+主定理は、個々のポテンシャルの係数を調べることなく、矢の本数のみから Ginzburg 正則ポテンシャルの存在を判定できることを示している。また、有限 GK 次元を仮定せず、Jacobian 代数が指数増大する場合も含めて分類する（第1.1節）。条件 (4) は、条件 (2) よりも強い形式の存在を要求している。すなわち、各体上での存在だけでなく、一つの整数係数ポテンシャルが任意の可換環への係数拡大後も正則であり、Jacobian 代数の道長に関する各斉次成分が有限自由であることを要求している。さらに、334型の普遍的非存在は、Bocklandt の三つの数値的必要条件 (I1)--(I3) がすべて満たされても、Ginzburg 正則ポテンシャルが存在するとは限らないことを示す（第4.8節）。なお、主定理はポテンシャルの係数空間における正則性成立領域の分類ではなく、少なくとも一つの正則例の存在分類である。
+
+本稿では、具体例の一部の構成に有限証明書を用いる。ここで証明書とは、所定の有限条件を満たすことを検証すれば本文の一般判定により所望の結論が従う有限データをいう。これらの条件から全次数における正則性を導く数学的な論証を本文に与える。これは有限次数の計算結果からの外挿ではない。
 
 \subsection*{1.1. 先行研究との関係}\label{ux5148ux884cux7814ux7a76ux3068ux306eux95a2ux4fc2}
 
-Bocklandt {[}B{]} の行列 Hilbert 級数および Gröbner 判定、Beineke--Brüstle--Hille {[}BBH, Thm. 1.2{]} の Markov 型変異、Derksen--Weyman--Zelevinsky {[}DWZ{]} の箙とポテンシャルの変異、Keller--Yang {[}KY{]} の零次集中保存を出発点とする。標数零の代数閉体上で、GK 次元3の3-Calabi--Yau Jacobian 代数を与える三次ポテンシャルの存在は、Gaddis--Rogalski {[}GR, Prop. 2.4{]} により \(C=0\) と同値である（存在の構成は Iyama--Reiten {[}IR, §7{]} に遡る）。この分類は既知である。さらに、同じ標数零の設定で、この既知の3-CY例は本稿の意味でも正則である。実際、{[}GR, Thm. 1.3{]}（3-CY、GK 次元3、三次ポテンシャルの場合）より \(H(t)D(t)=I\)（\(D(t)=I-Mt+M^{\mathsf T}t^2-It^3\)）、その次数2の係数から巡回微分の独立性が従う。ここで \(A=A_W,\ S=A_0,\ V=A_1\) とする。また {[}RR, Thm. 5.15 とその証明{]} により \(\operatorname{Hom}_A(S,A)=0\) なので、\(K=\{a\in A:Va=0\}=0\) である。従って命題5.3の十分条件を満たす。本稿の正則例についても、命題2.5から、\(C=0\) ならば \(A_W\) は GK 次元3、\(C<0\) ならば指数増大することが従う。実際、\(C=0\) のとき Hilbert 行列の共通分母は \((1-s)^3\) であり、\(H_{00}\) の分子は \(s=1\) で零でない。\(C<0\) のとき \(1+(C-2)s+s^2\) は \((0,1)\) に単根 \(\rho\) を持ち、そこで \(H_{00}\) の分子は \((b^2-C)\rho>0\) であるから、\(H_{00}\) の係数は指数増大する。
+本稿では、Bocklandt {[}B, Thm. 4.6{]} の行列 Hilbert 級数の公式に対応する等式を Ginzburg 正則性から直接導き、必要条件の導出に用いる。また、正則例の構成には、同文献 {[}B, Lemma 5.1{]} の臨界対の解消法を三角箙に特化した補題6.1を用いる。三方向の矢の本数に関する数値変異は Beineke--Brüstle--Hille {[}BBH, Thm. 1.2{]} の Markov 型変異に基づく。さらに、Derksen--Weyman--Zelevinsky {[}DWZ{]} の箙とポテンシャルの変異、および Keller--Yang {[}KY{]} の変異による Ginzburg dg 代数のコホモロジーの零次集中の保存を、命題3.2の仮定のもとで用いて、正則ポテンシャルの存在問題を数値的に簡約された型へ帰着させる。
 
-さらに、{[}B, \S~4.3{]} の三つの係数非負条件 (I1)--(I3) は三角箙の三次ポテンシャルに対しても十分条件ではない。実際、334型はこれらの条件を全次数で満たすが、定理4.1により正則ポテンシャルを持たない（第4.8節）。これは {[}B, Remark 5.6 に続く段落{]} の計算に基づく見通し（同著者は証明がない旨を明記している）に対する反例である。
+Gaddis--Rogalski {[}GR{]} の研究は多項式増大する次数付き twisted 3-CY 代数の型の分類を対象とする。具体的には {[}GR, Hypothesis 1.4{]} のもとで、標数零の代数閉体上、GK 次元3、頂点数2または3の連結箙、次数3または4の twisted superpotential から得られる代数についてほぼ完全な型の分類を与える。特に、有向三角箙の範囲では、標数零の代数閉体上で GK 次元3の3-Calabi--Yau Jacobian 代数を与える三次ポテンシャルの存在は、\(C=0\) と同値である（{[}GR, Prop. 2.4{]}。存在の構成は Iyama--Reiten {[}IR, §7{]} に遡る）。この分類は既知である。本稿の対象は twist のない3-CY性に対応する有向三角箙上の斉次三次ポテンシャルに限定されるが、体および増大度に制限を置かない。
 
-等生成型の存在については、楕円 helix による構成よりも直接的な先例もある。{[}B, Lemma 5.2(1){]} は一頂点に \(d\geq3\) 本のループ \(u_1,\ldots,u_d\) を持つ箙に対し、三次ポテンシャル
+Ginzburg 正則性と3-CY性との関係については、複素数体上の斉次ポテンシャルに対する先行結果として {[}Gin, Cor. 5.4.3{]} がある（{[}Gin, Thm. 5.3.1, Remark 5.3.2{]} も参照）。本稿の\hyperref[rem:cy-equivalence]{第5.4節の系}は通常の両側加群としての3-CY性を用い、任意の体上の有向三角箙の斉次三次ポテンシャルについて、増大度の仮定なしに Ginzburg 正則性と非完備 Jacobian 代数の3-CY性が同値であることを示す。特に、上記の既知の3-CY例は本稿の意味でも正則である。
+
+増大度の違いは本稿の Hilbert 行列の公式からも明確になる。命題2.5によれば、本稿の正則例では \(C=0\) ならば \(A_W\) は GK 次元3、\(C<0\) ならば指数増大する。同命題の記法に従い、\(t\) を道長に関する Hilbert 級数の変数とし、\(s=t^3\) とおく。また、\(H_{00}\) を頂点0に対応する Hilbert 行列の対角成分とする。実際、\(C=0\) のとき Hilbert 行列の共通分母は \((1-s)^3\) であり、\(H_{00}\) の分子は \(s=1\) で零でない。\(C<0\) のとき \(1+(C-2)s+s^2\) は \((0,1)\) に単根 \(\rho\) を持ち、そこで \(H_{00}\) の分子は \((b^2-C)\rho>0\) であるから、\(H_{00}\) の係数は指数増大する。この区別は {[}RRg, Thm. 1.1(1){]} の一般的な増大度判定とも整合する。実際、\(C\leq0\) のもとで命題2.5の行列多項式 \(D(t)\) の行列式の全ての根が1の冪根となるのは \(C=0\) の場合に限る。
+
+さらに、{[}B, \S~4.3{]} の三つの係数非負条件 (I1)--(I3) は三角箙の三次ポテンシャルに対しても十分条件ではない。ここで (I3) は、{[}B{]} に印刷された形ではなく最後の項の符号を正とした形で読む（第4.8節の注意）。実際、334型はこれらの条件を全次数で満たし、印刷された形の (I3) も満たすが、定理4.1により正則ポテンシャルを持たない（第4.8節）。これは {[}B, Remark 5.6 に続く段落{]} の計算に基づく見通し（同著者は証明がない旨を明記している）に対する反例である。
+
+正則性の障害とは区別すべきものとして、Chang--Tang {[}CT, Prop. 5.1, Rem. 5.2{]} は完備 Jacobian 代数の有限次元性（Jacobi-finite 性）の障害を扱い、例えば \(Q(4,4,4)\) 上では任意の体上のいかなるポテンシャルも Jacobi-finite でないことを示している。これは Ginzburg 正則性の存在・不存在の主張ではない。一方、本稿の正則例の Jacobian 代数は必ず無限次元である。実際、命題2.5の \(H_{00}\) は \(s=1\) で分子が \(b^2>0\)、分母が零となる有理函数であるため多項式でなく、完備 Jacobian 代数も無限次元である。
+
+存在の側についても、本稿の分類に含まれる一部の型は既存の構成から得られる。まず、三方向の矢の本数が等しい型 \(Q(d,d,d)\)（以下、等生成型という）については、Bocklandt の一頂点箙に対する構成を利用できる。{[}B, Lemma 5.2(1){]} は一頂点に \(d\geq3\) 本のループ \(u_1,\ldots,u_d\) を持つ箙に対し、三次ポテンシャル
 \[
  w=u_1u_2u_3+u_1u_3u_2+\sum_{j=4}^{d}u_1u_j^2
 \]
 を与える。ここでは語を左から右への矢の移動順で読む。各項を \(Q(d,d,d)\) の三つの始点のそれぞれから同じラベル列の長さ3の閉道に持ち上げ、その巡回類の和を取る。固定した矢による巡回微分は元のループによる巡回微分の、端点を指定した持ち上げである。実際、各項における各出現箇所に対し、指定した矢を通る持ち上げの始点が一意に定まる。各方向で \(u_1>u_2>\cdots>u_d\) に対応する順序を取ると、先頭語は元の \(u_2u_3,u_1u_3,u_1u_2,u_1u_j\)（\(j\geq4\)）の持ち上げとなる。従って各頂点における唯一の重なりは \(u_1u_2u_3\) の持ち上げであり、長さ4の道の連続する三つの二次部分語がすべて禁止語となることはなく、禁止語の終矢にラベル \(u_1\) は現れない。補題6.1を適用すれば、すべての \(d\geq3\) に対する等生成型の全標数共通の整数係数例が得られる。これは一頂点に対する既存構成の具体的な帰結である。
 
-Bondal--Polishchuk {[}BP{]} に由来する楕円 helix による正則 \(\mathbb Z\)-代数の構成は Chan--Nyman {[}CN, CN26{]} により発展され、指数増大する例も得られている（{[}CN26, Prop. 5.7, §10{]}）。この理論から本稿の一部の存在結果も導かれる。実際、楕円 helix に付随する二次被覆の二次双対である指数3の Koszul Frobenius \(\mathbb Z\)-代数（{[}BP, Thm. 7.4{]}, {[}CN, Thm. 5.4 とその証明{]}）を、固定した Frobenius ペアリングが定める3周期同型（{[}BP, §5{]}）で周期化する。この Frobenius \(\mathbb Z\)-代数を \(\mathcal B\) とし、成分 \(\mathcal B_{ij}\) を始点 \(i\)、終点 \(j\) の成分とする。各 \(i\) について同型 \(\lambda_i:\mathcal B_{i,i+3}\xrightarrow{\sim}k\) を固定する。周期同型 \(\sigma:\mathcal B_{ij}\xrightarrow{\sim}\mathcal B_{i+3,j+3}\) は、\(x\in\mathcal B_{ij}\)、\(y\in\mathcal B_{j,i+3}\) に対し
+一頂点箙からの構成とは別に、楕円曲線上の helix を用いる方法からも、本稿の一部の存在結果を導くことができる。Bondal--Polishchuk {[}BP{]} に由来する楕円 helix による正則な整数添字代数（\(\mathbb Z\)-indexed algebra）の構成は Chan--Nyman {[}CN, CN26{]} により発展され、指数増大する例も得られている（{[}CN26, Prop. 5.7, §10{]}）。ここで \(\mathbb Z\) は代数の成分を添字付ける整数の集合を表し、係数環を表すものではない。この理論を本稿の設定に適用するため、楕円 helix に付随する二次被覆の二次双対である指数3の Koszul Frobenius 整数添字代数（{[}BP, Thm. 7.4{]}, {[}CN, Thm. 5.4 とその証明{]}）を、固定した Frobenius ペアリングが定める3周期同型（{[}BP, §5{]}）で周期化する。この Frobenius 整数添字代数を \(\mathcal B\) とし、成分 \(\mathcal B_{ij}\) を始点 \(i\)、終点 \(j\) の成分とする。各 \(i\) について同型 \(\lambda_i:\mathcal B_{i,i+3}\xrightarrow{\sim}k\) を固定する。周期同型 \(\sigma:\mathcal B_{ij}\xrightarrow{\sim}\mathcal B_{i+3,j+3}\) は、\(x\in\mathcal B_{ij}\)、\(y\in\mathcal B_{j,i+3}\) に対し
 \[
  \lambda_j(\sigma(x)y)=\lambda_i(yx)
 \]
@@ -71,11 +87,11 @@ Bondal--Polishchuk {[}BP{]} に由来する楕円 helix による正則 \(\mathb
 
 一方、楕円曲線上の安定束の rank と degree は互いに素である（{[}CN, §6 冒頭および Prop. 6.2{]}。同文献はこれを Atiyah の分類に帰している）。三つの原始整数ベクトルの対ごとの行列式では、ある整数 \(m>1\) が二つを割れば残りも割る（共通のベクトルは \(\mathbb Z/m\mathbb Z\) 上でユニモジュラーだからである）。隣接 Hom の次元を \(a,b,c\) とすると三つの行列式は符号を除いて \(a,b,ab-c\) である（{[}CN26, Eq. (5-2){]}）。従ってこの構成には \(\gcd(a,b)=\gcd(b,c)=\gcd(c,a)\) という必要条件があり、例えば346型には適用できない。さらに \(\gcd(a,ab-c)=\gcd(a,c)\)、\(\gcd(b,ab-c)=\gcd(b,c)\) なので、この条件は置換および数値変異で保存される。従ってこの安定束による構成を出発点として命題3.2の変異を用いても346型には到達できない。本稿の全型・全標数に共通する整数係数例の構成には、この理論を用いない。
 
-Chang--Tang {[}CT, Prop. 5.1, Rem. 5.2{]} は完備 Jacobian 代数の有限次元性（Jacobi-finite 性）の障害を扱い、例えば \(Q(4,4,4)\) 上では任意の体上のいかなるポテンシャルも Jacobi-finite でないことを示している。これは Ginzburg 正則性の存在・不存在の主張ではない。一方、本稿の正則例の Jacobian 代数は必ず無限次元である。実際、命題2.5の \(H_{00}\) は \(s=1\) で分子が \(b^2>0\)、分母が零となる有理函数であるため多項式でなく、完備 Jacobian 代数も無限次元である。Koszul filtration の判定は Piontkovski {[}P{]} の理論に基づき、非可換 Gröbner 基底の判定には Bergman {[}D, Thm. 1.2{]} の Diamond lemma を用いる。
+次に、本稿で用いる証明手法と既存の一般理論との関係を述べる。Koszul filtration の判定は Piontkovski {[}P{]} の理論に基づき、非可換 Gröbner 基底の判定には Bergman {[}D, Thm. 1.2{]} の Diamond lemma を用いる。三次ポテンシャルの二重次数付き Koszul 双対には Li {[}Li, §2.4, Prop. 2.3{]} の先行研究がある。
 
-三次ポテンシャルの二重次数付き Koszul 双対は Li {[}Li, §2.4, Prop. 2.3{]} に、旧版の六点の行列標準形は古典的 Gale 対応 {[}EP, Introduction, Def. 1.1{]} に先例がある。第4節ではこの旧版の行列証明に代え、Segre 多様体の一般切断を用いる。本稿の目的はこれらの一般理論の新設ではなく、具体的構成と普遍障害による存在分類である。
+一方、第4節の非存在証明では Segre 多様体の一般線形切断から得られる六点配置とその線形関係を利用する。各点の階数1テンソルの代表を \(\xi_i\otimes\eta_i\) と書く。第4.2節の正規化により得られる関係 \(\sum_{i=1}^6\xi_i\otimes\eta_i=0\) は、二つの射影因子における六点配置の一方の座標行列と他方の座標行列の転置との積が零となる関係であり、古典的な Gale 対応の行列表現とも関係している（{[}EP, Introduction, Def. 1.1{]}）。
 
-本稿の主要な貢献は、\(C=-2\) に由来する334型の任意標数における普遍的非存在、任意の体上での完全な存在分類、および346型と架橋族を含むすべての許容型について任意の可換環への係数拡大に通用する単一の整数係数ポテンシャルの構成である。有限証明書を用いる箇所では、その検証条件から全次数正則性を導く数学的な判定を本文に記述する。これは有限次数の計算結果からの外挿ではない。
+以上の先行研究を踏まえ、本稿の主要な貢献は、334型（\(C=-2\)）の任意標数における普遍的非存在、任意の体上での完全な存在分類、および346型と架橋族を含むすべての許容型について任意の可換環への係数拡大に通用する単一の整数係数ポテンシャルの構成である。
 
 \subsection*{1.2. 証明の構成}\label{ux8a3cux660eux306eux69cbux6210}
 
@@ -119,6 +135,8 @@ dt_i=\sum_{t(u)=i}uu^*-\sum_{s(u)=i}u^*u
 以下、重み \(n\)、始点 \(i\)、終点 \(j\) の成分を \((A_W)_{n,ij}=e_j(A_W)_ne_i\) と書き、\(\Gamma_W\) およびそのコホモロジーにも同じ添字規約を用いる。
 
 \phantomsection\label{stmt:2.1}\textbf{定義2.1.} \(W\) が Ginzburg 正則であるとは \(H^j(\Gamma_W)=0\) がすべての \(j<0\) について成立することをいう。
+
+体 \(k\) 上では、通常の \(k\)-代数 \(A\) が両側加群として3-Calabi--Yau（略して3-CY）であるとは、\(A^e=A\otimes_k A^{\mathrm{op}}\) 上で \(A\) が perfect（ホモロジー的に滑らか）であり、両側加群の導来圏で \(\operatorname{RHom}_{A^e}(A,A^e)\simeq A[-3]\) であることをいう（右 \(A^e\)-加群を通常の因子交換により \(A\)-両側加群とみなす）。Ginzburg 正則性は自然な dg 代数の射 \(\Gamma_W\to A_W\) が擬同型であることと同値であり、体上での3-CY性との同値性は\hyperref[rem:cy-equivalence]{第5.4節の系}で示す。
 
 \phantomsection\label{stmt:2.2}\textbf{補題2.2.} \(k\) が体であり \(K/k\) が体拡大であるとき、固定重みのコホモロジーは係数拡大と可換であり、\(W\) の Ginzburg 正則性は係数拡大の前後で同値である。また、任意の可換環 \(k\) 上で、\(J=(\widetilde Q_1)\subseteq k\widetilde Q\)（拡大箙の全矢が生成する両側イデアル）に関する完備版と非完備版の Ginzburg 正則性は同値である。
 
@@ -206,7 +224,7 @@ F(t)_{ij}&=\sum_{q\geq0}\dim_k H^0(K_{q,ij}^\bullet)t^q\\
 \end{aligned}\]
 残りは行列式・余因子の計算による。\hfill\ensuremath{\square}
 
-この公式は複素数上の graded 3-Calabi--Yau 代数に対する {[}B, Thm. 4.6{]} と関連する。本稿では任意の体上の Ginzburg 正則性から固定重みの Euler 特性によって直接導出した。
+この公式は複素数上の graded 3-Calabi--Yau 代数に対する {[}B, Thm. 4.6{]}、および任意の体上の局所有限な次数付き elementary twisted 3-CY 代数に対する {[}RRg, Thm. 1.3(1), Prop. 8.2{]} の公式に対応する。本稿では3-CY性を経由せず、任意の体上の Ginzburg 正則性から固定重みの Euler 特性によって直接導出した。
 
 \section*{3. 数値的必要条件と変異}\label{ux6570ux5024ux7684ux5fc5ux8981ux6761ux4ef6ux3068ux5909ux7570}
 \addcontentsline{toc}{section}{3. 数値的必要条件と変異}
@@ -290,7 +308,7 @@ W=\sum_{j,l=0}^1 z_l y_j(A_{lj}x_0+B_{lj}x_1).
 
 が成立する。従って334型には正則ポテンシャルが存在しない。
 
-第4.1--4.7節で証明する。正則性が要求する次元29（\hyperref[stmt:2.5]{命題2.5}）に対し、Segre 多様体の一般線形切断から六点配置を得て、商空間の双対に30個の独立元を構成する。一般のポテンシャルで得た下界を上半連続性により全ポテンシャルへ拡張し、最後に Euler 特性と最左微分から負コホモロジーの下界を導く。旧版の明示的な Gale 行列による証明は別の証明として保存した。有限体上の計算は補助検算であり、本証明の仮定ではない。
+第4.1--4.7節で証明する。正則性が要求する次元29（\hyperref[stmt:2.5]{命題2.5}）に対し、Segre 多様体の一般線形切断から六点配置を得て、商空間の双対に30個の独立元を構成する。一般のポテンシャルで得た下界を上半連続性により全ポテンシャルへ拡張し、最後に Euler 特性と最左微分から負コホモロジーの下界を導く。有限体上の計算は補助検算であり、本証明の仮定ではない。
 
 \subsection*{4.1. 記号と目標}\label{ux8a18ux53f7ux3068ux76eeux6a19}
 
@@ -417,7 +435,7 @@ Segre 多様体 \(\Sigma\subset\mathbb P^8\) は非退化である。任意標�
  M=\begin{pmatrix}0&3&0\\0&0&3\\4&0&0\end{pmatrix},\quad
  D(t)=I-Mt+M^{\mathsf T}t^2-It^3,\quad F(t)=D(t)^{-1}.
 \]
-とおく。ここで \(F(t)\) は形式的な行列級数であり、実在する Jacobian 代数の Hilbert 行列であるとは仮定しない。次数3の場合の {[}B, \S~4.3{]} の条件 (I1)--(I3) は、それぞれ
+とおく。ここで \(F(t)\) は形式的な行列級数であり、実在する Jacobian 代数の Hilbert 行列であるとは仮定しない。次数3の場合の {[}B, \S~4.3{]} の条件 (I1)、(I2) と、{[}B{]} に印刷された形の (I3) は、それぞれ
 \[
  P_1=F,\qquad P_2=(M^{\mathsf T}-tI)F,\qquad
  P_3=(M-M^{\mathsf T}t-t^2I)F.
@@ -426,7 +444,11 @@ Segre 多様体 \(\Sigma\subset\mathbb P^8\) は非退化である。任意標�
 \[
  P_\ell(M^{\mathsf T})=JP_\ell(M)J^{-1}\qquad(\ell=1,2,3)
 \]
-となるから、各次数の係数は成分の置換で移り合う。これらの条件が334型で成立することを示す。
+となるから、各次数の係数は成分の置換で移り合う。
+
+注意（{[}B{]} の (I3) の符号）。{[}B, \S~4.3{]} の (I3) は arXiv v1 と出版版のいずれでも \((M-M^{\mathsf T}t^{d-2}-t^{d-1})H\geq0\) と印刷されているが、最後の項の符号は正が正しい。実際、{[}B, Thm.~4.6{]} の Hilbert 行列 \(H=(I-Mt+M^{\mathsf T}t^{d-1}-It^{d})^{-1}\) について \(t(M-M^{\mathsf T}t^{d-2}+t^{d-1})H=H-I\) であり、これは頂点単純加群の射影分解における第1微分 \(d_1\) の像 \(A_{\geq1}\) の Hilbert 行列である。印刷された形は必要条件ではない。例えば \(\mathbb C[x,y,z]\)（一頂点三ループ、\(W=xyz-xzy\)、\(d=3\)）では \([t^8](3-3t-t^2)(1-t)^{-3}=-1\) である。ここで \(\mathbb C[x,y,z]\) は対角の Koszul 分解により標準的な bimodule 3-Calabi--Yau 代数であり（{[}Gin, Example 1.3.3{]} も参照）、従って有限次元の全コホモロジーを持つ導来圏 \(D_{\mathrm{fd}}\) は3-Calabi--Yau である（{[}Ke, Lemma 3.4{]}）。ここで用いる可換 Noether 多項式環上では局所有限加群の入射包は局所有限である（Artin--Rees の補題による）。局所有限な入射分解と有限部分加群からなる Yoneda 拡大への絞り込みにより、有限次元加群の間の Ext は有限次元加群圏と全加群圏とで一致する。この一致を標準切断三角に関する帰納法で有界複体に拡張すると、有限次元加群の有界導来圏から \(D_{\mathrm{fd}}\) への自然な関手は完全忠実である。また、その本質像は三角で閉じ、有限次元加群のシフトを含むので、標準切断三角による帰納法により \(D_{\mathrm{fd}}\) の全対象を含む。従ってこの関手は圏同値である。これにより \(\mathbb C[x,y,z]\) は {[}B{]} の定義でも3-Calabi--Yau である。三角箙でも \(C=0\) の333型が印刷された形を満たさない。訂正した条件 \(P_3'=(M-M^{\mathsf T}t+t^2I)F\geq0\) は \(tP_3'=F-I\) より (I1) から従う。また \(P_3'=P_3+2t^2F\) なので、以下で示す \(P_3\) の非負性はより強い主張である。
+
+これらの条件が334型で成立することを示す。
 
 \(s=t^3\) とおくと、共通分母は \(\det D(t)=(1-s)(1-4s+s^2)=1-5s+5s^2-s^3\) である。\(F=\operatorname{adj}(D)/\det D\) なので、三つの行列級数の各分子の \(t\) に関する次数は高々8である。\(i,j\in\{0,1,2\}\)、\(\ell\in\{1,2,3\}\)、\(r\in\{0,1,2\}\) を固定し、\(f_n=[t^{3n+r}](P_\ell)_{ij}\)（\(n\geq0\)）とおく。分母を掛けて係数を比較すると
 \[
@@ -449,7 +471,7 @@ Segre 多様体 \(\Sigma\subset\mathbb P^8\) は非退化である。任意標�
 \]
 表のすべての三つ組について \(f_0>0\) かつ \(f_2-f_1>f_1-f_0>0\) である。差分 \(u_n=f_n-f_{n-1}\)（\(n\geq1\)）は \(u_n=4u_{n-1}-u_{n-2}\)（\(n\geq3\)）を満たす。\(u_{n-1}>u_{n-2}>0\) ならば \(u_n>u_{n-1}>0\) なので、帰納的にすべての \(f_n\) は正である。従って三条件は全次数で成立する。
 
-一方、定理4.1より任意の体上で \(\dim_k(A_W)_{5,02}\geq30\) であるのに対して、\([t^5]F_{02}=29\) である。特に複素数体上でも、{[}B, Thm. 4.6{]} の必要条件を満たす3-Calabi--Yau Jacobian 代数を与える三次ポテンシャルは存在しない。従って (I1)--(I3) は十分条件ではない。
+一方、定理4.1より任意の体上で \(\dim_k(A_W)_{5,02}\geq30\) であるのに対して、\([t^5]F_{02}=29\) である。特に複素数体上でも、{[}B, Thm. 4.6{]} の必要条件を満たす3-Calabi--Yau Jacobian 代数を与える三次ポテンシャルは存在しない。従って (I1)--(I3) は、(I3) を印刷された形と訂正した形のいずれで読んでも十分条件ではない。
 
 \section*{5. 正則性の共通判定}\label{ux6b63ux5247ux6027ux306eux5171ux901aux5224ux5b9a}
 \addcontentsline{toc}{section}{5. 正則性の共通判定}
@@ -554,13 +576,13 @@ Hom の随伴により
 
 \noindent\textbf{(d) 単純加群と正則性。} 全空間の積像条件により \(U=V_i\) のとき \(P_i/I_i(V_i)=Fe_i/F_{>0}e_i\) は頂点 \(i\) の左単純加群である。これらの直和は \(S\) なので、(c) から \(F\) は Koszul である。\hyperref[stmt:5.1]{命題5.1}により \(W\) は Ginzburg 正則である。\hfill\ensuremath{\square}
 
-この議論は Koszul filtration 判定（{[}P, Def. 4, Prop. 2.1{]} の半単純次数零版）である。原典は次数零が体である次数1生成の standard algebra の右イデアルを扱う。本稿では \(S=\bigoplus_i ke_i\) の場合に各左射影加群の商を用い、上の完全列と Tor の二重帰納によって直接証明した。族の有限性は数学的判定には不要だが証明書では有限に取る。colon 参照に非巡回性は必要ない：p が減るからである。
+この議論は Koszul filtration 判定の半単純次数零版である。可換次数付き代数に対する Koszul filtration は Conca--Trung--Valla {[}CTV, Def. 1.1, Prop. 1.2{]} が導入し、Piontkovski {[}P, Def. 4, Prop. 2.1{]} が次数零が体である次数1生成の非可換 standard algebra の右イデアルに対して展開した。本稿では \(S=\bigoplus_i ke_i\) の場合に各左射影加群の商を用い、上の完全列と Tor の二重帰納によって直接証明した。族の有限性は数学的判定には不要だが証明書では有限に取る。colon 参照に非巡回性は必要ない：p が減るからである。
 
 この判定を第7節では座標部分空間に、第8.1節では整数座標で指定した一般の部分空間（符号付き部分空間証明書）に適用する。有限証明書での巡回順は、345型では \((X,Y,Z)\)、架橋開始例では \((X,Z,Y)\) と指定される。これらは証明書で固定した矢種のラベルと巡回順であり、論文本体の \(X,Y,Z\) の規約を変更するものではない。後者は必要に応じて\hyperref[stmt:2.4]{補題2.4}により辺を並べ替えた箙として扱う。
 
 \subsection*{5.4. 標準ポテンシャル複体}\label{ux6a19ux6e96ux30ddux30c6ux30f3ux30b7ux30e3ux30ebux8907ux4f53}
 
-以下の片側標準複体の判定は、複素数上の両側標準ポテンシャル複体による CY 判定 {[}B, Thm. 4.3{]} と行列 Hilbert 公式 {[}B, Thm. 4.6{]} に関連する。本稿ではこれらを任意の体へそのまま適用せず、標準複体を通常の Koszul 複体と同定し、古典的 Koszul 双対性を用いて Ginzburg 正則性への十分性を示す。
+以下の片側標準複体の判定は、複素数上の両側標準ポテンシャル複体による CY 判定 {[}B, Thm. 4.3{]} と行列 Hilbert 公式 {[}B, Thm. 4.6{]}、および複素数体上の superpotential による Koszul 性と CY 性の同時判定、\(N\)-Koszul 性と twisted CY 性の同時判定（それぞれ {[}BSW, Thms. 6.2, 6.8{]}）に関連する。また {[}RRg, Lem. 8.6{]} は twisted semipotential を仮定し、行列 Hilbert 級数と次数付き左右 socle の消滅によって twisted 3-CY性を判定している。本稿ではこれらをそのまま適用せず、標準複体を通常の Koszul 複体と同定し、古典的 Koszul 双対性を用いて Ginzburg 正則性への十分性を示す。
 
 以下では \(W\) を concise な斉次三次ポテンシャルとする。\(A=A_W=T_S(V)/(R)\)、R は独立な巡回微分が張る二次関係空間。\(C_i=E_i^\vee\) とし、\(C_0=S,\ C_1=V,\ C_2=R\)（巡回微分で同定）、\(C_3=\bigoplus_i ke_i\)。\(C_{3}\) は各頂点から書き始めた巡回テンソルにより \((V\otimes_S R)\cap(R\otimes_S V)\) に入る。具体的に \(e_i\mapsto\sum_{s(u)=i}\partial_uW\otimes u\)。各頂点 \(i\) で右側の因子 \(u\) は相異なる基底矢であり、concise 性により \(\partial_uW\ne0\) である。各頂点から少なくとも一本の矢が出るので、頂点ごとの像は非零であり、頂点成分が異なることからこの写像は単射。
 
@@ -586,7 +608,21 @@ Hom の随伴により
 
 \noindent\textbf{(d) Koszul 双対性と正則性。} 標準複体は通常の右 Koszul 複体と一致し、完全性により \(S\) の線形次数付き射影分解を与えるので、\(A\) は Koszul である。これは {[}BGS, Thm. 2.6.1{]} を反対代数に適用し、反対代数による Koszul 性の保存（{[}BGS, Prop. 2.2.1{]}）を用いることによっても従う。一般に、left finite（各斉次成分が次数零環上の有限生成左加群）な Koszul 代数の二次双対は Koszul である（{[}BGS, Prop. 2.9.1{]}）。ここでは \(A_0=S=\bigoplus_i ke_i\) は半単純であり、\(V\) は有限次元なので各 \(A_n\) は有限次元、特に \(A_0\) 上の有限生成左加群である。従ってこの定理が適用でき、\(E\simeq A^!\) は Koszul である。\hyperref[stmt:5.1]{命題5.1}により \(W\) は正則。\hfill\ensuremath{\square}
 
+\phantomsection\label{rem:cy-equivalence}\textbf{系（Calabi--Yau 性による特徴づけ）.} \(k\) を任意の体、\(W\) を \(Q(a,b,c)\)（\(a,b,c>0\)）上の斉次三次ポテンシャルとする。\(W\) が Ginzburg 正則であることと、通常の非完備 Jacobian 代数 \(A_W\) が両側加群として3-CYであることは同値である。
+
+この特徴づけの先行結果として、複素数体上で {[}Gin, Thm. 5.3.1{]} は滑らかな基礎代数と所定の条件を満たす巡回1形式について関係イデアルに関する完備版の同値性を述べ、{[}Gin, Remark 5.3.2{]} は非完備版の正ホモロジー次数での非輪状性から CY 性を導く。さらに {[}Gin, Cor. 5.4.3{]} は斉次ポテンシャル（次数が2より大きい場合）について、同文献の意味での3-CY性と非完備 dg 代数の正ホモロジー次数での非輪状性との同値性を述べる。同文献の CY の定義（{[}Gin, Def. 3.2.3{]}）には両側加群同型の自己双対性の条件も含まれる。ただし friendly な代数（ホモロジー的に滑らか、有限表示かつ coherent；{[}Gin, Def. 3.5.1{]}）については、この条件は事後的に不要である（{[}Gin, Remark 3.2.8{]}）。本系では friendly 性を仮定しない。複素数体上での順方向は {[}Gin, Cor. 5.4.3{]} の (4) から (1) への含意から従うが、以下では第2.1節の通常の両側加群としての3-CY性を用いて、三角箙の場合に任意の体上で両方向を示す。
+
+証明：正則なら \(\Gamma_W\to A_W\) は擬同型である。非完備 Ginzburg dg 圏は変形された3-CY完備化と擬同値である（{[}Ke, Thm. 6.3{]}）。その CY 性には訂正された定理（{[}KErr, Thm. 2.1 および直後の段落{]}、Yeung の {[}Ye, Thm. 6.1{]}）を適用する。実際、有限箙の道 dg 圏は有限 cellular である。有限個の対象を持つ dg 圏とその全 dg 代数は加群の頂点成分への分解と直和による Morita 同値を持つ。その全代数を \(T=kQ\) とし、Morita 不変性により両者の Hochschild・巡回・負巡回ホモロジーを同一視する。ポテンシャル \(W\in HC_0(T)=T/[T,T]\) が定める変形類は {[}Ke, \S~6.2{]} の \(\beta(W)\)、すなわち Connes の写像による像 \(\eta=B(W)\in HH_1(T)\) である（\(\beta\) が \(B\) を誘導することは同文献 \S~6.1 末尾を参照）。\(w\in T\) を \(W\) の代表元とし、\(b\) を正規化 Hochschild 鎖複体の微分とする。\(bw=0\) であり、混合複体の恒等式 \(bB+Bb=0\)、\(B^2=0\) から \(Bw\) は負巡回複体のサイクルでもある（高次の成分は全て零とする）。その類が \(\eta\) の負巡回ホモロジーへの持ち上げを与えるので、訂正論文の仮定を満たす。得られる3-CY構造の非退化性（{[}Ye, Def. 4.4{]}）により、滑らかな Ginzburg dg 圏の逆双対化両側加群は対角両側加群の \((-3)\) シフトと同型である。ここで \(\Gamma=\Gamma_W\) とおき、cofibrant な右 dg \(\Gamma\)-加群 \(e_i\Gamma\)（\(i=0,1,2\)）と \(\Gamma\) を対象とする充満 dg 部分圏 \(\mathcal C\) を考える。頂点を対象とする Ginzburg dg 圏と一対象の dg 圏 \(\Gamma\) は、それぞれ \(e_i\Gamma\) と \(\Gamma\) に対応する対象への充満忠実な dg 関手によって \(\mathcal C\) に埋め込まれる。\(\Gamma=\bigoplus_i e_i\Gamma\) なので、どちらの像も有限直和と直和因子を取ることで全対象を生成し、これらの dg 関手はいずれも Morita 関手である。従って {[}Ke, Prop. 3.10(a), (e){]} の両側加群の導来圏の同値によりホモロジー的滑らかさと両側加群としての CY 性が移送され、全 dg 代数 \(\Gamma_W\) も滑らかで3-CYである。従って擬同型 \(\Gamma_W\to A_W\) に沿って \(A_W\) は3-CYである。
+
+逆に \(A=A_W\) が3-CYであると仮定する。{[}RRg{]} は左から右への道の積を採用しているので、同じ箙をその規約で扱うために \(A'=A^{\mathrm{op}}\) に同文献の結果を適用する。両側加群としての3-CY性は反対代数への移行で保存される。\(A'_0=S=k^3\)、\(A'\) は局所有限な次数付き elementary 代数であり、次数1の矢で生成され、関係イデアルは次数2で生成される。{[}RR, Thm. 4.2{]} により \(A'\) は次数付き twisted 3-CY 代数でもある。その Nakayama 両側加群 \(U'=\operatorname{Ext}^3_{(A')^e}(A',(A')^e)\) は次数を忘れれば \(A'\) に同型であり、\(S\otimes_{A'}U'\otimes_{A'}S\) は次数を忘れた \(S\)-両側加群として \(S\) に同型である。従って {[}RRg, Prop. 5.2{]} の記述における \(A'\) の Nakayama 置換は恒等である（この商両側加群の非零成分は対角のみに現れる）。
+
+次に \(A'\) の頂点単純左加群について {[}RRg, Prop. 8.2{]} の最小次数付き射影分解 (8.3) を用いる。ホモロジー次数2の射影項のシフト \(s_i\) は最小関係の次数なので全て2である。頂点 \(r\) における最後の射影項のシフトを \(\ell_r\) とすると、最後の微分の成分 \(y_i\) は同命題によって矢の基底の元であり次数1である。各頂点から出る矢があるため、この成分は空でなく、斉次性から \(\ell_r-s_i=1\)、従って \(\ell_r=3\) である。同命題 (3) の記法では、重み付き隣接行列は \(N(t)=Mt\)、Nakayama 置換行列は \(P=I\)、AS-index 行列は \(L=3I\) である。また、同文献の \(A'\) の Hilbert 行列の \((i,j)\) 成分は \(\sum_{n\geq0}\dim_k(e_iA'_ne_j)t^n=\sum_{n\geq0}\dim_k(e_jA_ne_i)t^n\) であるから、本稿の \(A\) の Hilbert 行列 \(H(t)\) と一致する。従って同命題 (3) の公式から \(H(t)D(t)=I\) を得る。
+
+次数2の係数を比較すると \([t^2]H(t)=M^2-M^{\mathsf T}\) であり、従って関係空間 \(R\) の各端点成分の次元は対応する逆矢の本数である。これらの端点成分は当該巡回微分で張られるから、巡回微分は独立であり \(W\) は concise である。また \(A\) に {[}RR, Thms. 4.2, 5.15, Def. 1.4{]} を適用すると、 \(\operatorname{Hom}_A(S,A)=0\)（左加群）である。ここで \(f\mapsto f(1_S)\) はこの Hom 空間と \(K=\{a\in A:Va=0\}\) を同一視する。従って \(K=0\)。なお、\(A'\) が {[}RRg, Prop. 8.2(1){]} により同文献の \(A_3(Q,\omega)\) の形に表されるので、上の二条件 \(HD=I\) と \(K=0\) は {[}RRg, Lem. 8.6, (1) \(\Rightarrow\) (2){]} からも従う（反対代数への移行は左右の socle を交換する）。\hyperref[stmt:5.3]{命題5.3}により \(W\) は Ginzburg 正則である。\hfill\ensuremath{\square}
+
 \subsection*{5.5. 任意の可換環への拡張}\label{ux4efbux610fux306eux53efux63dbux74b0ux3078ux306eux62e1ux5f35}
+
+次の命題は整数上の有界有限自由複体についての標準的な事実である。任意の可換環への係数拡大に用いるため、証明を記す。
 
 \phantomsection\label{stmt:5.4}\textbf{命題5.4.} \(K^\bullet\) を有限自由 \(\mathbb Z\)-加群からなる有界な非正次数複体とする。任意の体 \(k\) に対して \(H^j(K^\bullet\otimes_{\mathbb Z} k)=0\)（\(j<0\)）ならば、次が成り立つ。
 
@@ -1275,7 +1311,7 @@ python3 verifier/verify_id204.py
 
 全標数の結論は整数モニック性・単位小行列・座標集合の等式により保証する。全次数の結論は\hyperref[stmt:5.1]{命題5.1}--5.4、Diamond lemma、Cayley--Hamilton の定理および架橋拡大の帰納証明による。有限体を何個か選んだ検算や長さを一定値で打ち切った計算のみでは正則性の証明にならない。
 
-補助検算は \nolinkurl{verifier/check_334.py}、\nolinkurl{verifier/check_common_homology.py}、\nolinkurl{verifier/check_pbw.py}、\nolinkurl{verifier/check_coverage.py} に収録する。334型の旧行列証明に対応する有限体上の例、bar 符号の有限比較、一般 PBW の有限範囲、数値型の有限探索は一般証明の仮定ではない。改変入力の拒否試験は \nolinkurl{verifier/test_345.py}、\nolinkurl{verifier/test_bridge.py}、\nolinkurl{verifier/test_verifier.py} を用いる。最適化オプションで assert を無効にしてはならない。ローカルモジュールの読み込みはスクリプトの所在ディレクトリを明示するため、Python の安全パスモードにも対応する。実行結果・版の固定は \nolinkurl{docs/REPRODUCE_ja.md} を参照。
+補助検算は \nolinkurl{verifier/check_334.py}、\nolinkurl{verifier/check_common_homology.py}、\nolinkurl{verifier/check_pbw.py}、\nolinkurl{verifier/check_coverage.py} に収録する。334型に関する有限体上での行列計算、bar 符号の有限比較、一般 PBW の有限範囲、数値型の有限探索は一般証明の仮定ではない。改変入力の拒否試験は \nolinkurl{verifier/test_345.py}、\nolinkurl{verifier/test_bridge.py}、\nolinkurl{verifier/test_verifier.py} を用いる。最適化オプションで assert を無効にしてはならない。ローカルモジュールの読み込みはスクリプトの所在ディレクトリを明示するため、Python の安全パスモードにも対応する。実行結果・版の固定は \nolinkurl{docs/REPRODUCE_ja.md} を参照。
 
 \section*{生成AIの利用について}
 \addcontentsline{toc}{section}{生成AIの利用について}
@@ -1289,19 +1325,19 @@ Claude（Anthropic、Opus 5.5）を用いた代替証明の検討、数学的論
 
 \section*{Leanによる形式化について}
 \addcontentsline{toc}{section}{Leanによる形式化について}
-本論文の旧版に基づく主定理のLean形式化が行われている。この形式化の作成にも生成AIが広範に利用されている。そのソースコードは以下のリポジトリで公開されている。
+本論文の主定理に対応する定理が Lean で形式証明されている。この形式化の作成にも生成AIが広範に利用されている。そのソースコードは以下のリポジトリで公開されている。
 
-\url{https://github.com/uedakazushi/triangular-ginzburg-lean}
+\url{https://github.com/nonyan/triangular-ginzburg-lean-formalization}
 
 著者は、生成AI（Claude）の補助を受けて、形式化された根定理と現行論文の定理1.1との数学的同値性を確認した。この確認には、道の積およびGinzburg微分の符号規約の相違、量化の形式ならびに宇宙に関する相違の検討が含まれる。また、形式証明を構成する主要な定理と現行論文の対応する命題との関係を確認した。
 
-確認対象のソースはコミット \nolinkurl{37da6687882528eb87b7446352a231306d658e2c} である。形式検証については、既存のビルドおよび公理依存性の確認（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）に基づく。根定理と定理1.1との同値性の確認は、上記のとおり著者による数学的照合であり、その同値性自体のLean形式証明ではない。
+配布されているソースコードはコミット \nolinkurl{18c321108c47ee960805d9f1506d997535602e68} に固定されている。配布物と同一の Lean ソース、固定依存関係および検証スクリプトを用いた再現検証において、Lean 4.35.0 によるビルドおよび公理依存性の検査が正常に完了し、根定理 \nolinkurl{TriangularGinzburg.classification} が \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound} のみに依存することを確認した。根定理と定理1.1との同値性の確認は、上記のとおり著者による数学的照合であり、その同値性自体のLean形式証明ではない。
 
 形式化された証明には、現行論文とは異なる証明方法が用いられている箇所がある。したがって、この形式化は主定理の数学的内容に対する形式検証を与えるものであり、現行論文に記載されたすべての証明が形式化されていることを意味するものではない。
 
 \section*{謝辞}
 \addcontentsline{toc}{section}{謝辞}
-著者は、本研究の端緒となる助言を賜り、また研究の遂行にあたり多大なご助力をいただいた指導教員に深く感謝する。
+著者は、本研究の端緒となる助言を賜り、また研究の遂行にあたり多大なご助力をいただいた指導教員の植田一石先生に深く感謝する。
 
 \section*{参考文献}\label{ux53c2ux8003ux6587ux732eux4f5cux696dux7a3f}
 \addcontentsline{toc}{section}{参考文献}
@@ -1321,11 +1357,15 @@ Claude（Anthropic、Opus 5.5）を用いた代替証明の検討、数学的論
 \item
   {[}BP{]} A. I. Bondal, A. E. Polishchuk, \emph{Homological properties of associative algebras: the method of helices}, Russian Acad. Sci. Izv. Math. 42 (1994), 219--260 (Russian original, 1993).
 \item
+  {[}BSW{]} R. Bocklandt, T. Schedler, M. Wemyss, \emph{Superpotentials and higher order derivations}, J. Pure Appl. Algebra 214 (2010), 1501--1522. arXiv:0802.0162v3（定理等の番号はこの版による）. doi:10.1016/j.jpaa.2009.07.013.
+\item
   {[}CN{]} D. Chan, A. Nyman, \emph{Noncommutative linear systems and noncommutative elliptic curves}, Trans. Amer. Math. Soc. 377 (2024), 1957--1987. arXiv:2211.12465v1（定理等の番号はこの版による）.
 \item
   {[}CN26{]} D. Chan, A. Nyman, \emph{Three-periodic helices on elliptic curves and their associated regular algebras}, arXiv:2604.21900v2.
 \item
   {[}CT{]} W. Chang, Q. Tang, \emph{Obstructions to Jacobi-Finiteness of Quivers with Potentials}, arXiv:2609.11200v1.
+\item
+  {[}CTV{]} A. Conca, N. V. Trung, G. Valla, \emph{Koszul property for points in projective spaces}, Math. Scand. 89 (2001), 201--216. doi:10.7146/math.scand.a-14338.
 \item
   {[}D{]} G. M. Bergman, \emph{The diamond lemma for ring theory}, Adv. Math. 29 (1978), 178--218.
 \item
@@ -1335,19 +1375,27 @@ Claude（Anthropic、Opus 5.5）を用いた代替証明の検討、数学的論
 \item
   {[}Gin{]} V. Ginzburg, \emph{Calabi-Yau algebras}, arXiv:math/0612139v3 (2007).
 \item
-  {[}GR{]} J. Gaddis, D. Rogalski, \emph{Quivers supporting twisted Calabi--Yau algebras}, J. Pure Appl. Algebra 225 (2021), 106645. arXiv:1809.10222.
+  {[}GR{]} J. Gaddis, D. Rogalski, \emph{Quivers supporting twisted Calabi--Yau algebras}, J. Pure Appl. Algebra 225 (2021), 106645. arXiv:1809.10222v2（定理等の番号はこの版による）.
 \item
   {[}IR{]} O. Iyama, I. Reiten, \emph{Fomin-Zelevinsky mutation and tilting modules over Calabi-Yau algebras}, Amer. J. Math. 130 (2008), 1087--1149. arXiv:math/0605136.
+\item
+  {[}Ke{]} B. Keller, \emph{Deformed Calabi--Yau completions}, with an appendix by M. Van den Bergh, J. Reine Angew. Math. 654 (2011), 125--180. doi:10.1515/CRELLE.2011.031. arXiv:0908.3499v5（定理・補題等の番号はこの版による）.
+\item
+  {[}KErr{]} B. Keller, \emph{Erratum to ``Deformed Calabi--Yau completions''}, arXiv:1809.01126v1 (2018).
 \item
   {[}KY{]} B. Keller, D. Yang, \emph{Derived equivalences from mutations of quivers with potential}, Adv. Math. 226 (2011), 2118--2168. arXiv:0906.0761.
 \item
   {[}Li{]} Y. Li, \emph{Koszul duality via suspending Lefschetz fibrations}, J. Topol. 12 (2019), 1174--1245. arXiv:1710.09186v6. doi:10.1112/topo.12113.
 \item
-  {[}RR{]} M. L. Reyes, D. Rogalski, \emph{Graded twisted Calabi--Yau algebras are generalized Artin--Schelter regular}, Nagoya Math. J. 245 (2022), 100--153. arXiv:1807.10249.
+  {[}RR{]} M. L. Reyes, D. Rogalski, \emph{Graded twisted Calabi--Yau algebras are generalized Artin--Schelter regular}, Nagoya Math. J. 245 (2022), 100--153. arXiv:1807.10249v2（定理等の番号はこの版による）.
+\item
+  {[}RRg{]} M. L. Reyes, D. Rogalski, \emph{Growth of graded twisted Calabi--Yau algebras}, J. Algebra 539 (2019), 201--259. arXiv:1808.10538v1（定理等の番号はこの版による）. doi:10.1016/j.jalgebra.2019.07.029.
 \item
   {[}SP{]} The Stacks Project Authors, \emph{The Stacks Project}, Tags 0FD6, 0FD9 and 0G4G (Bertini and connectedness), \url{https://stacks.math.columbia.edu/tag/0FD6}, \url{https://stacks.math.columbia.edu/tag/0FD9}, \url{https://stacks.math.columbia.edu/tag/0G4G}.
 \item
   {[}P{]} D. Piontkovski, \emph{Noncommutative Koszul filtrations}, arXiv:math/0301233v1; published as \emph{Koszul Algebras and Their Ideals}, Funct. Anal. Appl. 39 (2005), 120--130.
+\item
+  {[}Ye{]} W.-K. Yeung, \emph{Relative Calabi--Yau completions}, arXiv:1612.06352v2 (2022)（定理等の番号はこの版による）.
 \end{itemize}
 
 \end{document}
