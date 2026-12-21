@@ -4,6 +4,10 @@
 \usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,longtable,array,calc,etoolbox}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl,needspace}
+% File names in Section 10 break only after "/".
+\DeclareUrlCommand\filepath{\def\UrlBreaks{\do\/}\def\UrlBigBreaks{}\def\UrlNoBreaks{\do\_}\Urlmuskip=0mu\relax}
+% A long file name in Section 10 may also break after "_".
+\DeclareUrlCommand\filepathu{\def\UrlBreaks{\do\/\do\_}\def\UrlBigBreaks{}\Urlmuskip=0mu\relax}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setlength{\emergencystretch}{3em}
 \allowdisplaybreaks
@@ -19,63 +23,16 @@
 \input{sections_08_09_en}
 \input{section_10_disclosure_en}
 
-\section*{References}\label{ux53c2ux8003ux6587ux732eux4f5cux696dux7a3f}
-\addcontentsline{toc}{section}{References}
+\begingroup
+\renewcommand{\refname}{References}
 \small
 \setlength{\baselineskip}{0.94\baselineskip}
-
-\begin{itemize}
-\tightlist
-\item
-  {[}B{]} R. Bocklandt, \emph{Graded Calabi Yau algebras of dimension 3}, J. Pure Appl. Algebra 212 (2008), 14--32. arXiv:math/0603558v1 (numbering follows this version).
-\item
-  {[}BBH{]} A. Beineke, T. Brüstle, L. Hille, \emph{Cluster-cyclic quivers with three vertices and the Markov equation}, Algebr. Represent. Theory 14 (2011), 97--112. arXiv:math/0612213.
-\item
-  {[}BCG{]} E. Ballico, N. Chiarli, S. Greco, \emph{Projective Schemes with Degenerate General Hyperplane Section II}, Beitr. Algebra Geom. 44 (2003), 111--126. \url{https://emis.de/ft/11456}.
-\item
-  {[}BGS{]} A. Beilinson, V. Ginzburg, W. Soergel, \emph{Koszul duality patterns in representation theory}, J. Amer. Math. Soc. 9 (1996), 473--527.
-\item
-  {[}BP{]} A. I. Bondal, A. E. Polishchuk, \emph{Homological properties of associative algebras: the method of helices}, Russian Acad. Sci. Izv. Math. 42 (1994), 219--260 (Russian original, 1993).
-\item
-  {[}BSW{]} R. Bocklandt, T. Schedler, M. Wemyss, \emph{Superpotentials and higher order derivations}, J. Pure Appl. Algebra 214 (2010), 1501--1522. arXiv:0802.0162v3 (numbering follows this version). doi:10.1016/j.jpaa.2009.07.013.
-\item
-  {[}CN{]} D. Chan, A. Nyman, \emph{Noncommutative linear systems and noncommutative elliptic curves}, Trans. Amer. Math. Soc. 377 (2024), 1957--1987. arXiv:2211.12465v1 (numbering follows this version).
-\item
-  {[}CN26{]} D. Chan, A. Nyman, \emph{Three-periodic helices on elliptic curves and their associated regular algebras}, arXiv:2604.21900v2.
-\item
-  {[}CT{]} W. Chang, Q. Tang, \emph{Obstructions to Jacobi-Finiteness of Quivers with Potentials}, arXiv:2609.11200v1.
-\item
-  {[}CTV{]} A. Conca, N. V. Trung, G. Valla, \emph{Koszul property for points in projective spaces}, Math. Scand. 89 (2001), 201--216. doi:10.7146/math.scand.a-14338.
-\item
-  {[}D{]} G. M. Bergman, \emph{The diamond lemma for ring theory}, Adv. Math. 29 (1978), 178--218.
-\item
-  {[}DWZ{]} H. Derksen, J. Weyman, A. Zelevinsky, \emph{Quivers with potentials and their representations I: Mutations}, Selecta Math. 14 (2008), 59--119. arXiv:0704.0649.
-\item
-  {[}EP{]} D. Eisenbud and S. Popescu, \emph{The Projective Geometry of the Gale Transform}, J. Algebra 230 (2000), 127--173. arXiv:math/9807127.
-\item
-  {[}Gin{]} V. Ginzburg, \emph{Calabi-Yau algebras}, arXiv:math/0612139v3 (2007).
-\item
-  {[}GR{]} J. Gaddis, D. Rogalski, \emph{Quivers supporting twisted Calabi--Yau algebras}, J. Pure Appl. Algebra 225 (2021), 106645. arXiv:1809.10222v2 (numbering follows this version).
-\item
-  {[}IR{]} O. Iyama, I. Reiten, \emph{Fomin-Zelevinsky mutation and tilting modules over Calabi-Yau algebras}, Amer. J. Math. 130 (2008), 1087--1149. arXiv:math/0605136.
-\item
-  {[}Ke{]} B. Keller, \emph{Deformed Calabi--Yau completions}, with an appendix by M. Van den Bergh, J. Reine Angew. Math. 654 (2011), 125--180. doi:10.1515/CRELLE.2011.031. arXiv:0908.3499v5 (numbering follows this version).
-\item
-  {[}KErr{]} B. Keller, \emph{Erratum to ``Deformed Calabi--Yau completions''}, arXiv:1809.01126v1 (2018).
-\item
-  {[}KY{]} B. Keller, D. Yang, \emph{Derived equivalences from mutations of quivers with potential}, Adv. Math. 226 (2011), 2118--2168. arXiv:0906.0761.
-\item
-  {[}Li{]} Y. Li, \emph{Koszul duality via suspending Lefschetz fibrations}, J. Topol. 12 (2019), 1174--1245. arXiv:1710.09186v6. doi:10.1112/topo.12113.
-\item
-  {[}RR{]} M. L. Reyes, D. Rogalski, \emph{Graded twisted Calabi--Yau algebras are generalized Artin--Schelter regular}, Nagoya Math. J. 245 (2022), 100--153. arXiv:1807.10249v2 (numbering follows this version).
-\item
-  {[}RRg{]} M. L. Reyes, D. Rogalski, \emph{Growth of graded twisted Calabi--Yau algebras}, J. Algebra 539 (2019), 201--259. arXiv:1808.10538v1 (numbering follows this version). doi:10.1016/j.jalgebra.2019.07.029.
-\item
-  {[}SP{]} The Stacks Project Authors, \emph{The Stacks Project}, Tags 0FD6, 0FD9 and 0G4G (Bertini and connectedness), \url{https://stacks.math.columbia.edu/tag/0FD6}, \url{https://stacks.math.columbia.edu/tag/0FD9}, \url{https://stacks.math.columbia.edu/tag/0G4G}.
-\item
-  {[}P{]} D. Piontkovski, \emph{Noncommutative Koszul filtrations}, arXiv:math/0301233v1; published as \emph{Koszul Algebras and Their Ideals}, Funct. Anal. Appl. 39 (2005), 120--130.
-\item
-  {[}Ye{]} W.-K. Yeung, \emph{Relative Calabi--Yau completions}, arXiv:1612.06352v2 (2022) (numbering follows this version).
-\end{itemize}
+\apptocmd{\thebibliography}{%
+  \label{ux53c2ux8003ux6587ux732eux4f5cux696dux7a3f}%
+  \addcontentsline{toc}{section}{\refname}%
+}{}{\PackageError{references}{Could not add bibliography to the table of contents}{}}
+\bibliographystyle{amsalpha}
+\bibliography{references}
+\endgroup
 
 \end{document}

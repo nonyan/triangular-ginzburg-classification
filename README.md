@@ -9,9 +9,11 @@
 
 - [日本語PDF / Japanese PDF](paper/article_ja.pdf)
 - [English PDF](paper/main.pdf)
-- TeX sources: `paper/article_ja.tex`, `paper/main.tex` and its five included files.
+- TeX sources: `paper/article_ja.tex`, `paper/main.tex` and its five included files; shared bibliography `paper/references.bib` (BibTeX, `amsalpha`).
 
-日英両稿の数学的内容は共通である。AI利用、著者による検証の範囲、Lean形式化との関係は各論文の末尾を参照。GitHubでの公開は学術誌への投稿・受理・人間による独立査読を意味しない。
+日英両稿の数学的内容は共通である。著者は日本語版の数学的議論と証明を読み確認した。英語版は日本語版をもとに生成AIを用いて作成し、日英の整合性の確認にも生成AIを用いた。AI利用、著者による検証の範囲、Lean形式化との関係は各論文の末尾を参照。GitHubでの公開は学術誌への投稿・受理・人間による独立査読を意味しない。
+
+The two manuscripts have the same mathematical content. The author examined the mathematical arguments and proofs of the Japanese manuscript; the English manuscript was prepared from the Japanese version using generative AI, and consistency between the two versions was also checked using generative AI. See the end of each manuscript for the disclosure of AI use, the scope of the author's verification and the relation to the Lean formalization.
 
 ## 再現 / Reproduction
 

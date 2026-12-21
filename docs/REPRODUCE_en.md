@@ -54,17 +54,22 @@ All 36 invocations should complete with exit code zero.
 
 ## Build the manuscripts
 
-From the distribution root, change to `paper/`. The English manuscript requires a TeX installation with pdfLaTeX and the packages listed in `main.tex`. The Japanese manuscript requires upLaTeX, dvipdfmx, and Japanese font maps for the standard jsarticle typefaces; the commands below use Harano Aji. Run:
+From the distribution root, change to `paper/`. The English manuscript requires a TeX installation with pdfLaTeX and the packages listed in `main.tex`. The Japanese manuscript requires upLaTeX, dvipdfmx, and Japanese font maps for the standard jsarticle typefaces (Mincho for the body text, Gothic for headings); the commands below use Harano Aji. Both manuscripts use the shared `references.bib`, standard BibTeX, and the AMS `amsalpha.bst` style; the database is ASCII, so standard `bibtex` works for both manuscripts. For a clean build, run:
 
 ```sh
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+uplatex -interaction=nonstopmode -halt-on-error article_ja.tex
+bibtex article_ja
 uplatex -interaction=nonstopmode -halt-on-error article_ja.tex
 uplatex -interaction=nonstopmode -halt-on-error article_ja.tex
 dvipdfmx -f ptex-haranoaji.map -f uptex-haranoaji.map article_ja.dvi
 ```
 
-Use `pdffonts article_ja.pdf` to inspect Japanese font embedding (Poppler is optional). The English manuscript uses the T1 font encoding; install the cm-super Type 1 fonts so that pdfLaTeX embeds outline fonts rather than bitmap (Type 3) fonts. The TeX sources are authoritative. No synchronized Markdown rendering is supplied. `main.tex` and its included sources are needed together.
+Keep `references.bib` together with the TeX sources. The `.bbl` files are generated; include the matching generated files in a submission package if required by the venue. Repeat the corresponding LaTeX pass if the log requests another run for labels or the table of contents, and check each `.blg` and final `.log` for unresolved citations or references. Use `pdffonts article_ja.pdf` to inspect Japanese font embedding (Poppler is optional). The English manuscript uses the T1 font encoding; install the cm-super Type 1 fonts so that pdfLaTeX embeds outline fonts rather than bitmap (Type 3) fonts. The TeX sources are authoritative. No synchronized Markdown rendering is supplied. `main.tex` and its included sources are needed together.
 
 ## Scope
 

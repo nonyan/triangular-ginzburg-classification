@@ -20,9 +20,9 @@ Finite checks required for the proof
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\nolinkurl{certificates/345_signed.json} & \nolinkurl{verifier/verify_345.py} & 31 subspace steps; 99 rank conditions in all characteristics \\
-\nolinkurl{certificates/bridge_direct.json} & \nolinkurl{verifier/verify_bridge.py} & Five initial examples; direct set equalities for 144 steps; five bridge pairs and six admissible sets \\
-\nolinkurl{certificates/id204.json} & \nolinkurl{verifier/verify_id204.py} & Ideal membership and monicity of 29 rules; 47 overlaps and no inclusions; normal-word counts with 36 states; 45 coefficients for each of nine endpoint pairs; extension from every state \\
+\filepath{certificates/345_signed.json} & \filepath{verifier/verify_345.py} & 31 subspace steps; 99 rank conditions in all characteristics \\
+\filepath{certificates/bridge_direct.json} & \filepath{verifier/verify_bridge.py} & Five initial examples; direct set equalities for 144 steps; five bridge pairs and six admissible sets \\
+\filepath{certificates/id204.json} & \filepath{verifier/verify_id204.py} & Ideal membership and monicity of 29 rules; 47 overlaps and no inclusions; normal-word counts with 36 states; 45 coefficients for each of nine endpoint pairs; extension from every state \\
 \end{longtable}
 }
 
@@ -31,11 +31,11 @@ The following SHA-256 digests (hashes of the original byte sequences) identify t
 \begin{itemize}
 \tightlist
 \item
-  \nolinkurl{345_signed.json}: \par \nolinkurl{53ba5d4f2e0e9fa9217ca19ca7e89aa94c380970e0bcc5293202b3ea4d0dff85}
+  \filepath{345_signed.json}: \par \nolinkurl{53ba5d4f2e0e9fa9217ca19ca7e89aa94c380970e0bcc5293202b3ea4d0dff85}
 \item
-  \nolinkurl{bridge_direct.json}: \par \nolinkurl{9cafc3adedc6501da6a7873a5af7c0f9e65d555f0100a03db1db39800a3cbad6}
+  \filepath{bridge_direct.json}: \par \nolinkurl{9cafc3adedc6501da6a7873a5af7c0f9e65d555f0100a03db1db39800a3cbad6}
 \item
-  \nolinkurl{id204.json}: \par \nolinkurl{929ba53a3e7f739fffacadbbdf0028883daf8cad503b273ef6d11c87e7546374}
+  \filepath{id204.json}: \par \nolinkurl{929ba53a3e7f739fffacadbbdf0028883daf8cad503b273ef6d11c87e7546374}
 \end{itemize}
 
 The scripts require only the Python standard library (Python 3.11 or later). Run the following commands from the root of the distribution. The first command is a supplementary check: it verifies that the coefficients of the boundary examples displayed in both the Japanese and English manuscripts (the original TeX sources) agree with the certificates, and it independently counts the dimensions of the weight-five complex for type (3,3,4). The second command checks the displayed boundary examples in both languages using a separate parser. These first two commands provide manuscript-consistency and supplementary checks; the last three are the principal checks of the respective finite certificates.
@@ -52,7 +52,7 @@ python3 verifier/verify_id204.py
 
 The conclusions in arbitrary characteristic follow from monic rules over the integers, unit minors, and equalities of coordinate sets. The conclusions in all degrees follow from \hyperref[stmt:5.1]{Propositions 5.1}--5.4, the Diamond lemma, the Cayley--Hamilton theorem, and the inductive proof of bridge extension. Checks over a selection of finite fields or computations truncated at a fixed path length do not by themselves establish regularity.
 
-Supplementary checks are provided in \nolinkurl{verifier/check_334.py}, \nolinkurl{verifier/check_common_homology.py}, \nolinkurl{verifier/check_pbw.py}, and \nolinkurl{verifier/check_coverage.py}. Matrix computations over finite fields for type (3,3,4), finite comparisons of bar signs, finite-range checks of the general PBW constructions, and finite searches over numerical types are not assumptions of the general proofs. Tests that reject corrupted inputs are provided in \nolinkurl{verifier/test_345.py}, \nolinkurl{verifier/test_bridge.py}, and \nolinkurl{verifier/test_verifier.py}. Do not disable assertions by using Python's optimization options. Local modules are imported by explicitly specifying the directory containing the scripts, so Python's safe-path mode is also supported. For execution results and version identification, see \nolinkurl{docs/REPRODUCE_en.md}.
+Supplementary checks are provided in \filepath{verifier/check_334.py}, \filepathu{verifier/check_common_homology.py}, \filepath{verifier/check_pbw.py}, and \filepath{verifier/check_coverage.py}. Matrix computations over finite fields for type (3,3,4), finite comparisons of bar signs, finite-range checks of the general PBW constructions, and finite searches over numerical types are not assumptions of the general proofs. Tests that reject corrupted inputs are provided in \filepath{verifier/test_345.py}, \filepath{verifier/test_bridge.py}, and \filepath{verifier/test_verifier.py}. Do not disable assertions by using Python's optimization options. Local modules are imported by explicitly specifying the directory containing the scripts, so Python's safe-path mode is also supported. For execution results and version identification, see \filepath{docs/REPRODUCE_en.md}.
 
 \section*{Use of Generative AI}
 \addcontentsline{toc}{section}{Use of Generative AI}
@@ -60,9 +60,14 @@ This research began with advice from the author's academic supervisor. Generativ
 
 Claude (Anthropic, Opus 5.5) was used to investigate alternative proofs, to conduct independent AI reviews of the mathematical arguments, and to perform finite checks using independent implementations. Revisions and further checks were carried out in response to the findings.
 
-With the assistance of generative AI, the author read the mathematical arguments and proofs throughout the paper, examined the definitions, hypotheses, structure of the arguments, and relationship to prior work, and considered the necessary revisions. However, the author has not completed an independent verification of every detail of every proof. The author also examined how the operations of the three principal verifiers and the two manuscript-consistency checkers correspond to the mathematical conditions in the paper. The code review included comparisons with independent implementations and tests of rejection of corrupted inputs. The certificates and verification scripts are available in a public repository.
+With the assistance of generative AI, the author read the mathematical arguments and proofs throughout the Japanese manuscript, examined the definitions, hypotheses, structure of the arguments, and relationship to prior work, and considered necessary revisions. However, the author has not completed an independent verification of every detail of every proof. The English version was prepared from the Japanese version using generative AI, and consistency between the two versions was also checked using generative AI.
 
-These AI reviews and checks are not a substitute for independent peer review by human experts. At present, this manuscript has not undergone independent peer review by human experts. The author takes ultimate responsibility for the content and publication of this paper.
+The corresponding Japanese version of this paper is available at:
+\url{https://github.com/nonyan/triangular-ginzburg-classification/blob/v1.3/paper/article_ja.pdf}.
+
+The author also examined how the operations of the three principal verifiers and the two manuscript-consistency checkers correspond to the mathematical conditions in the paper. The code review included comparisons with independent implementations and tests of rejection of corrupted inputs. The certificates and verification scripts are available in the public repository (see Section 10).
+
+The author takes ultimate responsibility for the content and publication of this paper.
 
 \section*{Lean Formalization}
 \addcontentsline{toc}{section}{Lean Formalization}
@@ -78,4 +83,4 @@ Parts of the formalized proof follow different proof methods from those in the p
 
 \section*{Acknowledgments}
 \addcontentsline{toc}{section}{Acknowledgments}
-The author is deeply grateful to their academic supervisor, Kazushi Ueda, for the advice that initiated this research and for their substantial support throughout its development.
+I am deeply grateful to my academic supervisor, Kazushi Ueda, for the advice that initiated this research and for the substantial support I received throughout its development.

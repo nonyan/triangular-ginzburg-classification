@@ -42,17 +42,22 @@ python3 run_regression.py
 
 ## 原稿のビルド
 
-`paper/` で実行する。英語はpdfLaTeX、日本語はupLaTeX・dvipdfmx・jsarticle の標準書体に対応する日本語フォントマップが必要（以下は原ノ味フォントの例）。
+`paper/` で実行する。英語はpdfLaTeX、日本語はupLaTeX・dvipdfmx・jsarticle の標準書体（本文は明朝、見出しはゴシック）に対応する日本語フォントマップが必要（以下は原ノ味フォントの例）。日英共通の `references.bib` と標準の BibTeX・`amsalpha.bst` を使用する（データベースは ASCII のため通常の `bibtex` で両稿を処理できる）。初回からのビルドは次の順序で行う。
 
 ```sh
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+uplatex -interaction=nonstopmode -halt-on-error article_ja.tex
+bibtex article_ja
 uplatex -interaction=nonstopmode -halt-on-error article_ja.tex
 uplatex -interaction=nonstopmode -halt-on-error article_ja.tex
 dvipdfmx -f ptex-haranoaji.map -f uptex-haranoaji.map article_ja.dvi
 ```
 
-日本語フォント埋め込みは `pdffonts article_ja.pdf` で確認できる。英語版は T1 エンコーディングを用いるため、cm-super の Type 1 フォントを導入しておくと、ビットマップ（Type 3）ではなくアウトラインフォントが埋め込まれる。TeXを正本とし、旧Markdownは未同期のため同梱しない。
+`references.bib` および分割 TeX を一緒に保持する。`.bbl` は生成物であり、投稿先が要求する場合は最新のビルドから同梱する。参照・目次の再実行警告が出る場合は LaTeX を追加実行し、各 `.blg` と最終 `.log` に未定義の引用・参照がないことを確認する。日本語フォント埋め込みは `pdffonts article_ja.pdf` で確認できる。英語版は T1 エンコーディングを用いるため、cm-super の Type 1 フォントを導入しておくと、ビットマップ（Type 3）ではなくアウトラインフォントが埋め込まれる。TeXを正本とし、旧Markdownは未同期のため同梱しない。
 
 ## 検証の範囲
 
