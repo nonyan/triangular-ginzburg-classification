@@ -3,6 +3,8 @@
 
 著者 / Author：中村 章仁（Akihito Nakamura）
 
+現行版 / Current version：v1.3.1（変更点は[改訂履歴](CHANGELOG.md) / see the changelog）
+
 任意の体 k と正整数 a,b,c に対し、三角箙 Q(a,b,c) 上の斉次三次 Ginzburg 正則ポテンシャルの存在は C=a²+b²+c²−abc ≤ 0 かつ C≠−2 と同値。許容型には任意の可換環に共通する整数係数例が存在する。
 
 ## 論文 / Manuscripts
