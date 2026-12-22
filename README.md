@@ -5,6 +5,8 @@
 
 現行版 / Current version：v1.3.1（変更点は[改訂履歴](CHANGELOG.md) / see the changelog）
 
+プレプリント / Preprint：[Hexagon 2612.05766v1](https://hexagonmath.org/2612.05766v1)（2026-12-22、v1.3.1 の英語稿 / English manuscript of v1.3.1）
+
 任意の体 k と正整数 a,b,c に対し、三角箙 Q(a,b,c) 上の斉次三次 Ginzburg 正則ポテンシャルの存在は C=a²+b²+c²−abc ≤ 0 かつ C≠−2 と同値。許容型には任意の可換環に共通する整数係数例が存在する。
 
 ## 論文 / Manuscripts
@@ -13,7 +15,7 @@
 - [English PDF](paper/main.pdf)
 - TeX sources: `paper/article_ja.tex`, `paper/main.tex` and its five included files; shared bibliography `paper/references.bib` (BibTeX, `amsalpha`).
 
-日英両稿の数学的内容は共通である。著者は日本語版の数学的議論と証明を読み確認した。英語版は日本語版をもとに生成AIを用いて作成し、日英の整合性の確認にも生成AIを用いた。AI利用、著者による検証の範囲、Lean形式化との関係は各論文の末尾を参照。GitHubでの公開は学術誌への投稿・受理・人間による独立査読を意味しない。
+日英両稿の数学的内容は共通である。著者は日本語版の数学的議論と証明を読み確認した。英語版は日本語版をもとに生成AIを用いて作成し、日英の整合性の確認にも生成AIを用いた。AI利用、著者による検証の範囲、Lean形式化との関係は各論文の末尾を参照。Hexagonでの公開は学術誌による査読・受理を意味しない。
 
 The two manuscripts have the same mathematical content. The author examined the mathematical arguments and proofs of the Japanese manuscript; the English manuscript was prepared from the Japanese version using generative AI, and consistency between the two versions was also checked using generative AI. See the end of each manuscript for the disclosure of AI use, the scope of the author's verification and the relation to the Lean formalization.
 
